@@ -1,0 +1,11 @@
+{
+  "version": "shiguang-unified-20261129-v10-r32",
+  "passed": 5,
+  "checks": [
+    "light: reported 5→6 correction is normal-size, colored/bold in summary and full source, text unchanged, no overflow, Enter works",
+    "dark: reported 5→6 correction is normal-size, colored/bold in summary and full source, text unchanged, no overflow, Enter works",
+    "Cross-question judgment highlights the whole changed term 支配",
+    "Choice explanation highlights changed 补机 in the corrected definition",
+    "Pending corrections retain pending status with no asserted highlights; no runtime errors"
+  ]
+}

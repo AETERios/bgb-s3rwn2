@@ -142,6 +142,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .corr{border:1px solid var(--sig-green);background:var(--tint-green);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:17px;line-height:1.7}
 .corr b{color:var(--sig-green);font-size:14px;letter-spacing:.04em}
 .corr small{color:var(--ink-2);font-size:12px}
+.corr .correction-key{font-size:max(17px,1em);line-height:1.7;font-weight:650;margin:4px 0 8px}
+.corr [data-correction-text]{font-size:max(17px,1em);line-height:1.8}
+.corr .correction-changed{color:#704200;background:#fff0c2;font-size:inherit;font-weight:750;border-bottom:2px solid #ac6d00;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:root[data-theme="dark"] .corr .correction-changed{color:#ffd078;background:#493b20;border-bottom-color:#ffd078}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .corr .correction-changed{color:#ffd078;background:#493b20;border-bottom-color:#ffd078}}
 .corr.ref{border-color:var(--sig-yellow);background:var(--tint-yellow)}
 .corr.ref b{color:var(--sig-yellow)}
 .corr.none{border-color:var(--rule);background:transparent}
@@ -370,7 +375,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261129-v10-r31";
+const APP_VERSION = "shiguang-unified-20261129-v10-r32";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 if("serviceWorker" in navigator){
@@ -810,6 +815,35 @@ function judgmentSourceHTML(source){
   if(source.quote)body+='<div>引用／复原内容：'+esc(source.quote)+'</div>';
   return '<div class="judgment-source"><small>依据：'+label+'</small>'+(body?'<details><summary>查看原题、答案与引用依据</summary>'+body+'</details>':"")+'</div>';
 }
+function correctionTextHTML(wrong,right){
+  const a=Array.from(String(wrong)),b=Array.from(String(right)),n=a.length,m=b.length,changed=new Uint8Array(m).fill(1);
+  // A character LCS keeps separate changes separate, including digits inside long quotations.
+  // Bound memory for unusually long source paragraphs; preserve the common ends as a fallback.
+  if(n*m<=2000000){
+    const width=m+1,dp=new Uint16Array((n+1)*width);
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i*width+j]=a[i]===b[j]?dp[(i+1)*width+j+1]+1:Math.max(dp[(i+1)*width+j],dp[i*width+j+1]);
+    let i=0,j=0;
+    while(i<n&&j<m){if(a[i]===b[j]){changed[j]=0;i++;j++;}else if(dp[(i+1)*width+j]>=dp[i*width+j+1])i++;else j++;}
+  }else{
+    let start=0,end=0;
+    while(start<n&&start<m&&a[start]===b[start])changed[start++]=0;
+    while(end<n-start&&end<m-start&&a[n-1-end]===b[m-1-end]){changed[m-1-end]=0;end++;}
+  }
+  let out="";
+  if(typeof Intl.Segmenter==="function"){
+    let offset=0;
+    for(const part of new Intl.Segmenter("zh",{granularity:"word"}).segment(String(right))){
+      const length=Array.from(part.segment).length;
+      if(part.isWordLike&&changed.subarray(offset,offset+length).some(Boolean))changed.fill(1,offset,offset+length);
+      offset+=length;
+    }
+  }
+  for(let start=0;start<m;){let end=start+1;while(end<m&&changed[end]===changed[start])end++;
+    const text=b.slice(start,end).join(""),meaningful=/[\p{L}\p{N}≤≥<>=+%‰×÷−-]/u.test(text);
+    out+=changed[start]&&meaningful?'<mark class="correction-changed" data-correction-change>'+esc(text)+'</mark>':esc(text);start=end;
+  }
+  return out;
+}
 function judgmentDiffHTML(wrong,right){
   const a=Array.from(String(wrong)),b=Array.from(String(right));let start=0,end=0;
   while(start<a.length && start<b.length && a[start]===b[start])start++;
@@ -824,7 +858,7 @@ function judgmentExplanationHTML(q,e){
   const title=pending?"为什么错 · 订正待核对":conflict?"题库答案存在冲突":e.status==="verified_web"?"为什么错 · 联网原文核对":e.status==="original_correction"?"为什么错 · 原资料订正":e.status==="bank_option_contrast"?"为什么错 · 题干与选项交叉核对":"为什么错 · 题库原文对照";
   let out='<div class="corr '+(pending||conflict?"ref":"")+'" data-correction-status="'+esc(e.status)+'"><b>'+title+'</b>';
   if(e.explanation)out+='<p>'+esc(e.explanation)+'</p>';
-  if(e.correctedText)out+=judgmentDiffHTML(q.q,e.correctedText)+'<small>完整订正原文：</small><div>'+esc(e.correctedText)+'</div>';
+  if(e.correctedText)out+=judgmentDiffHTML(q.q,e.correctedText)+'<small>完整订正原文（彩色加粗为不同或补充内容）：</small><div data-correction-text>'+correctionTextHTML(q.q,e.correctedText)+'</div>';
   if(e.note)out+='<small>'+esc(e.note)+'</small>';
   out+=(e.sources||[]).map(judgmentSourceHTML).join("");
   if(e.related?.length)out+='<details><summary>相关题库原文（尚不足以确定本题错误点）</summary>'+e.related.map(judgmentSourceHTML).join("")+'</details>';
@@ -848,7 +882,11 @@ function objectiveExplanationHTML(q,c){
     let card = '<div class="objective-option-explanation" data-objective-option="'+i+'" data-explanation-status="'+esc(status)+'"><b>'+esc(label)+'</b>';
     if(["verified_bank","bank_option_contrast","answer_reconstruction","bank_supported","answer_supported","false_without_correction","conflict"].includes(status)){
       card += '<p>'+esc(detail.explanation)+'</p>';
-      if(detail.correctedText) card += '<div class="objective-quote"><strong>'+(status === "answer_reconstruction" ? "按本题答案复原（尚缺独立原文）：" : ["bank_supported","answer_supported"].includes(status) ? "完整表述：" : "正确说法对照：")+'</strong>'+esc(detail.correctedText)+'</div>';
+      if(detail.correctedText){
+        const slot=/\{\{blank(?::[^}]*)?\}\}|[（(]\s*[)）]|_{2,}/g,holes=[...q.q.matchAll(slot)];
+        const wrong=holes.length===1?q.q.replace(slot,()=>q.o[i]):q.o[i];
+        card += '<div class="objective-quote" data-correction-text><strong>'+(status === "answer_reconstruction" ? "按本题答案复原（尚缺独立原文）：" : ["bank_supported","answer_supported"].includes(status) ? "完整表述：" : "正确说法对照：")+'</strong>'+correctionTextHTML(wrong,detail.correctedText)+'</div>';
+      }
       if(detail.note)card+='<p class="note">'+esc(detail.note)+'</p>';
     } else if(detail?.sources?.length){
       card += '<p class="note">'+(detail.relation === "verbatim" ? "检索到与该项逐字对应的题库原文；仍需结合题意和原文适用条件判断。" : "检索到同名定义，供对照；尚不能单凭文字相似认定错误点。")+'</p>';
@@ -875,14 +913,14 @@ function corrHTML(q){
   }
   if(trusted?.correctedText){
     const sources = (trusted.sources || []).map(s => [s.title,s.locator,s.version].filter(Boolean).join(" · ")).join("；");
-    return `<div class="corr" data-correction-status="${esc(trusted.status)}"><b>正确说法 · 已有资料核对</b>${esc(trusted.correctedText)}${trusted.explanation ? `<small>${esc(trusted.explanation)}</small>` : ""}<small>依据：${esc(sources)}</small></div>`;
+    return `<div class="corr" data-correction-status="${esc(trusted.status)}"><b>正确说法 · 已有资料核对</b>${trusted.explanation ? `<p class="correction-key">订正要点：${correctionTextHTML(q.q,trusted.explanation)}</p>` : ""}<div data-correction-text>${correctionTextHTML(q.q,trusted.correctedText)}</div><small>彩色加粗为与题干不同或补充的内容。</small><small>依据：${esc(sources)}</small></div>`;
   }
   const y = q.y; if(!y) return "";
   const [k, t] = y;
   if(k === "n") return `<div class="corr none"><b>原资料只判为“错误”，没有给出正确说法</b></div>`;
   if(k === "r") return `<div class="corr ref"><b>原资料没给正确说法，可以参考这句原文</b>${esc(t)}</div>`;
   const tag = k === "k" ? "既有整理，建议对照规章原文" : k === "b" ? "依据：题库里的原文" : "依据：原资料订正";
-  return `<div class="corr"><b>正确说法</b>${esc(t)}<small>${tag}</small></div>`;
+  return `<div class="corr"><b>正确说法</b><div data-correction-text>${correctionTextHTML(q.q,t)}</div><small>${tag}</small></div>`;
 }
 function altHTML(q){
   return q.alt && q.alt.length ? `<div class="alt"><span class="label">这道题的其他问法</span>${q.alt.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : "";
