@@ -1,0 +1,13 @@
+{
+  "version": "shiguang-unified-20261129-v10-r36",
+  "passed": 7,
+  "checks": [
+    "All eight original datasets unchanged, including every question, option, answer and correction",
+    "Every false judgment and every choice option has exactly one audit entry with valid source references",
+    "Full question coverage, gap totals, 57 new judgment comparisons and 59 option changes reconcile",
+    "Known incomplete source remains quarantined; reviewed comparisons and prior formula/bridge fixes retained",
+    "Negative-choice answer polarity recorded correctly for every option in the reported example",
+    "Numeric thresholds are not mistaken for all-of-the-above; numeric differences remain distinct",
+    "Application and read-only report JavaScript pass syntax checks; report never touches learning storage"
+  ]
+}

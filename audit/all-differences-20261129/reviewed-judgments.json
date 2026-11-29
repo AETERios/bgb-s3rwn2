@@ -1,0 +1,526 @@
+[
+  {
+    "id": "U-W-J0008",
+    "expectedStem": "(《行规》第33条） 切除弹停装置的机车附挂动车组以外的客运列车回送时，应进行滚动试验",
+    "sourceId": "U-W-F0126",
+    "sourceQuote": "(《行规》第33条） 切除弹停装置的机车附挂动车组以外的旅客列车回送时，应进行滚动试验。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-W-J0037",
+    "expectedStem": "(《机统规》第19条) C6修或大修、C5修或轻大修、C4修或中修机车入厂、段修理前拆卸行车安全设备时，自实际拆卸时起至完成交出时止转入其他检修机车",
+    "sourceId": "U-X-S0588",
+    "sourceQuote": "C6修或大修、C5修或轻大修、C4修或中修机车入厂、段修理前拆卸行车安全设备时，自实际拆卸时起至完成交出时止按非运用其他机车统计。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 2,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-W-J0232",
+    "expectedStem": "(《机统规》第38条) 机车总走行公里为实际走行公里及换算走行公里之和",
+    "sourceId": "U-N-S0392",
+    "sourceQuote": "机车总走行公里：为沿线走行公里及换算走行公里之和",
+    "sourceRule": "negative_statement_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-W-J0340",
+    "expectedStem": "(《机运规》第69条) 客运列车不应附挂回送机车，但担当客运列车任务的客运机车走行部和制动装置良好时，在保证安全的前提下可随客运列车附挂回送，并按总公司调度命令办理",
+    "sourceId": "U-X-J0079",
+    "sourceQuote": "旅客列车不应附挂回送机车，但担当旅客列车任务的客运机车走行部和制动装置良好时，在保证安全的前提下可随旅客列车附挂回送，并按总公司调度命令办理。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0024",
+    "expectedStem": "《铁路机车调度工作规则》规定发生涉及机务铁路交通和安全生产事故时，机车调度要迅速了解情况、积极配合、协助相关调度处置，并及时向主管领导报告。",
+    "sourceId": "U-N-S0102",
+    "sourceQuote": "《铁路机车调度工作规则》规定发生涉及机务铁路交通和安全生产事故时，机车调度要迅速了解情况、积极配合、协助相关调度处置，并及时向上级机车调度员报告。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 3,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0071",
+    "expectedStem": "当列车（机车）在运行中施行制动时，从制动开始到全列车闸瓦突然同时以最大压力压紧车轮的假定瞬间，这段时间称为制动空走距离。",
+    "sourceId": "U-N-J0072",
+    "sourceQuote": "当列车（机车）在运行中施行制动时，从制动开始到全列车闸瓦突然同时以最大压力压紧车轮的假定瞬间，这段时间称为制动空走时间。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0101",
+    "expectedStem": "繁忙干线货运列车脱轨30辆以上并中断铁路行车48h以上的，为特别重大事故。",
+    "sourceId": "U-N-S0255",
+    "sourceQuote": "繁忙干线货运列车脱轨60辆以上并中断铁路行车48小时以上的，为特别重大事故。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 3,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0113",
+    "expectedStem": "行车工作必须坚持集中领导、统一指挥、人人负责的原则。",
+    "sourceId": "E-P0287",
+    "sourceQuote": "行车工作必须坚持集中领导、统一指挥、逐级负责的原则。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0148",
+    "expectedStem": "机车牵引力是与列车运行方向相同并可以由司机根据需要调节的运行阻力。",
+    "sourceId": "U-N-J0147",
+    "sourceQuote": "机车牵引力是与列车运行方向相同并可以由司机根据需要调节的外力。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0211",
+    "expectedStem": "列车退行未得到后方站（线路所）车站值班员准许，不得退行到车站的最外方预告标或预告信号机（双线区间为邻线预告标或特设的预告标）的外方。",
+    "sourceId": "j2-1460",
+    "sourceQuote": "《技规》第372条规定：未得到后方站(线路所)车站值班员准许，不得退行到车站的最外方预告标或预告信号机(双线区间为邻线预告标或特设的预告标)的内方。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0229",
+    "expectedStem": "列车在运行中任何情况下都存在的阻力称为总阻力。",
+    "sourceId": "U-N-J0228",
+    "sourceQuote": "列车在运行中任何情况下都存在的阻力称为基本阻力。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0233",
+    "expectedStem": "列车制动力是与列车运行方向相同、阻碍列车运行的、司机可以根据需要调节的外力。",
+    "sourceId": "U-N-J0232",
+    "sourceQuote": "列车制动力是与列车运行方向相反、阻碍列车运行的、司机可以根据需要调节的外力。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0240",
+    "expectedStem": "旅行时间为自始发站出发时起至终到站到达时止的纯运行时间。",
+    "sourceId": "U-W-J0131",
+    "sourceQuote": "(《机统规》第21条) 旅行时间为自始发站出发时起至终到站到达时止的全部时间",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0275",
+    "expectedStem": "铁路行车组织工作，必须贯彻安全生产的方针，坚持高度集中、统一指挥的原则。",
+    "sourceId": "U-X-J0196",
+    "sourceQuote": "铁路行车组织工作，必须贯彻安全生产的方针，坚持高度集中、统一领导的原则。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1227",
+    "expectedStem": "《行规》第27条对货物列车中编挂车辆的补充规定矿石车不允许与C63和C63A型敞车、C76系列敞车、70t级货车、80t级及以上货车装用16、17号车钩的货车直接连挂。",
+    "sourceId": "j1-1228",
+    "sourceQuote": "《行规》第27条对货物列车中编挂车辆的补充规定客车不允许与C63和C63A型敞车、C76系列敞车、70t级货车、80t级及以上货车装用16、17号车钩的货车直接连挂。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1230",
+    "expectedStem": "《行规》第27条对货物列车中编挂车辆的补充规定中客车不允许与C63和C63A型敞车、C76系列敞车、60t级货车、70t级及以上货车装用16、17号车钩的货车直接连挂。",
+    "sourceId": "j1-0745",
+    "sourceQuote": "《行规》第27条对货物列车中编挂车辆的补充规定中客车不允许与C63和C63A型敞车、C76系列敞车、70t级货车、80t级及以上货车装用16、17号车钩的货车直接连挂。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1231",
+    "expectedStem": "《行规》第27条对货物列车中编挂车辆的补充规定中客车不允许与C63和C63A型敞车、C76系列敞车、70t级货车、75t级及以上货车装用16、17号车钩的货车直接连挂。",
+    "sourceId": "j1-0745",
+    "sourceQuote": "《行规》第27条对货物列车中编挂车辆的补充规定中客车不允许与C63和C63A型敞车、C76系列敞车、70t级货车、80t级及以上货车装用16、17号车钩的货车直接连挂。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1388",
+    "expectedStem": "《行规》第28条 列车牵引重量尾数波动规定为：货物列车牵引重量允许上下波动82t以内，计长允许欠1.2以内。",
+    "sourceId": "j1-0803",
+    "sourceQuote": "《行规》第28条 列车牵引重量尾数波动规定为：货物列车牵引重量允许上下波动81t以内，计长允许欠1.3以内。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1396",
+    "expectedStem": "《行规》第28条 货物列车临时减吨的办理程序车站值班员向列车调度员汇报(说明理由及减吨值等)，列车调度员报告调度所值班主任批准，调度所布置有关车站进行摘车或加挂补机作业。减吨值可根据具体情况减牵引定数的10%～20%。",
+    "sourceId": "j1-0806",
+    "sourceQuote": "《行规》第28条 货物列车临时减吨的办理程序车站值班员向列车调度员汇报(说明理由及减吨值等)，列车调度员报告调度所值班主任批准，调度所布置有关车站进行减吨或加挂补机作业。减吨值可根据具体情况减牵引定数的10%～20%。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1590",
+    "expectedStem": "《行规》第57条规定：调车作业中试拉的规定:连续连挂后及推送车辆运行前、解体列车及列车摘挂的最后一钩作业完了必须试拉。",
+    "sourceId": "j1-1589",
+    "sourceQuote": "《行规》第57条规定：调车作业中试拉的规定:连续连挂后及推送车辆运行前、编组列车及列车摘挂的最后一钩作业完了必须试拉。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1691",
+    "expectedStem": "《行规》第60条：尽头线取送时，停留车辆距末端站台(包括设有车钩的端站台)或车挡(挡车器)近于10m时，距停留车30m一度停车，通知司机严格控制速度，连挂速度不超过 5km/h。",
+    "sourceId": "j1-1034",
+    "sourceQuote": "《行规》第60条：尽头线取送时，停留车辆距末端站台(包括设有车钩的端站台)或车挡(挡车器)近于10m时，距停留车30m一度停车，通知司机严格控制速度，连挂速度不超过 3km/h。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-0999",
+    "expectedStem": "《技规》第322条规定：使用电话闭塞法行车，办理电话闭塞时，请求闭塞应发出电话记录号码",
+    "sourceId": "j2-0995",
+    "sourceQuote": "《技规》第322条规定：使用电话闭塞法行车，办理电话闭塞时，承认闭塞应发出电话记录号码",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-1356",
+    "expectedStem": "《技规》第360条规定：接发列车时，接发车人员应携带无线调车灯显设备、持手信号旗(灯)，站在规定地点接送列车，注意列车运行和货物装载状态。",
+    "sourceId": "U-X-F0251",
+    "sourceQuote": "接发列车时，接发车人员应携带列车无线调度通信设备、持手信号旗（灯），站在规定地点接送列车，注意列车运行和货物装载状态。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "dv-0018",
+    "expectedStem": "附挂回送机车应挂于本务机车次位，每列不得超过 1.2 台",
+    "sourceId": "U-W-F0233",
+    "sourceQuote": "(《机运规》第68条）附挂回送机车应挂于本务机车次位，每列不得超过2台；",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "dv-0160",
+    "expectedStem": "附挂回送机车应挂于本务机车次位，每列不得超过1.2台",
+    "sourceId": "U-W-F0233",
+    "sourceQuote": "(《机运规》第68条）附挂回送机车应挂于本务机车次位，每列不得超过2台；",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "dv-0210",
+    "expectedStem": "遇天气恶劣，信号机显示距离不足120 m时，司机或车站值班员须立即报告列车调度员，列车调度员应及时发布调度命令，改按天气恶劣难以辨认信号的办法行车。",
+    "sourceId": "U-X-S0370",
+    "sourceQuote": "遇天气恶劣，信号机显示距离不足200m时，司机或车站值班员须立即报告列车调度员，列车调度员应及时发布调度命令，改按天气恶劣难以辨认信号的办法行车。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0053",
+    "expectedStem": "补机在超过补机区段运行时，其超过部分无调度命令时按重联统计。",
+    "sourceId": "U-X-S0556",
+    "sourceQuote": "补机超过补机区段运行时，其超过部分无调度命令按有动力附挂统计。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0106",
+    "expectedStem": "各相绕组的首端与首端之间的电压称相电压。",
+    "sourceId": "U-X-F0559",
+    "sourceQuote": "三相交流电各相绕组的首端与尾端之间的电压称为相电压。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0115",
+    "expectedStem": "换算走行公里中调车工作每小时作业时间换算15km。",
+    "sourceId": "U-X-F0390",
+    "sourceQuote": "换算走行公里：调车工作每小时作业时间换算20公里。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0116",
+    "expectedStem": "换算走行公里中有动力停留每小时换算5km。",
+    "sourceId": "U-X-F0393",
+    "sourceQuote": "换算走行公里：有动力停留每小时换算4公里",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0172",
+    "expectedStem": "机务段自定（报铁路局备案）的加装改造项目的机车，自实际开始时起至完成交出时止，按非运用其他统计。",
+    "sourceId": "U-N-S0394",
+    "sourceQuote": "机务段报局备案的加装改造项目的机车，自实际开始时起至完成交车时止按其他检修机车统计。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0190",
+    "expectedStem": "空车走行率为重车走行公里占空车走行公里的比重。",
+    "sourceId": "U-X-F0399",
+    "sourceQuote": "空车走行率：为空车走行公里与重车走行公里的比值。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0235",
+    "expectedStem": "列车中制动软管连结，有列检作业的始发列车由列检人员负责；无列检作业的，由机车乘务员负责。",
+    "sourceId": "j2-0456",
+    "sourceQuote": "《技规》第265条规定：列车中软管的连结，有列检作业的始发列车由列检人员负责；无列检作业的，由调车作业人员负责。",
+    "sourceRule": "original_text",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0242",
+    "expectedStem": "每日事故的统计时间，由上一日0时至当日0时止。",
+    "sourceId": "U-X-S0524",
+    "sourceQuote": "每日事故的统计时间，由上一日18时至当日18时止。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 2,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0271",
+    "expectedStem": "提高支配机车日车公里，应提高非运用机车的台日数。",
+    "sourceId": "U-N-J0272",
+    "sourceQuote": "提高支配机车日车公里，应提高运用机车的日车公里。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-0329",
+    "expectedStem": "《技规》第258条规定：单机挂车时，应挂列尾装置。",
+    "sourceId": "j1-0317",
+    "sourceQuote": "《技规》第258条规定：单机挂车时，可不挂列尾装置。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-0383",
+    "expectedStem": "《技规》第285条规定：利用本务机车进行调车作业时，只能由车站值班员担任指挥工作。",
+    "sourceId": "j1-0045",
+    "sourceQuote": "《技规》第285条规定：利用本务机车进行调车作业时，可由车站值班员或助理值班员担任指挥工作。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-0384",
+    "expectedStem": "《技规》第285条规定：利用本务机车进行调车作业时，只能由助理值班员担任指挥工作。",
+    "sourceId": "j1-0045",
+    "sourceQuote": "《技规》第285条规定：利用本务机车进行调车作业时，可由车站值班员或助理值班员担任指挥工作。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-0445",
+    "expectedStem": "《技规》第292条规定：在调车作业中，牵引车辆运行时，前方进路的确认由调车作业人员负责；",
+    "sourceId": "j1-0062",
+    "sourceQuote": "《技规》第292条规定：在调车作业中，牵引车辆运行时，前方进路的确认由司机负责；",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-0498",
+    "expectedStem": "《技规》第293条规定：旅客未上下车完毕，除本务机车、补机摘挂作业外，在注意安全的情况下，可以进行旅客列车(车底)的连挂作业。",
+    "sourceId": "U-X-J0237",
+    "sourceQuote": "旅客未上下车完毕，除本务机车、补机摘挂作业外，不得进行旅客列车（车底）的连挂作业。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-0529",
+    "expectedStem": "《技规》第298条规定：人力制动机作用必须良好，有货运人员负责制动。",
+    "sourceId": "j1-0528",
+    "sourceQuote": "《技规》第298条规定：手推调车,人力制动机作用必须良好，有胜任人员负责制动。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1301",
+    "expectedStem": "《行规》第27条 小运转列车及调车隔离的规定小运转列车，按《技规》规定隔离。",
+    "sourceId": "j1-1299",
+    "sourceQuote": "《行规》第27条 小运转列车及调车隔离的规定小运转列车，按铁路车辆编组隔离表规定隔离。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1302",
+    "expectedStem": "《行规》第27条 小运转列车及调车隔离的规定小运转列车，按《行规》规定隔离。",
+    "sourceId": "j1-1299",
+    "sourceQuote": "《行规》第27条 小运转列车及调车隔离的规定小运转列车，按铁路车辆编组隔离表规定隔离。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1348",
+    "expectedStem": "《行规》第27条 其他车辆编组隔离限制要求：蜜蜂车和原油车编在同一列车内时应隔离2辆以上，并将蜜蜂车挂在原油车的前部。",
+    "sourceId": "j1-1347",
+    "sourceQuote": "《行规》第27条 其他车辆编组隔离限制要求：蜜蜂车和生石灰车编在同一列车内时应隔离2辆以上，并将蜜蜂车挂在生石灰车的前部。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1349",
+    "expectedStem": "《行规》第27条 其他车辆编组隔离限制要求蜜蜂车和生石灰车编在同一列车内时应隔离2辆以上，并将生石灰车挂在蜜蜂车的前部。",
+    "sourceId": "j1-1347",
+    "sourceQuote": "《行规》第27条 其他车辆编组隔离限制要求：蜜蜂车和生石灰车编在同一列车内时应隔离2辆以上，并将蜜蜂车挂在生石灰车的前部。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1716",
+    "expectedStem": "《行规》第61条：调动装有危险货物车辆时，车站与洗罐站、油库线等企业签订安全协议，规定作业限制。",
+    "sourceId": "j1-1049",
+    "sourceQuote": "《行规》第61条：调动装有危险货物车辆时，车站与洗罐站、油库线等企业签订安全协议，规定调车机作业区域及安全措施。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 2,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j1-1754",
+    "expectedStem": "手推调车作业，推车人员应在车辆两侧地面上推动车辆，有站台时可以站在站台上推车。()",
+    "sourceId": "j1-1069",
+    "sourceQuote": "手推调车作业，推车人员应在车辆两侧地面上推动车辆，禁止站在站台上推车。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-0265",
+    "expectedStem": "《技规》第253条规定：半自动闭塞区段旅客列车尾部须挂列尾装置",
+    "sourceId": "j2-0280",
+    "sourceQuote": "《技规》第253条规定：半自动闭塞区段货物列车尾部须挂列尾装置",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-0267",
+    "expectedStem": "《技规》第253条规定：半自动闭塞区段军用列车尾部须挂列尾装置",
+    "sourceId": "j2-0280",
+    "sourceQuote": "《技规》第253条规定：半自动闭塞区段货物列车尾部须挂列尾装置",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-0269",
+    "expectedStem": "《技规》第253条规定：半自动闭塞区段路用列车尾部须挂列尾装置",
+    "sourceId": "j2-0280",
+    "sourceQuote": "《技规》第253条规定：半自动闭塞区段货物列车尾部须挂列尾装置",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-1057",
+    "expectedStem": "《技规》第338条规定：遇天气恶劣，信号机显示距离不足200 m时，按照列车调度员发布的调度命令，改按电话闭塞法行车。",
+    "sourceId": "j2-1055",
+    "sourceQuote": "《技规》第338条规定：遇天气恶劣，信号机显示距离不足200 m时，按照列车调度员发布的调度命令，改按天气恶劣难以辨认信号的办法行车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-1058",
+    "expectedStem": "《技规》第338条规定：遇天气恶劣，信号机显示距离不足200 m时，按照列车调度员发布的调度命令，改按站间闭塞行车。",
+    "sourceId": "j2-1055",
+    "sourceQuote": "《技规》第338条规定：遇天气恶劣，信号机显示距离不足200 m时，按照列车调度员发布的调度命令，改按天气恶劣难以辨认信号的办法行车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-1394",
+    "expectedStem": "《技规》第363条规定：列车在站内临时停车，待停车原因消除且继续运行时，系司机主动停车时，由车辆乘务员组织发车。",
+    "sourceId": "j2-1391",
+    "sourceQuote": "《技规》第363条规定：列车在站内临时停车，待停车原因消除且继续运行时，系司机主动停车时，自行起动列车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-1396",
+    "expectedStem": "《技规》第363条规定：列车在站内临时停车，待停车原因消除且继续运行时，系其他列车乘务人员使用紧急制动阀(紧急制动装置)停车的，由司机自行起动列车。",
+    "sourceId": "j2-1395",
+    "sourceQuote": "《技规》第363条规定：列车在站内临时停车，待停车原因消除且继续运行时，系其他列车乘务人员使用紧急制动阀(紧急制动装置)停车的，由车辆乘务员(随车机械师)通知司机开车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-1400",
+    "expectedStem": "《技规》第363条规定：列车在站内临时停车，待停车原因消除且继续运行时，系车站接发车人员使列车在站内临时停车的，由司机自行起动列车。",
+    "sourceId": "j2-1402",
+    "sourceQuote": "《技规》第363条规定：列车在站内临时停车，待停车原因消除且继续运行时，系车站接发车人员使列车在站内临时停车的，由车站组织发车。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 2,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "j2-1481",
+    "expectedStem": "《技规》第372条规定：车站接到列车退行的报告后，除立即报告列车调度员外，根据线路占用情况，可按调车方式将列车接入站内。",
+    "sourceId": "j2-1479",
+    "sourceQuote": "《技规》第372条规定：车站接到列车退行的报告后，除立即报告列车调度员外，根据线路占用情况，可开放进站信号机或按引导办法将列车接入站内。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "sg-0218",
+    "expectedStem": "连续中断正线行车(上、下行正线之一)45分钟以上1小时以下属于事件苗头",
+    "sourceId": "sg-0233",
+    "sourceQuote": "连续中断正线行车(上、下行正线之一)30分钟以上45分钟以下属于事件苗头。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "scope": "仅按所附题库给定答案逐字对照，不认定为现行规章审定；保留原题和原答案。"
+  },
+  {
+    "id": "U-N-J0264",
+    "expectedStem": "使用无线调车灯显信号时，起动信号为绿、红灯交替后绿灯长亮。",
+    "sourceId": "U-N-K0062",
+    "sourceQuote": "(3)绿灯闪数次后熄灭—起动信号。\n(4)绿、红灯交替后绿灯长亮—连结信号。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "correctedText": "使用无线调车灯显信号时，起动信号为绿灯闪数次后熄灭。",
+    "explanation": "题干把连结信号当成起动信号。原题库列明：绿灯闪数次后熄灭是起动信号；绿、红灯交替后绿灯长亮是连结信号。",
+    "scope": "按所附题库原文对照；不改原题答案。"
+  }
+]

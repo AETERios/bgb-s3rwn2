@@ -1,0 +1,18 @@
+{
+  "version": "shiguang-unified-20261129-v10-r36",
+  "passed": 12,
+  "checks": [
+    "Newly reviewed judgment shows exact colored differences only after answering",
+    "Previous formula correction remains visible",
+    "Conflicting source is visibly flagged instead of asserted as a verified correction",
+    "Report loads complete coverage and explicitly counts unresolved and conflicting evidence",
+    "Question search opens original question, comparison and source details",
+    "Quarantined incomplete source is included in the audit",
+    "Report exposes conflicting evidence",
+    "Conflict filter returns audit rows",
+    "Report is read-only and never runs application code or changes stored progress",
+    "Mobile report fits viewport",
+    "Desktop report fits viewport",
+    "No browser runtime errors"
+  ]
+}

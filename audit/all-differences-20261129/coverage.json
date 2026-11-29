@@ -1,0 +1,34 @@
+{
+  "revision": "bank-evidence-20261129-r36",
+  "baselineCommit": "6368c0d",
+  "originalOptionRecords": 19011,
+  "negativeStatementQuestions": 37,
+  "recognizedTrueStatements": 2989,
+  "recognizedFalseStatements": 8593,
+  "positiveFactKeys": 7297,
+  "exactCounterexampleKeys": 9023,
+  "choiceQuestions": 4842,
+  "choiceQuestionsWithExplanations": 2933,
+  "optionStatuses": {
+    "pending": 7341,
+    "bank_supported": 751,
+    "bank_option_contrast": 2161,
+    "answer_reconstruction": 6316,
+    "answer_supported": 2218,
+    "false_without_correction": 100,
+    "reference": 90,
+    "conflict": 27,
+    "verified_bank": 7
+  },
+  "newlyResolvedPendingJudgments": 0,
+  "additionalJudgmentConflicts": 0,
+  "judgmentStatuses": {
+    "original_correction": 404,
+    "existing_verified": 117,
+    "pending": 382,
+    "bank_option_contrast": 216,
+    "conflict": 38,
+    "verified_web": 1,
+    "bank_contrast": 530
+  }
+}
