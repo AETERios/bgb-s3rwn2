@@ -1,5 +1,5 @@
 {
-  "version": "shiguang-unified-20261129-v10-r28",
+  "version": "shiguang-unified-20261129-v10-r29",
   "passed": 8,
   "checks": [
     "First Enter only focuses choices; arrows and held Enter do not answer or change records",

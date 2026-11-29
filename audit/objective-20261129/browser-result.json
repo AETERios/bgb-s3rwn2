@@ -1,0 +1,12 @@
+{
+  "version": "shiguang-unified-20261129-v10-r29",
+  "passed": 6,
+  "checks": [
+    "Screenshot question explains both false C and true-but-not-asked D, cites original sources and preserves wrong grading",
+    "The explanation also appears after a correct answer to a negative-stem question",
+    "Unsupported options explicitly remain pending without invented factual corrections",
+    "Automatic exact matches are labelled reference evidence, not verified semantic explanations",
+    "Multiple choice explanations appear only on confirmation and distinguish missed selections",
+    "No browser errors"
+  ]
+}

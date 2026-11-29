@@ -1,0 +1,11 @@
+{
+  "objectiveQuestions": 4842,
+  "questionsWithReferences": 130,
+  "referenceOptions": 182,
+  "manuallyVerifiedOptions": 3,
+  "retrieval": {
+    "verbatim": 179,
+    "definition_reference": 2
+  },
+  "note": "原文匹配不等于错误原因已全部核实；缺少依据的内容不自动编造。"
+}
