@@ -9,8 +9,8 @@ const state={...saved,entries:saved.entries||{},days:saved.days||{},focusMinutes
 let collection,current,groupMap,sourceMap,referenceVisible=false,result=null,storageOK=true,writingTimer;
 const localDay=(n=Date.now())=>{const d=new Date(n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 function today(){const key=localDay();return state.days[key]||(state.days[key]={ms:0,rounds:0,plan:[0,6].includes(new Date().getDay())?360:120});}
-function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));storageOK=true;return true;}catch{storageOK=false;$('save-status').textContent='保存失败，请复制草稿备份，检查浏览器存储空间';return false;}}
-function flushDraft(){clearTimeout(writingTimer);if(!current||!current.passages.length)return;const previous=state.entries[current.id]||{};state.entries[current.id]={...previous,text:$('draft').value,updatedAt:Date.now()};if(persist())$('save-status').textContent='草稿已保存';}
+function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));storageOK=true;window.ShiguangProgress?.schedule();return true;}catch{storageOK=false;$('save-status').textContent='保存失败，请复制草稿备份，检查浏览器存储空间';return false;}}
+function flushDraft(){clearTimeout(writingTimer);writingTimer=null;if(!current||!current.passages.length)return;const previous=state.entries[current.id]||{};if(previous.text===$('draft').value)return;state.entries[current.id]={...previous,text:$('draft').value,updatedAt:Date.now()};if(persist())$('save-status').textContent='草稿已保存';}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function normalized(text,ignore=state.ignorePunctuation){return Array.from(text).filter(c=>!(/\s/u.test(c))&&!(ignore&&/\p{P}/u.test(c))).join('');}
 // Character edit distance with compact backtracking, preserving all source characters.
@@ -85,7 +85,7 @@ function submit(){
   if(!current?.passages.length)return;
   if(!normalized($('draft').value,false)){$('editor-message').textContent='先写一点内容，再提交对照。';$('draft').focus();return;}
   flushDraft();result=compareText(expectedText(),$('draft').value,!!state.ignorePunctuation);
-  state.entries[current.id].checked={draft:$('draft').value,stats:result.stats,ignorePunctuation:!!state.ignorePunctuation,at:Date.now()};persist();renderReference();renderList();$('editor-message').textContent=result.exact?'这一遍已对齐原文。可以休息片刻，再遮住重写一遍。':'右侧已标出差异，按原文补齐后可再次提交。';
+  state.entries[current.id].updatedAt=Date.now();state.entries[current.id].checked={draft:$('draft').value,stats:result.stats,ignorePunctuation:!!state.ignorePunctuation,at:Date.now()};persist();renderReference();renderList();$('editor-message').textContent=result.exact?'这一遍已对齐原文。可以休息片刻，再遮住重写一遍。':'右侧已标出差异，按原文补齐后可再次提交。';
 }
 // A deadline-based clock continues accurately in background tabs and stops at each round.
 const clock=state.clock||(state.clock={mode:'focus',remaining:state.focusMinutes*60000,running:false,anchor:0});
@@ -142,4 +142,25 @@ async function init(){
     window.__DICTATION_TEST__={state,clock,compareText,updateClock,renderClock,localDay,get current(){return current;},collection};
   }catch(error){$('load-error').hidden=false;$('load-error').textContent='题库暂时未载入，请联网后刷新页面重试。'+error.message;$('bank-summary').textContent='题库加载失败';}
 }
+function attachCloud(){
+ const P=ShiguangProgress;
+ function apply(data){
+  P.validate(data);if(writingTimer){flushDraft();writingTimer=null;}
+  const app=P.mergeApp(P.read(P.APP_KEY),data.app);if(app&&!P.same(app,P.read(P.APP_KEY)))localStorage.setItem(P.APP_KEY,JSON.stringify(app));
+  const merged=P.mergeDesktop(state,data.desktop);if(!P.same(merged,state)){
+   const old=state.entries[current?.id]?.text;Object.assign(state,merged);localStorage.setItem(STORE_KEY,JSON.stringify(state));
+   const next=state.entries[current?.id]?.text;if(current&&next!==old){$('draft').value=next||'';result=null;}
+  }
+ }
+ P.attach({snapshot:(dated=true)=>P.envelope(P.read(P.APP_KEY),state,dated),apply,external(e){if(e.key===STORE_KEY&&e.newValue)apply(P.envelope(null,JSON.parse(e.newValue),false));}});
+ $('desktop-offline').addEventListener('click',async()=>{try{await navigator.serviceWorker.ready;const worker=navigator.serviceWorker.controller;if(!worker)throw Error('请联网刷新后重试');$('desktop-offline-status').textContent='正在下载，请保持联网…';const data=await new Promise((resolve,reject)=>{const c=new MessageChannel(),timer=setTimeout(()=>reject(Error('下载尚未完成，请稍后重试')),60000);c.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);};worker.postMessage({type:'BGB_PREPARE'},[c.port2]);});$('desktop-offline-status').textContent=data.desktopReady?'电脑默写室离线已就绪':'部分文件未下载完成，请联网重试';}catch(e){$('desktop-offline-status').textContent=e.message;}});
+ navigator.serviceWorker?.ready.then(()=>{const worker=navigator.serviceWorker.controller;if(!worker){$('desktop-offline-status').textContent='请点击准备离线题库';return;}const c=new MessageChannel();c.port1.onmessage=e=>{$('desktop-offline-status').textContent=e.data.desktopReady?'电脑默写室离线已就绪':'请点击准备离线题库，完成下载';};worker.postMessage({type:'BGB_STATUS'},[c.port2]);});
+ const status=()=>{$('desktop-sync-status').textContent=P.status.text;};window.addEventListener('shiguang-sync-status',status);status();
+ for(const name of ['login','signup','now','logout'])$('cloud-'+name).addEventListener('click',async()=>{try{
+  if(name==='logout')P.logout();else if(name==='now')await P.sync();else{await P.login($('cloud-email').value.trim(),$('cloud-password').value,name==='signup');$('cloud-password').value='';}
+ }catch(e){$('desktop-sync-status').textContent=e.message;}});
+ $('desktop-export').addEventListener('click',async()=>{try{flushDraft();const file=await P.makeFile(P.envelope(P.read(P.APP_KEY),state));P.download(file);}catch(e){$('desktop-sync-status').textContent=e.message;}});
+ $('desktop-import').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>16*1024*1024)throw Error('文件过大');const data=await P.decode(await f.arrayBuffer());localStorage.setItem('shiguang-before-import-v1',JSON.stringify(P.envelope(P.read(P.APP_KEY),state)));apply(data);P.schedule();$('desktop-sync-status').textContent='进度已合并，导入前已备份';}catch(err){$('desktop-sync-status').textContent=err.message;}finally{e.target.value='';}});
+}
+attachCloud();
 init();

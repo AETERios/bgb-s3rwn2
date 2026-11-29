@@ -1,29 +1,53 @@
-const CACHE = "jdbg-app-shiguang-unified-20261129-v10-r36";
-const ASSETS = ["./focus-companion.js?v=20261128-r23", "./desktop.html", "./desktop.css?v=20261128-r23", "./desktop.js?v=20261128-r23", "./audit/jidiao-merged-20261126/collection-data.json?v=20261128-r23", "./", "./?v=shiguang-unified-20261129-v10-r36", "./index.html", "./design-v3.css", "./manifest.webmanifest", "./icon-180-v3.png", "./icon-192-v3.png", "./icon-512-v3.png"];
-self.addEventListener("install", e => {
-  const requests = ASSETS.map(asset => new Request(new URL(asset, self.location.href), {cache:"reload"}));
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(requests)).then(() => self.skipWaiting()));
+const CACHE = "jdbg-app-shiguang-unified-20261129-v10-r37";
+const CORE=["./index.html","./design-v3.css","./progress-sync.js?v=20261129-r37","./focus-companion.js?v=20261128-r23"];
+const DESKTOP=["./desktop.html","./desktop.css?v=20261129-r37","./desktop.js?v=20261129-r37","./audit/jidiao-merged-20261126/collection-data.json?v=20261128-r23"];
+const OPTIONAL=["./manifest.webmanifest","./icon-180-v3.png","./icon-192-v3.png","./icon-512-v3.png"];
+const absolute=path=>new URL(path,self.location.href).href;
+async function cacheOne(cache,path){const response=await fetch(new Request(absolute(path),{cache:"reload"}));if(!response.ok||response.redirected)throw Error("缓存失败 "+path);await cache.put(absolute(path),response);}
+self.addEventListener("install",event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  // Cache the large bank once. Only required resources gate installation.
+  for(const path of CORE)await cacheOne(cache,path);
+  await self.skipWaiting();
+ })());
 });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("jdbg-app-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener("activate",event=>{
+ event.waitUntil((async()=>{
+  await self.clients.claim();
+  const cache=await caches.open(CACHE);
+  await Promise.allSettled([...DESKTOP,...OPTIONAL].map(path=>cacheOne(cache,path)));
+  // Keep the previous cache as fallback; study storage is never touched.
+  const old=(await caches.keys()).filter(k=>k.startsWith("jdbg-app-")&&k!==CACHE);
+  await Promise.all(old.slice(0,-1).map(k=>caches.delete(k)));
+ })());
 });
-self.addEventListener("message", e => {
-  if(e.data?.type === "BGB_VERSION") e.ports[0]?.postMessage({cache:CACHE});
+async function status(){const cache=await caches.open(CACHE);const core=await Promise.all(CORE.map(p=>cache.match(absolute(p))));const desktop=await Promise.all(DESKTOP.map(p=>cache.match(absolute(p))));return{cache:CACHE,ready:core.every(Boolean),desktopReady:desktop.every(Boolean),error:core.every(Boolean)?"":"题库资源尚未全部下载"};}
+self.addEventListener("message",event=>{
+ if(event.data?.type==="BGB_VERSION")event.ports[0]?.postMessage({cache:CACHE});
+ if(event.data?.type==="BGB_STATUS")event.waitUntil(status().then(s=>event.ports[0]?.postMessage(s)));
+ if(event.data?.type==="BGB_PREPARE")event.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled([...CORE,...DESKTOP,...OPTIONAL].map(p=>cacheOne(c,p)));event.ports[0]?.postMessage(await status())})());
 });
-self.addEventListener("fetch", e => {
-  if(e.request.method !== "GET") return;
-  const url = new URL(e.request.url);
-  if(url.origin !== self.location.origin) return;
-  // sw.js 自身永远走网络、绝不缓存，否则 reg.update() 会命中旧 sw.js 导致 SW 永不更新。
-  if(url.pathname.endsWith("/sw.js")){ e.respondWith(fetch(e.request, {cache:"no-store"})); return; }
-  const network = () => fetch(e.request, e.request.mode === "navigate" ? {cache:"reload"} : undefined).then(resp => {
-    if(resp.ok && !resp.redirected){ const copy = resp.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-    return resp;
-  });
-  // 导航优先走网络，断网回退到缓存；同源静态资源先读缓存。
-  if(e.request.mode === "navigate"){
-    e.respondWith(network().catch(() => caches.open(CACHE).then(c => c.match(e.request).then(hit => hit || c.match(new URL("./index.html", self.location.href))))));
-  }else{
-    e.respondWith(caches.open(CACHE).then(c => c.match(e.request)).then(hit => hit || network()));
-  }
+async function findCached(request){
+ const url=new URL(request.url),pathname=url.pathname;
+ const all=[CACHE,...(await caches.keys()).filter(k=>k.startsWith("jdbg-app-")&&k!==CACHE).reverse()];
+ const isApp=pathname===new URL('./',self.location.href).pathname||pathname===new URL('./index.html',self.location.href).pathname;
+ for(const name of all){const cache=await caches.open(name);const hit=await cache.match(request)||await cache.match(request,{ignoreSearch:true});if(hit)return hit;
+  if(isApp){const index=await cache.match(absolute('./index.html'));if(index)return index;}
+ }
+ return null;
+}
+self.addEventListener("fetch",event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=="GET"||url.origin!==self.location.origin)return;
+ if(url.pathname.endsWith('/sw.js')){event.respondWith(fetch(request,{cache:'no-store'}));return;}
+ const known=[...CORE,...DESKTOP,...OPTIONAL].find(p=>new URL(p,self.location.href).pathname===url.pathname);
+ const network=async()=>{const response=await fetch(request,{cache:request.mode==='navigate'?'no-cache':'default'});if(request.mode==='navigate'&&!response.ok)throw Error('页面暂不可用');if(response.ok&&!response.redirected&&known){const c=await caches.open(CACHE);await c.put(request.url,response.clone());}return response;};
+ if(request.mode==='navigate'){
+  event.respondWith((async()=>{
+   const cached=await findCached(request),pending=network();event.waitUntil(pending.catch(()=>{}));
+   if(cached)return Promise.race([pending.catch(()=>cached),new Promise(resolve=>setTimeout(()=>resolve(cached),3500))]);
+   try{return await pending}catch{return new Response('离线题库还未下载完成，请联网打开一次并等待“离线题库已就绪”。',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})}
+  })());
+ }else if(known){const expected=new URL(known,self.location.href);event.respondWith(url.search!==expected.search?network().catch(()=>findCached(request)):findCached(request).then(hit=>hit||network()));}
 });

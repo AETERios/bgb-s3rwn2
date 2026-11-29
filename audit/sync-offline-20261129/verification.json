@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-29T12:58:23.139Z",
+  "results": [
+    {
+      "name": "private progress lossless codec and malformed rejection",
+      "oldBytes": 51077,
+      "codeBytes": 21457,
+      "fileBytes": 16093,
+      "records": 406,
+      "clozes": 54
+    },
+    {
+      "name": "record union, cloze conflicts, explicit reset, convergence"
+    },
+    {
+      "name": "real cloud two-device concurrent merge"
+    },
+    {
+      "name": "expired session refresh restores sync"
+    },
+    {
+      "name": "real cloud account isolation",
+      "anon": 401,
+      "crossRead": 0,
+      "crossUpdate": 204,
+      "crossInsert": 403,
+      "ownerChange": 403
+    },
+    {
+      "name": "offline queue reconnect and logout retains progress"
+    },
+    {
+      "name": "offline PWA and desktop reload, optional failure tolerated, no JS errors",
+      "groups": 181
+    }
+  ]
+}
