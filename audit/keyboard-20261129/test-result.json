@@ -1,12 +1,15 @@
 {
-  "version": "shiguang-unified-20261129-v10-r27",
-  "passed": 9,
+  "version": "shiguang-unified-20261129-v10-r28",
+  "passed": 12,
   "checks": [
     "Enter moves between blanks without submitting early",
     "First Enter checks answers; holding Enter cannot skip the result",
     "A separate second Enter grades once and focuses the next question",
     "The Enter workflow works on consecutive questions",
-    "Wrong or missing answers do not advance on another Enter",
+    "Wrong answers focus retry-next; held Enter waits, separate Enter records a wrong answer without overriding",
+    "Missing answers also advance as wrong answers through a separate Enter",
+    "Reveal-answer focuses retry-next and Enter does not mark the answer correct",
+    "Explicit mouse override still works and only then allows correct grading",
     "Chinese IME confirmation is not treated as answer submission",
     "Stage completion focuses Continue and holding Enter does not skip the stage",
     "A separate Enter continues the stage without grading and focuses the next blank",

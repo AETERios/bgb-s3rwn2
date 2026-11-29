@@ -368,7 +368,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261129-v10-r27";
+const APP_VERSION = "shiguang-unified-20261129-v10-r28";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 if("serviceWorker" in navigator){
@@ -1087,6 +1087,10 @@ function pauseStudy(){
   tickTime();
   if(ui.mode === "day") markSess();
   flush(); ui.studying = false; document.body.classList.remove("studying"); render(); window.scrollTo(0, 0);
+}
+function focusFillContinue(c){
+  const selector = c.allOk || c.override ? '[data-next="2"][data-ok="1"]' : '[data-next="0"][data-ok="0"]';
+  app.querySelector(selector)?.focus({preventScroll:true});
 }
 function focusObjectiveContinue(c){ if(c.answered) app.querySelector("[data-next]")?.focus({preventScroll:true}); }
 function focusFirstFill(){ const el = document.querySelector("input.fill"); if(el) el.focus({preventScroll: true}); }
@@ -1836,9 +1840,9 @@ app.addEventListener("click", e => {
       c.praise = {text:"正确顺序已经列出，先读一遍", bad:true};
       render(); return;
     }
-    if(t.hasAttribute("data-check")){ readFills(c); checkCloze(q, c); c.praise = {text:praiseLine(c.allOk), bad:!c.allOk}; render(); buzz(c.allOk ? 14 : [10,50,10]); if(c.allOk){ floatXP("+3 光点"); app.querySelector('[data-next="2"][data-ok="1"]')?.focus({preventScroll:true}); } return; }
-    if(t.hasAttribute("data-giveup")){ readFills(c); c.shown.forEach(i => c.res[i] = false); c.checked = true; c.allOk = false; c.praise = {text:"答案已经填好，先读一遍", bad:true}; render(); return; }
-    if(t.hasAttribute("data-override")){ c.override = true; render(); return; }
+    if(t.hasAttribute("data-check")){ readFills(c); checkCloze(q, c); c.praise = {text:praiseLine(c.allOk), bad:!c.allOk}; render(); buzz(c.allOk ? 14 : [10,50,10]); if(c.allOk) floatXP("+3 光点"); focusFillContinue(c); return; }
+    if(t.hasAttribute("data-giveup")){ readFills(c); c.shown.forEach(i => c.res[i] = false); c.checked = true; c.allOk = false; c.praise = {text:"答案已经填好，先读一遍", bad:true}; render(); focusFillContinue(c); return; }
+    if(t.hasAttribute("data-override")){ c.override = true; render(); focusFillContinue(c); return; }
     if(t.hasAttribute("data-edit-cloze")){ const dd = clozeData(q); c.edit = {text:dd.text, marks:dd.spans.map(sp => [sp.s, sp.e]), pick:null}; render(); return; }
     if(t.hasAttribute("data-cloze-cancel")){ c.edit = null; render(); return; }
     if(t.hasAttribute("data-cloze-clear")){ c.edit.marks = []; c.edit.pick = null; render(); return; }
