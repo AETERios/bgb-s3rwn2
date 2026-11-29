@@ -1,6 +1,6 @@
-const CACHE = "jdbg-app-shiguang-unified-20261129-v10-r37";
+const CACHE = "jdbg-app-shiguang-unified-20261129-v10-r38";
 const CORE=["./index.html","./design-v3.css","./progress-sync.js?v=20261129-r37","./focus-companion.js?v=20261128-r23"];
-const DESKTOP=["./desktop.html","./desktop.css?v=20261129-r37","./desktop.js?v=20261129-r37","./audit/jidiao-merged-20261126/collection-data.json?v=20261128-r23"];
+const DESKTOP=["./desktop.html","./desktop.css?v=20261129-r37","./desktop.js?v=20261129-r38","./audit/jidiao-merged-20261126/collection-data.json?v=20261129-r38"];
 const OPTIONAL=["./manifest.webmanifest","./icon-180-v3.png","./icon-192-v3.png","./icon-512-v3.png"];
 const absolute=path=>new URL(path,self.location.href).href;
 async function cacheOne(cache,path){const response=await fetch(new Request(absolute(path),{cache:"reload"}));if(!response.ok||response.redirected)throw Error("缓存失败 "+path);await cache.put(absolute(path),response);}

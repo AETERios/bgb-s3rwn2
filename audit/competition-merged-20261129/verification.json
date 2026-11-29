@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "groups": 1922,
+  "originals": 3842,
+  "practice": 3683,
+  "kinds": [
+    "c",
+    "m",
+    "f",
+    "j"
+  ],
+  "oldDraftAndFocusPreserved": true,
+  "offline": true
+}

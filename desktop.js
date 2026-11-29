@@ -36,7 +36,7 @@ function renderList(){
   const term=$('group-search').value.trim().toLowerCase(),book=$('book-filter').value;
   const groups=collection.groups.filter(g=>(!book||g.book===book)&&(!term||[g.title,...g.passages.map(p=>p.text),...g.originals.map(id=>sourceMap.get(id).raw)].join('\n').toLowerCase().includes(term)));
   $('library-count').textContent=`${groups.length} / ${collection.groups.length} 个知识组`;
-  $('group-list').innerHTML=groups.length?groups.map(g=>{const e=state.entries[g.id],checked=e?.checked&&e.checked.draft===e.text;return `<button class="group-button" data-group="${g.id}" aria-current="${current?.id===g.id}">${escapeHTML(g.title)}<small>${g.passages.length?(checked?'已对照':e?.text?'有草稿':'可默写'):'仅原题 · 无合并原文'} · ${g.originals.length} 道原题</small></button>`;}).join(''):'<p class="muted">没有匹配的知识组。</p>';
+  $('group-list').innerHTML=groups.length?groups.map(g=>{const e=state.entries[g.id],checked=e?.checked&&e.checked.draft===e.text&&(e.checked.contentVersion||'legacy')===(g.contentVersion||'legacy');return `<button class="group-button" data-group="${g.id}" aria-current="${current?.id===g.id}">${escapeHTML(g.title)}<small>${g.passages.length?(checked?'已对照':e?.text?'有草稿':'可默写'):'仅原题 · 无合并原文'} · ${g.originals.length} 道原题</small></button>`;}).join(''):'<p class="muted">没有匹配的知识组。</p>';
 }
 function renderReference(){
   if(!current)return;
@@ -67,7 +67,7 @@ function openGroup(id,remember=true){
   $('group-detail').textContent=`${current.passages.length} 段背诵原文 · ${current.originals.length} 道原题${current.passages.length?' · '+normalized(expectedText(),false).length+' 字':''}`;
   $('draft').value=state.entries[id]?.text||'';$('draft').disabled=!current.passages.length;$('compare').disabled=!current.passages.length;$('peek').disabled=!current.passages.length;
   $('draft-count').textContent=Array.from($('draft').value.replace(/\s/g,'')).length+' 字';$('save-status').textContent=storageOK?'草稿自动保存':'浏览器存储不可用';
-  $('originals-body').innerHTML=current.originals.map(sid=>{const s=sourceMap.get(sid);return `<article><strong>${escapeHTML(s.sourceId)} · ${escapeHTML({f:'填空',c:'单选',m:'多选',j:'判断',r:'问答'}[s.kind])}</strong><pre>${escapeHTML(s.raw)}</pre></article>`;}).join('');
+  $('originals-body').innerHTML=current.originals.map(sid=>{const s=sourceMap.get(sid);return `<article><strong>${escapeHTML(s.sourceId)}${s.source?" · "+escapeHTML(s.source):""} · ${escapeHTML({f:'填空',c:'单选',m:'多选',j:'判断',r:'问答'}[s.kind])}</strong><pre>${escapeHTML(s.raw)}${s.note?"\n\n"+escapeHTML(s.note):""}</pre></article>`;}).join('');
   $('reading-body').innerHTML=(current.passages.length?current.passages.map((p,i)=>`<section class="reading-passage">${current.passages.length>1||passageSource(p).sourceId!==primary.sourceId?`<div class="passage-question">${questionHTML(passageSource(p))}</div>`:''}<span class="reading-source">背诵内容 · ${i+1} / ${current.passages.length}</span><p class="reading-answer">${escapeHTML(p.text)}<span class="reading-source">来源：${p.sources.map(escapeHTML).join('、')}</span></p></section>`).join(''):'<p class="muted">本组没有可直接背诵的完整正确原文，先看下面的原题与答案。</p>')+`<details ${current.passages.length?'':'open'}><summary>本组 ${current.originals.length} 道原题与答案</summary>${$('originals-body').innerHTML}</details>`;
   $('begin-dictation').disabled=!current.passages.length;
   $('originals').open=!current.passages.length;$('editor-message').textContent=current.passages.length?'':'本组没有可默写的合并原文，可查阅右侧原题，或点击下一组。';
@@ -85,7 +85,7 @@ function submit(){
   if(!current?.passages.length)return;
   if(!normalized($('draft').value,false)){$('editor-message').textContent='先写一点内容，再提交对照。';$('draft').focus();return;}
   flushDraft();result=compareText(expectedText(),$('draft').value,!!state.ignorePunctuation);
-  state.entries[current.id].updatedAt=Date.now();state.entries[current.id].checked={draft:$('draft').value,stats:result.stats,ignorePunctuation:!!state.ignorePunctuation,at:Date.now()};persist();renderReference();renderList();$('editor-message').textContent=result.exact?'这一遍已对齐原文。可以休息片刻，再遮住重写一遍。':'右侧已标出差异，按原文补齐后可再次提交。';
+  state.entries[current.id].updatedAt=Date.now();state.entries[current.id].checked={draft:$('draft').value,contentVersion:current.contentVersion||'legacy',stats:result.stats,ignorePunctuation:!!state.ignorePunctuation,at:Date.now()};persist();renderReference();renderList();$('editor-message').textContent=result.exact?'这一遍已对齐原文。可以休息片刻，再遮住重写一遍。':'右侧已标出差异，按原文补齐后可再次提交。';
 }
 // A deadline-based clock continues accurately in background tabs and stops at each round.
 const clock=state.clock||(state.clock={mode:'focus',remaining:state.focusMinutes*60000,running:false,anchor:0});
@@ -133,7 +133,7 @@ $('ignore-punctuation').checked=!!state.ignorePunctuation;$('ignore-punctuation'
 function saveOnExit(){flushDraft();updateClock();persist();}
 window.addEventListener('pagehide',saveOnExit);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveOnExit();else{updateClock();renderClock();}});
 async function init(){
-  try{const response=await fetch('./audit/jidiao-merged-20261126/collection-data.json?v=20261128-r23');if(!response.ok)throw Error('HTTP '+response.status);collection=await response.json();
+  try{const response=await fetch('./audit/jidiao-merged-20261126/collection-data.json?v=20261129-r38');if(!response.ok)throw Error('HTTP '+response.status);collection=await response.json();
     groupMap=new Map(collection.groups.map(g=>[g.id,g]));sourceMap=new Map(collection.originals.map(s=>[s.sourceId,s]));const ready=collection.groups.filter(g=>g.passages.length).length;
     $('bank-summary').textContent=`${ready} 组可默写 · ${collection.groups.length-ready} 组查原题 · 原文完整保留`;
     $('book-filter').innerHTML='<option value="">全部规章</option>'+[...new Set(collection.groups.map(g=>g.book))].map(b=>`<option>${escapeHTML(b)}</option>`).join('');
