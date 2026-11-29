@@ -45,10 +45,79 @@ def apply_original_corrections(html):
         payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
         html = re.sub(r'(<script[^>]*id="' + name + r'"[^>]*>).*?(</script>)',
                       lambda m: m[1] + payload + m[2], html, count=1, flags=re.S)
+    return apply_source_review(html)
+
+
+def apply_source_review(html):
+    """Only manually reviewed contrasts with complete, reproducible evidence are promoted."""
+    from build_evidence import norm, original, source, SLOT
+
+    def read(name):
+        return json.loads(re.search(r'<script[^>]*id="' + name + r'"[^>]*>(.*?)</script>', html, re.S)[1])
+
+    bank = read('bank-data')
+    questions = {q['i']: q for q in bank['q']}
+    collection = json.loads((ROOT / 'audit/jidiao-merged-20261126/collection-data.json').read_text('utf-8'))
+    originals = {o['sourceId']: o for o in collection['originals']}
+    rows = json.loads((Path(__file__).parent / 'source-review-r41.json').read_text('utf-8'))
+    datasets = {name: read(name) for name in ['correction-data', 'judgment-explanation-data']}
+    for row in rows:
+        q = questions[row['id']]
+        assert q['q'] == row['expectedStem'] and q['k'] == 'j' and q['a'] == 0
+        quote = row['sourceQuote']
+        if row['status'] == 'original_correction':
+            o = originals[row['sourceId']]
+            assert o['kind'] == 'j' and o['q']['a'] == 0 and quote == o['sourceCorrection']
+            sources = [{
+                'kind': 'user_source', 'title': o['source'], 'sourceId': o['sourceId'],
+                'questionId': o['practiceId'], 'questionStem': o['q']['q'], 'judgmentAnswer': False,
+                'locator': f"判断原题{o['number']} · 判断表第{o['row']}行E列“正确答案” · {o['citation']}",
+                'quote': quote, 'sourceSha256': SHA,
+                'version': '用户所附2023年竞赛题库（20230613版）；按原表明确订正学习。',
+            }]
+        else:
+            sq = questions[row['sourceId']]
+            assert original(sq) and sq['i'] != q['i']
+            index = row.get('sourceOptionIndex')
+            if sq['k'] == 'j':
+                assert sq['a'] == 1 and quote == sq['q']
+            elif sq['k'] == 'f':
+                assert quote in sq['x']
+            else:
+                assert sq['k'] == 'c' and index == sq['a']
+                assert quote == re.sub(SLOT, lambda _: sq['o'][index], sq['q'])
+            sources = [source(sq, quote, index, row['sourceRule'])]
+        opposite = [other for other in questions.values() if original(other) and other['k'] == 'j'
+                    and other['a'] == 0 and norm(other['q']) == norm(row.get('correctedText', quote))]
+        if row['status'] == 'conflict':
+            conflicting = questions[row['conflictSourceId']]
+            assert conflicting in opposite
+            sources.append(source(conflicting, conflicting['q'], rule='judgment_answer'))
+        else:
+            assert not opposite, (q['i'], 'Conflicting answer requires review')
+        correction = {key: copy.deepcopy(row[key]) for key in ['id', 'status', 'explanation']}
+        correction['sources'] = sources
+        if row.get('correctedText'):
+            correction['correctedText'] = row['correctedText']
+        correction['note'] = ('原题库答案存在冲突；保留原题与原答案，待核对条款。' if row['status'] == 'conflict'
+                              else '已逐项核对题干条件和完整错点；仅按所附资料口径学习，原题与原答案保持不变。')
+        for name, data in datasets.items():
+            matches = [entry for key in ['entries', 'verifiedEntries'] for entry in data.get(key, [])
+                       if entry['id'] == q['i']]
+            if not matches:
+                data['entries'].append(copy.deepcopy(correction))
+            for entry in matches:
+                entry.clear()
+                entry.update(copy.deepcopy(correction))
+    for name, data in datasets.items():
+        data['revision'] = data['revision'].split('+source-r41')[0] + '+source-r41'
+        payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        html = re.sub(r'(<script[^>]*id="' + name + r'"[^>]*>).*?(</script>)',
+                      lambda m: m[1] + payload + m[2], html, count=1, flags=re.S)
     return html
 
 
 if __name__ == '__main__':
     path = ROOT / 'index.html'
     path.write_text(apply_original_corrections(path.read_text('utf-8')), 'utf-8')
-    print('Applied original Excel correction: U-N-J0252 / 判断!E389')
+    print('Applied original Excel correction and 18 reviewed source contrasts')

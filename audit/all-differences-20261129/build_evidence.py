@@ -204,6 +204,7 @@ def main():
  html=inject(html,'judgment-explanation-data',jud);html=inject(html,'objective-explanation-data',obj)
  from original_corrections import apply_original_corrections
  html=apply_original_corrections(html)
+ jud=dataset(html,'judgment-explanation-data')
  (ROOT/'index.html').write_text(html,'utf-8')
  report={'revision':'bank-evidence-20261129-r36','baselineCommit':'6368c0d','originalOptionRecords':len(ledger),'negativeStatementQuestions':len({r['questionId'] for r in ledger if r['intent']=='negative_statement'}),'recognizedTrueStatements':sum(r['statementTruth'] is True for r in ledger),'recognizedFalseStatements':sum(r['statementTruth'] is False for r in ledger),'positiveFactKeys':len(positives),'exactCounterexampleKeys':len(pairs),'choiceQuestions':len(oe),'choiceQuestionsWithExplanations':questions_covered,'optionStatuses':dict(option_counts),'newlyResolvedPendingJudgments':judgment_new,'additionalJudgmentConflicts':judgment_conflicts,'judgmentStatuses':dict(collections.Counter(e['status'] for e in jud['entries']))}
  (HERE/'coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False))

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "j1-0546",
+    "expectedStem": "《技规》第298条规定：停留装有爆炸品、气体类危险货物的车辆的线路，手推调车时要控制好速度。",
+    "status": "bank_option_contrast",
+    "sourceId": "j1-0545",
+    "sourceQuote": "《技规》第298条规定：停留装有爆炸品、气体类危险货物的车辆的线路，禁止手推调车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第298条规定：停留装有爆炸品、气体类危险货物的车辆的线路，禁止手推调车。",
+    "explanation": "错在把禁止手推调车说成可以手推。停留装有爆炸品、气体类危险货物车辆的线路，禁止手推调车，不能以控制速度代替禁止要求。"
+  },
+  {
+    "id": "j2-1614",
+    "expectedStem": "《技规》第403条规定：在《行车设备施工登记簿》内登记，须经车站值班员(列车调度员)、扳道员、信号员签认，方可开始。",
+    "status": "bank_option_contrast",
+    "sourceId": "j2-1613",
+    "sourceQuote": "《技规》第403条规定：在《行车设备施工登记簿》内登记，须经车站值班员(列车调度员)签认或由扳道员、信号员取得车站值班员同意后签认，方可开始。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第403条规定：在《行车设备施工登记簿》内登记，须经车站值班员(列车调度员)签认或由扳道员、信号员取得车站值班员同意后签认，方可开始。",
+    "explanation": "错在把两种签认方式并列成必须共同签认。应由车站值班员（列车调度员）签认，或者由扳道员、信号员取得车站值班员同意后签认；不能省略“取得车站值班员同意”的条件。"
+  },
+  {
+    "id": "U-N-J0210",
+    "expectedStem": "列车通过减速地点标时，运行限制速度为标明的速度，未标明时为20km/h。",
+    "status": "bank_option_contrast",
+    "sourceId": "U-N-S0483",
+    "sourceQuote": "列车通过减速地点标时标明的速度，未标明时为25km/h。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "correctedText": "列车通过减速地点标时标明的速度，未标明时为25km/h。",
+    "explanation": "错在未标明限速时的数值：应为25km/h，不是20km/h。依据同题库单选题给定答案B复原。"
+  },
+  {
+    "id": "j1-0376",
+    "expectedStem": "《技规》第285条规定：调车作业由值班主任单一指挥。",
+    "status": "bank_option_contrast",
+    "sourceId": "j1-0043",
+    "sourceQuote": "《技规》第285条规定：调车作业由调车长单一指挥。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "correctedText": "《技规》第285条规定：调车作业由调车长单一指挥。",
+    "explanation": "错在指挥主体：调车作业由调车长单一指挥，不是值班主任。"
+  },
+  {
+    "id": "j1-0378",
+    "expectedStem": "《技规》第285条规定：调车作业由连结员单一指挥。",
+    "status": "bank_option_contrast",
+    "sourceId": "j1-0043",
+    "sourceQuote": "《技规》第285条规定：调车作业由调车长单一指挥。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "correctedText": "《技规》第285条规定：调车作业由调车长单一指挥。",
+    "explanation": "错在指挥主体：调车作业由调车长单一指挥，不是连结员。"
+  },
+  {
+    "id": "j1-0526",
+    "expectedStem": "《技规》第298条规定：手推调车，须取得值班员的同意。",
+    "status": "bank_option_contrast",
+    "sourceId": "j1-0525",
+    "sourceQuote": "《技规》第298条规定：手推调车，须取得调车领导人的同意。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第298条规定：手推调车，须取得调车领导人的同意。",
+    "explanation": "错在同意人：手推调车须取得调车领导人的同意，题干写成了值班员。"
+  },
+  {
+    "id": "j1-0559",
+    "expectedStem": "《技规》第302条规定：越出站界调车时，单线半自动闭塞区间，发给司机路票。",
+    "status": "bank_option_contrast",
+    "sourceId": "j2-0877",
+    "sourceQuote": "《技规》第302条规定：越出站界调车时，单线半自动闭塞区间，发给司机出站调车通知书。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第302条规定：越出站界调车时，单线半自动闭塞区间，发给司机出站调车通知书。",
+    "explanation": "错在行车凭证：越出站界调车，单线半自动闭塞区间发给司机的是出站调车通知书，不是路票。"
+  },
+  {
+    "id": "j1-0544",
+    "expectedStem": "《技规》第298条规定：遇暴风雨雪或夜间无照明时,做好防护后可以手推调车。",
+    "status": "bank_option_contrast",
+    "sourceId": "j1-0543",
+    "sourceQuote": "《技规》第298条规定：遇暴风雨雪或夜间无照明时,禁止手推调车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第298条规定：遇暴风雨雪或夜间无照明时,禁止手推调车。",
+    "explanation": "错在把禁止条件改成允许条件。遇暴风雨雪或夜间无照明，禁止手推调车，不能以做好防护为由允许作业。"
+  },
+  {
+    "id": "j2-1083",
+    "expectedStem": "《技规》第351条规定：车站值班员在办理闭塞时，应确认列车到达。",
+    "status": "bank_option_contrast",
+    "sourceId": "j2-1086",
+    "sourceQuote": "《技规》第351条规定：车站值班员在办理闭塞时，应确认区间空闲。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 0,
+    "correctedText": "《技规》第351条规定：车站值班员在办理闭塞时，应确认区间空闲。",
+    "explanation": "错在确认对象：办理闭塞时应确认区间空闲，不能将这一要求改成确认列车到达。"
+  },
+  {
+    "id": "j1-0341",
+    "expectedStem": "《技规》第262条规定：关门车在特殊情况下可以挂于机车后部三辆车之内。",
+    "status": "bank_option_contrast",
+    "sourceId": "j1-0333",
+    "sourceQuote": "《技规》第262条规定：关门车不得挂于机车后部三辆车之内。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第262条规定：关门车不得挂于机车后部三辆车之内。",
+    "explanation": "错在擅加“特殊情况下可以”的例外：原题库明确规定，关门车不得挂于机车后部三辆车之内。"
+  },
+  {
+    "id": "j2-0207",
+    "expectedStem": "《技规》第249条规定：超过定期检修期限的客车车辆一律禁止编入旅客列车。",
+    "status": "bank_option_contrast",
+    "sourceId": "j2-0210",
+    "sourceQuote": "《技规》第249条规定：超过定期检修期限的客车车辆(经车辆部门鉴定的回送客车除外)禁止编入旅客列车。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 3,
+    "correctedText": "《技规》第249条规定：超过定期检修期限的客车车辆(经车辆部门鉴定的回送客车除外)禁止编入旅客列车。",
+    "explanation": "错在“一律”：原条款保留了“经车辆部门鉴定的回送客车除外”的例外，不能把这一例外删掉。"
+  },
+  {
+    "id": "j2-0187",
+    "expectedStem": "《技规》第249条规定：车体倾斜超过规定限度的车辆，在不危及安全的情况下可编入列车。",
+    "status": "bank_option_contrast",
+    "sourceId": "j2-0186",
+    "sourceQuote": "《技规》第249条规定：车体倾斜超过规定限度的车辆禁止编入列车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第249条规定：车体倾斜超过规定限度的车辆禁止编入列车。",
+    "explanation": "错在允许编入的说法：车体倾斜超过规定限度的车辆，禁止编入列车，原题库没有“不危及安全即可编入”的例外。"
+  },
+  {
+    "id": "j2-0203",
+    "expectedStem": "《技规》第249条规定：城市轨道车辆、进出口机车车辆过轨时，一律禁止编入列车。",
+    "status": "bank_option_contrast",
+    "sourceId": "j2-0202",
+    "sourceQuote": "《技规》第249条规定：城市轨道车辆、进出口机车车辆过轨时，未经铁路车辆人员检查确认的车辆禁止编入列车。",
+    "sourceRule": "judgment_answer",
+    "sourceOptionIndex": null,
+    "correctedText": "《技规》第249条规定：城市轨道车辆、进出口机车车辆过轨时，未经铁路车辆人员检查确认的车辆禁止编入列车。",
+    "explanation": "错在把禁止范围扩大为“一律”。原条款针对的是城市轨道车辆、进出口机车车辆过轨时，未经铁路车辆人员检查确认的车辆；不能省略这一限定条件。"
+  },
+  {
+    "id": "U-W-J0252",
+    "expectedStem": "(《机运规》第5条) 机车运用规则是中国铁路总公司机车运用工作的基本标准和要求，各级机车运用管理和生产人员必须认真学习，严格执行。各级运输人员不必学习",
+    "status": "bank_option_contrast",
+    "sourceId": "U-X-F0060",
+    "sourceQuote": "《铁路机车运用管理规则》是中国铁路总公司机车运用工作的基本标准和要求，各级运输、机车运用管理和生产人员必须认真学习，严格执行。",
+    "sourceRule": "original_clause",
+    "sourceOptionIndex": null,
+    "correctedText": "《铁路机车运用管理规则》是中国铁路总公司机车运用工作的基本标准和要求，各级运输、机车运用管理和生产人员必须认真学习，严格执行。",
+    "explanation": "错在末句“各级运输人员不必学习”。所附原文明确把各级运输人员也列入必须认真学习、严格执行的人员范围。"
+  },
+  {
+    "id": "dv-0021",
+    "expectedStem": "回送机车在一地滞留时间超过 14 小时( 故 障 除 外)，所在局调度所要向总公司汇报滞留原因及解决措施。",
+    "status": "original_correction",
+    "sourceId": "JM-X-J0081",
+    "sourceQuote": "回送机车在一地滞留时间超过24小时（故障除外），所在局调度所要向总公司汇报滞留原因及解决措施。",
+    "correctedText": "回送机车在一地滞留时间超过24小时（故障除外），所在局调度所要向总公司汇报滞留原因及解决措施。",
+    "explanation": "错在14小时，应为24小时。原始Excel明确订正为超过24小时（故障除外）须汇报滞留原因及解决措施；这里应比较完整数值，不应只写“1应为2”。"
+  },
+  {
+    "id": "j2-0098",
+    "expectedStem": "《技规》第232条规定：因施工提前、延迟或其他原因造成运行揭示调度命令与实际限速、行车方式或设备不符时，列车调度员应发布调度命令以修正前发运行揭示调度命令，向有关车站值班员、司机、施工负责人重新发布全部内容的调度命令。",
+    "status": "original_correction",
+    "sourceId": "JM-X-J0210",
+    "sourceQuote": "因施工提前、延迟或其他原因造成运行揭示调度命令与实际限速、行车方式或设备不符时，列车调度员应取消前发运行揭示调度命令，向有关车站值班员、司机、施工负责人重新发布全部内容的调度命令。",
+    "correctedText": "因施工提前、延迟或其他原因造成运行揭示调度命令与实际限速、行车方式或设备不符时，列车调度员应取消前发运行揭示调度命令，向有关车站值班员、司机、施工负责人重新发布全部内容的调度命令。",
+    "explanation": "错在“发布调度命令以修正前发运行揭示调度命令”。原条款要求先取消前发运行揭示调度命令，再重新发布全部内容的调度命令，不能仅修正前发命令。"
+  },
+  {
+    "id": "U-N-J0198",
+    "expectedStem": "列车及调车作业中，货物列车脱轨2辆以上，5辆以下，为一般B类事故。",
+    "status": "original_correction",
+    "sourceId": "JM-X-J0321",
+    "sourceQuote": "货运列车脱轨2辆以上4辆以下，为一般B类事故。",
+    "correctedText": "列车及调车作业中，货物列车脱轨2辆以上，4辆以下，为一般B类事故。",
+    "explanation": "错在上限“5辆以下”，原始Excel明确订正为“4辆以下”：货运列车脱轨2辆以上4辆以下，为一般B类事故。"
+  },
+  {
+    "id": "j1-1691",
+    "expectedStem": "《行规》第60条：尽头线取送时，停留车辆距末端站台(包括设有车钩的端站台)或车挡(挡车器)近于10m时，距停留车30m一度停车，通知司机严格控制速度，连挂速度不超过 5km/h。",
+    "status": "conflict",
+    "sourceId": "j1-1034",
+    "sourceQuote": "《行规》第60条：尽头线取送时，停留车辆距末端站台(包括设有车钩的端站台)或车挡(挡车器)近于10m时，距停留车30m一度停车，通知司机严格控制速度，连挂速度不超过 3km/h。",
+    "sourceRule": "single_blank_answer",
+    "sourceOptionIndex": 1,
+    "conflictSourceId": "j1-1688",
+    "explanation": "本题暂不能只按数值差异认定“5应为3”：选择题j1-1034按答案复原的完整表述写3km/h，但判断题j1-1688对同一完整表述给出“错误”。已发现题库内部冲突，需要核对原条款，不能把这两道题互相当作可靠订正。"
+  }
+]
