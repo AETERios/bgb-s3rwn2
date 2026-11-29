@@ -6,7 +6,7 @@
 
 .blank-slot{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:2px 4px;padding:5px 12px;border:1px dashed #528671;border-radius:9px;background:#edf5ef;color:#225641;font:inherit;vertical-align:baseline;cursor:pointer}.blank-slot:focus-visible{outline:3px solid #e9b950;outline-offset:2px}
 
-.simple-home{max-width:760px;margin:auto}.home-header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}.home-header h1{font-size:30px;margin:0}.home-header p{margin:5px 0 0;color:var(--muted,#637171);font-size:14px}.home-main{padding:20px}.home-range{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}.home-range select{max-width:72%;padding:8px;font:inherit;border:1px solid #d5dfdb;border-radius:10px}.home-start{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;margin:18px 0}.home-start small{font-size:13px;font-weight:400;opacity:.88}.home-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.home-counts div{display:flex;flex-direction:column;gap:5px}.home-counts b{font:700 27px/1.25 system-ui}.home-counts span{font-size:12px;color:#526765}.home-advice{font-size:14px;line-height:1.65;margin:18px 0 9px}.home-main .note,.home-plan .note{font-size:12px}.home-plan{margin-top:12px;padding:16px 20px}.home-deadline{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:13px}.home-deadline b{display:block;margin-top:5px}.plan-alert{font-size:13px;line-height:1.6;color:#925819;margin:10px 0 0}.home-shortcuts{margin:14px 0;display:flex;gap:8px}.home-shortcuts .btn{flex:1;padding:8px;font-size:13px;min-height:42px}.home-details summary{font-size:14px;padding:14px 0;color:#526765;cursor:pointer}.home-details .sheet{padding:16px}.home-details .forecast-grid{grid-template-columns:repeat(7,115px)}
+.simple-home{max-width:760px;margin:auto}.home-header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}.home-header h1{font-size:30px;margin:0}.home-header p{margin:5px 0 0;color:var(--muted,#637171);font-size:14px}.home-main{padding:20px}.home-range{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}.home-range select{max-width:72%;padding:8px;font:inherit;border:1px solid #d5dfdb;border-radius:10px}.home-start{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;margin:18px 0}.home-start small{font-size:13px;font-weight:400;opacity:.88}.home-learned{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--line,#80978f)}.home-learned>div{display:flex;align-items:baseline;gap:10px}.home-learned strong{font:750 36px/1.15 system-ui;color:var(--accent,#367362);font-variant-numeric:tabular-nums}.home-learned small{display:block;margin-top:6px;font-size:12px;color:var(--muted,#526765)}.home-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.home-counts div{display:flex;flex-direction:column;gap:5px}.home-counts b{font:700 27px/1.25 system-ui}.home-counts span{font-size:12px;color:#526765}.home-advice{font-size:14px;line-height:1.65;margin:18px 0 9px}.home-main .note,.home-plan .note{font-size:12px}.home-plan{margin-top:12px;padding:16px 20px}.home-deadline{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:13px}.home-deadline b{display:block;margin-top:5px}.plan-alert{font-size:13px;line-height:1.6;color:#925819;margin:10px 0 0}.home-shortcuts{margin:14px 0;display:flex;gap:8px}.home-shortcuts .btn{flex:1;padding:8px;font-size:13px;min-height:42px}.home-details summary{font-size:14px;padding:14px 0;color:#526765;cursor:pointer}.home-details .sheet{padding:16px}.home-details .forecast-grid{grid-template-columns:repeat(7,115px)}
 .learn-label{font-weight:800;color:var(--accent,#367362);font-size:1.2em;margin:12px 0}.learn-option{padding:12px;border:1px solid var(--line,#80978f);border-radius:12px;margin:9px 0;overflow-wrap:anywhere}.learn-option.right{border:2px solid #6ba28d}.learn-option small{display:block;opacity:.75;margin-top:5px}.learn-fulltext,.memory-sentence{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}.memory-aid{margin:22px 0;padding:16px;border:1px solid var(--line,#80978f);border-radius:16px;min-width:0}.memory-aid p{margin:10px 0}.memory-map{margin:12px 0;line-height:1.8}.memory-map li{margin-bottom:10px;overflow-wrap:anywhere}.memory-aid textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px;background:transparent;color:inherit;border:1px solid #80978f;border-radius:12px}.learn-test{width:100%}
 
 /* Article-grouped source collection */
@@ -370,7 +370,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261129-v10-r30";
+const APP_VERSION = "shiguang-unified-20261129-v10-r31";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 if("serviceWorker" in navigator){
@@ -1252,12 +1252,22 @@ function dailyForecastHTML(p){
  }
  return `<div class="forecast-grid">${rows.join('')}</div><p class="note">建议量按未学题和新题完成日计算，不限制每天答题量。到期数只表示已有学习记录中应复习的题；后续复习会随作答生成。熟练后按 1、2、4、7、15、30 天逐步延长，不熟缩短，答错次日再复习。</p>`;
 }
+function cumulativeLearnedCount(){
+ const learned=new Set();
+ for(const [id,record] of Object.entries(S.recs)){
+  if(!record)continue;
+  let canonical=id;const visited=new Set();
+  while(DUP[canonical]&&!visited.has(canonical)){visited.add(canonical);canonical=DUP[canonical];}
+  learned.add(canonical);
+ }
+ return learned.size;
+}
 function viewToday(){
  const p=plan(),r=rewardStats(),total=(S.cfg.bank==="jidiao"?JIDIAO.practiceIds.map(id=>QMAP.get(id)):QS).filter(q=>sourceMatches(q.i)&&(studyScope()==="all"||questionScope(q.i).status===studyScope())).length;
  const pending=total-p.pool.length,bankName=S.cfg.bank==="all"?"全部题库（含运用资料、操规）":BANK_LABEL[S.cfg.bank]||"重点题库";
  const remainingDays=Math.max(0,p.exam-p.t),reviewStart=keyOf(p.lastNew+1);
  return `<div class="simple-home"><header class="home-header"><div><h1>拾光</h1><p>${md(p.t)} · 距截止 ${remainingDays} 天</p></div><button class="btn" data-tab-go="settings">调整计划</button></header>
- <section class="sheet home-main"><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <section class="sheet home-main"><div class="home-learned" data-home-learned><div><span>累计已学</span><strong data-learned-total>${cumulativeLearnedCount()}</strong><span>题</span></div><small>全部题库 · 每题只计一次，复习不重复累计</small></div><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label>
  ${goButtonHTML(p)}
  <p class="note">运用资料 809 题已单列，重点题库不含；全部题库仍包含，学习记录共用。</p>
  <div class="home-counts"><div><b>${p.unseen}</b><span>还未学</span></div><div><b>${p.due.length}</b><span>今天到期复习</span></div><div><b>${p.mastered}</b><span>巩固达标</span></div></div>

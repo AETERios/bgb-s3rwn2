@@ -1,0 +1,12 @@
+{
+  "version": "shiguang-unified-20261129-v10-r31",
+  "passed": 6,
+  "checks": [
+    "No learning records displays zero",
+    "All-bank historical records counted once; migrated duplicate aliases deduplicated without mutating records",
+    "Global count remains stable across all five bank filters",
+    "Completing a new question increases the count; reviewing an existing question does not",
+    "Accumulated progress survives reload through existing storage",
+    "Count is visible without scrolling on desktop/mobile; no overflow or runtime errors"
+  ]
+}
