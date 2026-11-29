@@ -365,7 +365,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261128-v10-r24";
+const APP_VERSION = "shiguang-unified-20261129-v10-r25";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 if("serviceWorker" in navigator){
@@ -1831,7 +1831,7 @@ app.addEventListener("click", e => {
       c.praise = {text:"正确顺序已经列出，先读一遍", bad:true};
       render(); return;
     }
-    if(t.hasAttribute("data-check")){ readFills(c); checkCloze(q, c); c.praise = {text:praiseLine(c.allOk), bad:!c.allOk}; render(); buzz(c.allOk ? 14 : [10,50,10]); if(c.allOk) floatXP("+3 光点"); return; }
+    if(t.hasAttribute("data-check")){ readFills(c); checkCloze(q, c); c.praise = {text:praiseLine(c.allOk), bad:!c.allOk}; render(); buzz(c.allOk ? 14 : [10,50,10]); if(c.allOk){ floatXP("+3 光点"); app.querySelector('[data-next="2"][data-ok="1"]')?.focus({preventScroll:true}); } return; }
     if(t.hasAttribute("data-giveup")){ readFills(c); c.shown.forEach(i => c.res[i] = false); c.checked = true; c.allOk = false; c.praise = {text:"答案已经填好，先读一遍", bad:true}; render(); return; }
     if(t.hasAttribute("data-override")){ c.override = true; render(); return; }
     if(t.hasAttribute("data-edit-cloze")){ const dd = clozeData(q); c.edit = {text:dd.text, marks:dd.spans.map(sp => [sp.s, sp.e]), pick:null}; render(); return; }
@@ -1937,7 +1937,9 @@ app.addEventListener("compositionend", e => {
   if(e.target.classList.contains("fill")) fillImeState.set(e.target, {composing:false, endedAt:performance.now()});
 });
 app.addEventListener("keydown", e => {
-  if(e.key !== "Enter" || !e.target.classList.contains("fill")) return;
+  if(e.key !== "Enter") return;
+  if(e.repeat && e.target.matches('input.fill, [data-next]')){ e.preventDefault(); return; }
+  if(!e.target.classList.contains("fill")) return;
   const ime = fillImeState.get(e.target);
   if(e.isComposing || e.keyCode === 229 || e.repeat || ime?.composing || (ime && performance.now() - ime.endedAt < 100)) return;
   e.preventDefault();
