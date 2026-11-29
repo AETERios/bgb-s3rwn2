@@ -102,7 +102,7 @@ function saveAuth(s){auth=s;if(s)localStorage.setItem(AUTH_KEY,JSON.stringify(s)
 async function request(path,{method='GET',body,token}={}){
  const response=await fetch(CLOUD.url+path,{method,headers:{apikey:CLOUD.key,...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(20000)});
  const text=await response.text();let data;try{data=text?JSON.parse(text):null}catch{data=null}
- if(!response.ok){const messages={email_address_not_authorized:'当前邮件服务仅支持 Supabase 项目关联邮箱，请用创建项目时的邮箱注册。',over_email_send_rate_limit:'确认邮件发送过于频繁，请稍后再试（当前免费邮件服务每小时最多两封）。',email_not_confirmed:'请先打开邮箱中的确认邮件，再返回登录。',invalid_credentials:'邮箱或密码不正确，请检查后重新登录。'};const error=Error(messages[data?.code||data?.error_code]||data?.msg||data?.message||data?.error_description||'云同步暂时无法连接（'+response.status+'）');error.status=response.status;throw error}return data;
+ if(!response.ok){const messages={email_address_not_authorized:'当前邮件服务仅支持 Supabase 项目关联邮箱，请用创建项目时的邮箱注册。',over_email_send_rate_limit:'确认邮件发送过于频繁，请稍后再试（当前免费邮件服务每小时最多两封）。',email_not_confirmed:'请先打开邮箱中的确认邮件，再返回登录。',invalid_credentials:'同步账号邮箱或密码不正确。Supabase 后台账号不能直接登录拾光；首次使用请先注册拾光同步账号。'};const raw=data?.msg||data?.message||data?.error_description||'',code=data?.error_code||data?.code;const message=messages[code]||(/invalid login credentials/i.test(raw)?messages.invalid_credentials:/error sending confirmation email/i.test(raw)?'同步账号确认邮件发送失败，请联系项目管理员开通账号后再登录；本机进度保留。':raw);const error=Error(message||'云同步暂时无法连接（'+response.status+'）');error.status=response.status;throw error}return data;
 }
 async function session(){
  if(!auth?.access_token)return null;
