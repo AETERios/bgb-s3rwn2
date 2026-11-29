@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "sourceSHA256": "cfca2949e3b265386e892ff24a7cc5a41a5d50c066ffa39f953664dcc3132113",
+  "sourceRowsChecked": 3038,
+  "byType": {
+    "S": 967,
+    "M": 499,
+    "F": 1016,
+    "J": 556
+  },
+  "withAttribution": 3038,
+  "withoutAttribution": 0,
+  "uniquePracticeQuestions": 3034,
+  "all10JSONDatasetsPreserved": true
+}

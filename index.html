@@ -11,6 +11,7 @@
 
 /* Article-grouped source collection */
 .jm-group{margin:14px 0;padding:16px}.jm-group>summary::before{content:"▸"}.jm-group[open]>summary::before{content:"▾"}.jm-group>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.jm-group>summary .note{margin:0}.jm-group-body{padding-top:18px}.jm-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85}.jm-passage{padding:16px 0;border-bottom:1px solid var(--line)}.jm-passage h3{font-size:1em;line-height:1.65}.jm-originals{margin-top:20px}.jm-original{padding:14px 0;border-bottom:1px solid var(--line)}.jm-original>summary{cursor:pointer;overflow-wrap:anywhere;line-height:1.65}.jm-original-body{padding-top:10px}.jm-options{padding-left:2em;line-height:1.85}.jm-options li{padding-left:4px;overflow-wrap:anywhere}.jm-passages[hidden]{display:none}
+.competition-attribution{font-size:15px;line-height:1.6;margin:12px 0;text-align:left}
 </style><style>.judgment-difference{margin:12px 0;padding:10px;border:1px solid var(--line,#c5cfc7);border-radius:10px;line-height:1.8}.judgment-difference del{color:#c64e46;text-decoration-thickness:2px}.judgment-difference strong{color:var(--green,#256653);text-decoration:underline;text-underline-offset:4px}.judgment-source{margin-top:10px;overflow-wrap:anywhere}.judgment-source details{font-size:.88em;line-height:1.7}.judgment-source a{text-decoration:underline}</style><style>
 .objective-option-explanation{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#c5cfc7);line-height:1.8}.objective-quote{margin:8px 0;padding-left:10px;border-left:3px solid var(--green,#256653)}.objective-explanation p{margin:8px 0}.objective-explanation>details{margin-top:12px}
 [data-opt]:focus-visible,[data-judge]:focus-visible{outline:3px solid var(--ink,currentColor);outline-offset:3px;box-shadow:0 0 0 5px var(--bg,#f5f4ed)}
@@ -376,7 +377,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261129-v10-r42";
+const APP_VERSION = "shiguang-unified-20261129-v10-r43";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -1577,7 +1578,7 @@ function viewStudy(review=null){
   if(!q || (!review && !practiceEligible(id))){ if(review) return ""; s.pos++; return viewStudy(); }
   const tag = flag === 1 ? "再来一次 · " : flag === 2 ? "回顾 · " : "";
   let body = "";
-  const chip = `<div class="chips"><span class="chip ${flag ? "again" : ""}">${tag}${esc(q.t)}</span>${hotBadge(q.i)}${scopeBadge(q)}</div>`;
+  const chip = `<div class="chips"><span class="chip ${flag ? "again" : ""}">${tag}${esc(q.t)}</span>${hotBadge(q.i)}${scopeBadge(q)}</div>${competitionAttributionHTML(q)}`;
   const afterObjective = ok => ok
     ? `<div class="row"><button class="btn primary" data-next="2" data-ok="1">下一题</button><button class="btn" data-next="1" data-ok="1" style="flex:0 0 auto">蒙对的</button></div>`
     : `<button class="btn primary" data-next="0" data-ok="0">下一题</button>`;
@@ -1748,6 +1749,25 @@ function viewAudio(){
 const JIDIAO = JSON.parse(document.getElementById('jidiao-merged-data').textContent);
 const JM_ORIGINALS = new Map(JIDIAO.originals.map(s=>[s.sourceId,s]));
 const JM_GROUPS = new Map(JIDIAO.groups.map(g=>[g.id,g]));
+const COMPETITION_SOURCES = new Map();
+for(const source of JIDIAO.originals){
+ if(!source.sourceId.startsWith("JM-X-"))continue;
+ const ids=new Set([source.sourceId,source.practiceId]);
+ for(const id of ids){if(!COMPETITION_SOURCES.has(id))COMPETITION_SOURCES.set(id,[]);COMPETITION_SOURCES.get(id).push(source);}
+}
+function competitionSourceHTML(source){
+ if(!source?.sourceId.startsWith("JM-X-"))return "";
+ const origin=source.raw.match(/(?:^|\n)出处：([\s\S]*?)(?=\n具体条文：|$)/)?.[1]?.trim() || "";
+ const article=source.raw.match(/(?:^|\n)具体条文：([\s\S]*)$/)?.[1]?.trim() || "";
+ if(!origin && !article)return "";
+ return `<div class="note competition-attribution" data-competition-attribution="${esc(source.sourceId)}">${origin?`<div><b>原题出处：</b>${esc(origin)}</div>`:""}${article?`<div><b>具体条文：</b>${esc(article)}</div>`:""}</div>`;
+}
+function competitionAttributionHTML(q){
+ const seen=new Set();return (COMPETITION_SOURCES.get(q.i)||[]).map(source=>{
+  const html=competitionSourceHTML(source);if(seen.has(html))return "";seen.add(html);return html;
+ }).join("");
+}
+
 const JM_IDS = new Set(JIDIAO.practiceIds);
 const JM_KINDS = {f:'填空',c:'单选',m:'多选',j:'判断',r:'问答'};
 function jmOriginalHTML(source){
@@ -1761,7 +1781,7 @@ function jmOriginalHTML(source){
   else if(q.k==='f') answer=q.a.join('；');
   else answer=q.x;
   const stem=q.q.replace(/\{\{blank:\d+\}\}/g,'（____）');
-  return `<details class="jm-original"><summary>${JM_KINDS[q.k]} ${source.number} · ${esc(stem)}</summary><div class="jm-original-body"><p class="jm-text">${esc(stem)}</p>${options}<p class="jm-text"><b>原答案：</b>${esc(answer)}</p>${source.source?`<p class="note">来源：${esc(source.source)} · ${esc(source.sheet)} 第 ${source.number} 题${source.citation?` · ${esc(source.citation)}`:""}</p>`:""}${source.note?`<p class="note">${esc(source.note)}</p>`:""}${source.sourceCorrection?`<p class="jm-text"><b>原表订正：</b>${esc(source.sourceCorrection)}</p>`:""}${q.k==='f'?`<p class="jm-text"><b>填回原文：</b>${esc(q.x)}</p>`:''}<button class="btn" data-jm-question="${source.sourceId}">练这道原题</button></div></details>`;
+  return `<details class="jm-original"><summary>${JM_KINDS[q.k]} ${source.number} · ${esc(stem)}</summary><div class="jm-original-body">${competitionSourceHTML(source)}<p class="jm-text">${esc(stem)}</p>${options}<p class="jm-text"><b>原答案：</b>${esc(answer)}</p>${source.source?`<p class="note">来源：${esc(source.source)} · ${esc(source.sheet)} 第 ${source.number} 题${source.citation?` · ${esc(source.citation)}`:""}</p>`:""}${source.note?`<p class="note">${esc(source.note)}</p>`:""}${source.sourceCorrection?`<p class="jm-text"><b>原表订正：</b>${esc(source.sourceCorrection)}</p>`:""}${q.k==='f'?`<p class="jm-text"><b>填回原文：</b>${esc(q.x)}</p>`:''}<button class="btn" data-jm-question="${source.sourceId}">练这道原题</button></div></details>`;
 }
 function jmGroupHTML(group){
   const sources=group.originals.map(id=>JM_ORIGINALS.get(id));
@@ -1835,7 +1855,7 @@ function viewBank(){
     }
     const context = questionContext(q);
     const stem = (context ? `<span class="note">原题：${esc(context)}</span><br>` : "") + (q.k === "f" ? clozeBankHTML(q, open) : esc(q.q));
-    return `<article class="item ${open ? "open" : ""}" data-open="${esc(q.i)}"><span class="meta"><span class="lamp ${st.cls}"></span><span>${esc(q.t)}${hotText(q.i)} · ${["excluded","pending"].includes(questionScope(q.i).status) ? (referenceOnly(q)?"原文":"待核 · 可学") : st.text}</span></span>${scopeBadge(q)}${q.k === "f" && (S.cfg.clozes || {})[q.i] ? '<span class="chip custom">自定义空</span>' : ''}<span class="q">${stem}</span>${open && q.o ? `<span class="note">${q.o.map((o, i) => LETTERS[i] + "．" + esc(o)).join("　")}</span>` : ""}${open ? `<span class="answer">${ans}</span>` : ""}${open && q.k === "j" && q.a === 0 ? corrHTML(q) : ""}${open && (memoryAid(q) || S.cfg.mnemonics?.[q.i]?.text) ? memoryHTML(q,false) : ""}${open ? altHTML(q) + scopeEvidence(q) + `<button class="btn" data-study-one="${esc(q.i)}">学这道题</button>` : ""}</article>`;
+    return `<article class="item ${open ? "open" : ""}" data-open="${esc(q.i)}"><span class="meta"><span class="lamp ${st.cls}"></span><span>${esc(q.t)}${hotText(q.i)} · ${["excluded","pending"].includes(questionScope(q.i).status) ? (referenceOnly(q)?"原文":"待核 · 可学") : st.text}</span></span>${scopeBadge(q)}${q.k === "f" && (S.cfg.clozes || {})[q.i] ? '<span class="chip custom">自定义空</span>' : ''}<span class="q">${stem}</span>${open && q.o ? `<span class="note">${q.o.map((o, i) => LETTERS[i] + "．" + esc(o)).join("　")}</span>` : ""}${open ? `<span class="answer">${ans}</span>` : ""}${open && q.k === "j" && q.a === 0 ? corrHTML(q) : ""}${open && (memoryAid(q) || S.cfg.mnemonics?.[q.i]?.text) ? memoryHTML(q,false) : ""}${open ? competitionAttributionHTML(q) + altHTML(q) + scopeEvidence(q) + `<button class="btn" data-study-one="${esc(q.i)}">学这道题</button>` : ""}</article>`;
   }).join("");
   const scopeOpts = [["all",SCOPE_LABELS.all],["core",SCOPE_LABELS.core],["pending",SCOPE_LABELS.pending]].map(([v,t]) => `<option value="${v}" ${v === ui.sScope ? "selected" : ""}>${esc(t)}</option>`).join("");
   const subjectOpts = [["","全部科目"],...SCOPE_SUBJECTS].map(([v,t]) => `<option value="${v}" ${v === ui.sSubject ? "selected" : ""}>${esc(t)}</option>`).join("");

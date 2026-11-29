@@ -52,10 +52,17 @@ function renderReference(){
   else $('reference-body').innerHTML='<div class="covered">原文已遮住。<br>先凭记忆写，再对照补齐。<br>需要时可以点击“显示原文”。</div>';
 }
 function passageSource(p){return p.sources.map(id=>sourceMap.get(id)).find(s=>s.kind==='r')||sourceMap.get(p.sources[0]);}
+function competitionSourceHTML(source){
+ if(!source.sourceId.startsWith("JM-X-"))return "";
+ const origin=source.raw.match(/(?:^|\n)出处：([\s\S]*?)(?=\n具体条文：|$)/)?.[1]?.trim() || "",article=source.raw.match(/(?:^|\n)具体条文：([\s\S]*)$/)?.[1]?.trim() || "";
+ if(!origin&&!article)return "";
+ return `<div class="competition-attribution" data-competition-attribution="${escapeHTML(source.sourceId)}">${origin?`<div><b>原题出处：</b>${escapeHTML(origin)}</div>`:""}${article?`<div><b>具体条文：</b>${escapeHTML(article)}</div>`:""}</div>`;
+}
+
 function questionHTML(source){
   const q=source.q,kind={f:'填空',c:'单选',m:'多选',j:'判断',r:'问答'}[source.kind];
   const stem=q.q.replace(/\{\{blank(?::[^}]*)?\}\}/g,'______');
-  return `<span class="question-source">题目 · ${kind} · ${escapeHTML(source.sourceId)}</span><div class="question-stem">${escapeHTML(stem)}</div>`+((q.k==='c'||q.k==='m')?`<ol type="A" class="question-options">${q.o.map(o=>`<li>${escapeHTML(o)}</li>`).join('')}</ol>`:'');
+  return `<span class="question-source">题目 · ${kind} · ${escapeHTML(source.sourceId)}</span>${competitionSourceHTML(source)}<div class="question-stem">${escapeHTML(stem)}</div>`+((q.k==='c'||q.k==='m')?`<ol type="A" class="question-options">${q.o.map(o=>`<li>${escapeHTML(o)}</li>`).join('')}</ol>`:'');
 }
 function openGroup(id,remember=true){
   if(!groupMap.has(id))return;flushDraft();
