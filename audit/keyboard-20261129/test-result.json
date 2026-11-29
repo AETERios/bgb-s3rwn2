@@ -1,6 +1,6 @@
 {
-  "version": "shiguang-unified-20261129-v10-r25",
-  "passed": 7,
+  "version": "shiguang-unified-20261129-v10-r26",
+  "passed": 9,
   "checks": [
     "Enter moves between blanks without submitting early",
     "First Enter checks answers; holding Enter cannot skip the result",
@@ -8,6 +8,8 @@
     "The Enter workflow works on consecutive questions",
     "Wrong or missing answers do not advance on another Enter",
     "Chinese IME confirmation is not treated as answer submission",
+    "Stage completion focuses Continue and holding Enter does not skip the stage",
+    "A separate Enter continues the stage without grading and focuses the next blank",
     "No browser errors"
   ]
 }

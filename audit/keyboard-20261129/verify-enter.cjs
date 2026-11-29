@@ -48,8 +48,25 @@ const server=http.createServer((req,res)=>{
   assert.equal((await state()).checked,false);
   await page.waitForTimeout(130);await page.keyboard.press('Enter');assert.equal((await state()).ok,true);
   checks.push('Chinese IME confirmation is not treated as answer submission');
+  await start();await page.evaluate(()=>{const s=window.__BGB_TEST__.ui.xs;s.ans=9;s.ok=9;s.segN=9;s.segOk=9;});
+  inputs=await fill();await inputs.last().press('Enter');
+  await page.keyboard.down('Enter');
+  const pass=page.locator('[data-pass]');await pass.waitFor();
+  assert.equal(await pass.evaluate(e=>e===document.activeElement),true);
+  assert.equal((await state()).ans,10);
+  await page.keyboard.down('Enter');await page.keyboard.up('Enter');
+  assert.equal(await pass.count(),1);
+  checks.push('Stage completion focuses Continue and holding Enter does not skip the stage');
+  const atStage=await state();
+  const records=await page.evaluate(()=>JSON.stringify(window.__BGB_TEST__.state.recs));
+  await page.keyboard.press('Enter');
+  assert.equal(await pass.count(),0);assert.equal((await state()).pos,atStage.pos+1);
+  assert.equal((await state()).ans,10);
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__BGB_TEST__.state.recs)),records);
+  assert.ok(await page.evaluate(()=>document.activeElement?.matches('input.fill')));
+  checks.push('A separate Enter continues the stage without grading and focuses the next blank');
   assert.deepEqual(errors,[]);checks.push('No browser errors');
-  const result={version:'shiguang-unified-20261129-v10-r25',passed:checks.length,checks};
+  const result={version:'shiguang-unified-20261129-v10-r26',passed:checks.length,checks};
   fs.writeFileSync(path.join(__dirname,'test-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
   await context.close();
  }finally{await browser.close();server.close();}
