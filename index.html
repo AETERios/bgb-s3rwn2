@@ -376,9 +376,10 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261129-v10-r41";
+const APP_VERSION = "shiguang-unified-20261129-v10-r42";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
+let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
 let OFFLINE_ERROR = "";
 async function refreshOfflineStatus(){
   try{
@@ -393,13 +394,13 @@ async function installOffline(repair=false){
   if(!("serviceWorker" in navigator)){OFFLINE_ERROR="当前浏览器不支持离线安装，请用 Safari 或 Chrome 打开";setSync(syncMode);return;}
   try{
     const reg=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
-    reg.update().catch(()=>{});
+    await reg.update().catch(()=>{});
     await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error("离线题库尚未下载完成，请保持联网后重试")),45000))]);
     if(repair&&navigator.serviceWorker.controller){await new Promise((resolve,reject)=>{const channel=new MessageChannel();const timeout=setTimeout(()=>reject(Error("离线下载仍在进行，请保持联网稍后重试")),60000);channel.port1.onmessage=()=>{clearTimeout(timeout);resolve();};navigator.serviceWorker.controller.postMessage({type:"BGB_PREPARE"},[channel.port2]);});}
     await refreshOfflineStatus();
   }catch(e){OFFLINE_ERROR=e.message;setSync(syncMode);}
 }
-if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("controllerchange",()=>{refreshOfflineStatus();});installOffline();}
+if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("controllerchange",()=>{refreshOfflineStatus();checkAppUpdate(true);});installOffline();}
 
 const AUDIO = [];
 /* 背规100：在其他题库里出现的情况。[级别, 出现次数]，2 = 多处出现（常考），1 = 出现一两次，0 = 只在背规100里 */
@@ -751,6 +752,52 @@ function flush(){
 function saveNow(){ if(ui.studying){ tickTime(); if(ui.mode === "day") markSess(); } flush(); }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") saveNow(); else if(ui.studying) ui.t0 = Date.now(); });
 window.addEventListener("pagehide", saveNow);
+
+/* Keep a resumed PWA aware of new explanations without interrupting an answer. */
+function showUpdateNotice(){
+  let notice=document.getElementById("app-update-notice");
+  if(!UPDATE_READY){notice?.remove();return;}
+  if(!notice){notice=document.createElement("div");notice.id="app-update-notice";notice.className="sheet update-note note";notice.setAttribute("role","status");app.before(notice);}
+  notice.innerHTML=ui.studying ? "新版题目订正已发布，暂停本轮后可保存进度并更新。" : '新版题目订正已发布。<button class="btn" data-load-update>保存进度并载入新版</button>';
+  notice.querySelector("[data-load-update]")?.addEventListener("click",loadAppUpdate);
+}
+async function checkAppUpdate(force=false){
+  if(UPDATE_CHECKING || navigator.onLine===false || (!force && Date.now()-UPDATE_CHECKED_AT<60000))return;
+  UPDATE_CHECKING=true;UPDATE_CHECKED_AT=Date.now();
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+    const response=await fetch(new URL("sw.js",location.href),{cache:"no-store",signal:controller.signal});
+    if(!response.ok)return;
+    const match=(await response.text()).match(/const CACHE = "(jdbg-app-[^"]+)"/);
+    if(match){UPDATE_CACHE=match[1];UPDATE_READY=UPDATE_CACHE!==APP_CACHE;showUpdateNotice();}
+  }catch{}finally{clearTimeout(timer);UPDATE_CHECKING=false;}
+}
+async function loadAppUpdate(event){
+  if(ui.studying)return;
+  const button=event.currentTarget;button.disabled=true;saveNow();
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(!reg)throw Error("请保持联网后重试更新");
+    await reg.update();
+    const worker=reg.installing || reg.waiting;
+    if(worker && worker.state!=="activated")await new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>finish(Error("新版仍在下载，请稍后重试")),45000);
+      const changed=()=>{if(worker.state==="activated")finish();else if(worker.state==="redundant")finish(Error("新版下载失败，请稍后重试"));};
+      function finish(error){clearTimeout(timeout);worker.removeEventListener("statechange",changed);error?reject(error):resolve();}
+      worker.addEventListener("statechange",changed);changed();
+    });
+    await refreshOfflineStatus();
+    const regActive=reg.active;
+    const channel=new MessageChannel();
+    const status=await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error("新版准备超时，请重试")),5000);channel.port1.onmessage=e=>{clearTimeout(timeout);resolve(e.data);};regActive.postMessage({type:"BGB_STATUS"},[channel.port2]);});
+    if(!status.ready || status.cache!==UPDATE_CACHE)throw Error("新版仍在下载，请稍后重试");
+    saveNow();const url=new URL(location.href);url.searchParams.set("app-version",UPDATE_CACHE.slice(9));location.replace(url.href);
+  }catch(e){button.disabled=false;document.getElementById("app-update-notice").append(document.createTextNode(" "+e.message));}
+}
+window.addEventListener("online",()=>checkAppUpdate(true));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkAppUpdate();});
+window.addEventListener("pageshow",()=>checkAppUpdate());
+setTimeout(()=>checkAppUpdate(),1000);
 
 /* ===== plan & scheduling ===== */
 const POOL_CACHE = {};
@@ -1919,7 +1966,8 @@ function render(){
   const active = document.activeElement && document.activeElement.id;
   const caret = active === "q-search" ? document.activeElement.selectionStart : null;
   const pageTitle = ui.studying ? "正在练习" : ui.annotating ? "挖空标注" : ({today:"今日学习",bank:"题库查阅",settings:"学习设置",audio:"音频"}[ui.tab] || "今日学习");
-  app.innerHTML = `<div class="current-page" role="status">当前位置：${pageTitle} · ${esc(BANK_LABEL[ui.studying || ui.tab === "today" || ui.tab === "settings" ? S.cfg.bank : ui.sBank] || "整体题库")} ${ui.tab === "bank" ? " · " + esc(SCOPE_LABELS[ui.sScope] || "全部原题") : ""}</div>` + html + (UPDATE_READY && !ui.studying ? `<div class="sheet update-note note">新版已准备好。<button class="btn" data-update>保存并载入新版</button></div>` : "");
+  app.innerHTML = `<div class="current-page" role="status">当前位置：${pageTitle} · ${esc(BANK_LABEL[ui.studying || ui.tab === "today" || ui.tab === "settings" ? S.cfg.bank : ui.sBank] || "整体题库")} ${ui.tab === "bank" ? " · " + esc(SCOPE_LABELS[ui.sScope] || "全部原题") : ""}</div>` + html;
+  showUpdateNotice();
   if(active){ const el = document.getElementById(active); if(el){ el.focus(); if(caret != null && el.setSelectionRange) el.setSelectionRange(caret, caret); } }
   if(ui.studying) app.querySelector("[data-pass]")?.focus({preventScroll:true});
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === ui.tab ? "page" : "false"));
