@@ -11,7 +11,10 @@
 
 /* Article-grouped source collection */
 .jm-group{margin:14px 0;padding:16px}.jm-group>summary::before{content:"▸"}.jm-group[open]>summary::before{content:"▾"}.jm-group>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.jm-group>summary .note{margin:0}.jm-group-body{padding-top:18px}.jm-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85}.jm-passage{padding:16px 0;border-bottom:1px solid var(--line)}.jm-passage h3{font-size:1em;line-height:1.65}.jm-originals{margin-top:20px}.jm-original{padding:14px 0;border-bottom:1px solid var(--line)}.jm-original>summary{cursor:pointer;overflow-wrap:anywhere;line-height:1.65}.jm-original-body{padding-top:10px}.jm-options{padding-left:2em;line-height:1.85}.jm-options li{padding-left:4px;overflow-wrap:anywhere}.jm-passages[hidden]{display:none}
-</style><style>.judgment-difference{margin:12px 0;padding:10px;border:1px solid var(--line,#c5cfc7);border-radius:10px;line-height:1.8}.judgment-difference del{color:#c64e46;text-decoration-thickness:2px}.judgment-difference strong{color:var(--green,#256653);text-decoration:underline;text-underline-offset:4px}.judgment-source{margin-top:10px;overflow-wrap:anywhere}.judgment-source details{font-size:.88em;line-height:1.7}.judgment-source a{text-decoration:underline}</style></head><body>
+</style><style>.judgment-difference{margin:12px 0;padding:10px;border:1px solid var(--line,#c5cfc7);border-radius:10px;line-height:1.8}.judgment-difference del{color:#c64e46;text-decoration-thickness:2px}.judgment-difference strong{color:var(--green,#256653);text-decoration:underline;text-underline-offset:4px}.judgment-source{margin-top:10px;overflow-wrap:anywhere}.judgment-source details{font-size:.88em;line-height:1.7}.judgment-source a{text-decoration:underline}</style><style>
+[data-opt]:focus-visible,[data-judge]:focus-visible{outline:3px solid var(--ink,currentColor);outline-offset:3px;box-shadow:0 0 0 5px var(--bg,#f5f4ed)}
+</style>
+</head><body>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -365,7 +368,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261129-v10-r26";
+const APP_VERSION = "shiguang-unified-20261129-v10-r27";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 if("serviceWorker" in navigator){
@@ -1077,7 +1080,7 @@ function wordBankHTML(q, c){
   const bank = wordBankFor(q, c), used = bankUsed(bank, c.vals);
   return `<div class="wordbank" aria-label="可选词">${bank.map((w, i) => `<button class="wchip" data-word="${i}" ${used[i] ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div>`;
 }
-function blankCard(){ return {learnReady:false,learning:false,sel: new Set(), answered: false, correct: null, reveal: false, hint: false, skel: false, pts: new Set(), vals: [], checked: false, res: {}, allOk: false, override: false, shown: null, forId: null, data: null, edit: null, praise: null, mode: "type", bank: null, bankKey: "", order: [], pool: null, orderFor: ""}; }
+function blankCard(){ return {keyCursor:0,keyLastOpt:null,learnReady:false,learning:false,sel: new Set(), answered: false, correct: null, reveal: false, hint: false, skel: false, pts: new Set(), vals: [], checked: false, res: {}, allOk: false, override: false, shown: null, forId: null, data: null, edit: null, praise: null, mode: "type", bank: null, bankKey: "", order: [], pool: null, orderFor: ""}; }
 function enterStudy(){ const active = curSess(), paused = ui.pausedCard; ui.card = paused && paused.sess === active && paused.pos === active.pos ? paused.card : blankCard(); ui.pausedCard = null; ui.studying = true; ui.t0 = Date.now(); document.body.classList.add("studying"); render(); window.scrollTo(0, 0); focusFirstFill(); }
 function pauseStudy(){
   const active = curSess(); if(active && ui.card){ readFills(ui.card); ui.pausedCard = {sess: active, pos: active.pos, card: ui.card}; }
@@ -1085,6 +1088,7 @@ function pauseStudy(){
   if(ui.mode === "day") markSess();
   flush(); ui.studying = false; document.body.classList.remove("studying"); render(); window.scrollTo(0, 0);
 }
+function focusObjectiveContinue(c){ if(c.answered) app.querySelector("[data-next]")?.focus({preventScroll:true}); }
 function focusFirstFill(){ const el = document.querySelector("input.fill"); if(el) el.focus({preventScroll: true}); }
 function pickRecaps(s, n){
   const ahead = new Set(s.queue.slice(s.pos + 1).map(qId));
@@ -1365,7 +1369,7 @@ function viewStudy(){
       else if(c.sel.has(i)) cls += " sel";
       return `<button class="${cls}" data-opt="${i}" ${c.answered ? "disabled" : ""}><b>${LETTERS[i]}</b><span>${esc(o)}</span></button>`;
     }).join("");
-    body = `<div class="stem">${esc(q.q)}</div>${multi ? `<div class="note">多选题：选出全部正确答案，再点“确认答案”。</div>` : ""}<div class="opts">${opts}</div>`;
+    body = `<div class="stem">${esc(q.q)}</div>${!c.answered ? `<div class="note">${multi ? "回车进入选项 · ↑↓移动 · 回车勾选 · 同一项再按回车提交；空格勾选或取消。" : "回车进入选项 · ↑↓移动 · 回车确定答案。"}</div>` : ""}<div class="opts">${opts}</div>`;
     if(multi && !c.answered) body += `<button class="btn primary" data-confirm ${c.sel.size ? "" : "disabled"}>确认答案</button>`;
     if(c.answered){
       body += `<div class="verdict ${c.correct ? "ok" : "bad"}"><span class="lamp ${c.correct ? "green" : "red"}"></span>${c.correct ? "回答正确" : "回答错误，正确答案是 " + [...right].sort((a, b) => a - b).map(i => LETTERS[i]).join("")}</div>`;
@@ -1375,7 +1379,7 @@ function viewStudy(){
   } else if(q.k === "j"){
     body = `<div class="stem">${esc(q.q)}</div>`;
     if(!c.answered){
-      body += `<div class="row"><button class="btn" data-judge="1" style="min-height:56px">正确</button><button class="btn" data-judge="0" style="min-height:56px">错误</button></div>`;
+      body += `<div class="note">回车进入选项 · ←→选择 · 回车确定答案。</div><div class="row"><button class="btn" data-judge="1" style="min-height:56px">正确</button><button class="btn" data-judge="0" style="min-height:56px">错误</button></div>`;
     } else {
       body += `<div class="verdict ${c.correct ? "ok" : "bad"}"><span class="lamp ${c.correct ? "green" : "red"}"></span>${c.correct ? "回答正确" : "回答错误"}：这句话是${q.a ? "正确" : "错误"}的</div>`;
       if(c.praise) body += `<div class="praise ${c.praise.bad ? "bad" : ""}">✦ ${esc(c.praise.text)}</div>`;
@@ -1803,13 +1807,13 @@ app.addEventListener("click", e => {
       markCfg();ui.memoryEditId=null;render();toast(text?"记忆句已保存":"已恢复默认记忆句");return;
     }
     if(d.opt != null && !c.answered){
-      const i = +d.opt;
+      const i = +d.opt; c.keyCursor = i; if(e.detail > 0) c.keyLastOpt = null;
       if(q.k === "c"){ c.sel = new Set([i]); c.answered = true; c.correct = i === q.a; c.praise = {text:praiseLine(c.correct), bad:!c.correct}; }
       else { c.sel.has(i) ? c.sel.delete(i) : c.sel.add(i); }
-      render(); if(c.answered) buzz(c.correct ? 14 : [10,50,10]); if(c.answered && c.correct) floatXP("+3 光点"); return;
+      render(); focusObjectiveContinue(c); if(c.answered) buzz(c.correct ? 14 : [10,50,10]); if(c.answered && c.correct) floatXP("+3 光点"); return;
     }
-    if(t.hasAttribute("data-confirm")){ const want = q.a.join(","), got = [...c.sel].sort((a, b) => a - b).join(","); c.answered = true; c.correct = want === got; c.praise = {text:praiseLine(c.correct), bad:!c.correct}; render(); buzz(c.correct ? 14 : [10,50,10]); if(c.correct) floatXP("+3 光点"); return; }
-    if(d.judge != null && !c.answered){ c.answered = true; c.correct = +d.judge === q.a; c.praise = {text:praiseLine(c.correct), bad:!c.correct}; render(); buzz(c.correct ? 14 : [10,50,10]); if(c.correct) floatXP("+3 光点"); return; }
+    if(t.hasAttribute("data-confirm")){ const want = q.a.join(","), got = [...c.sel].sort((a, b) => a - b).join(","); c.answered = true; c.correct = want === got; c.praise = {text:praiseLine(c.correct), bad:!c.correct}; render(); focusObjectiveContinue(c); buzz(c.correct ? 14 : [10,50,10]); if(c.correct) floatXP("+3 光点"); return; }
+    if(d.judge != null && !c.answered){ c.answered = true; c.correct = +d.judge === q.a; c.praise = {text:praiseLine(c.correct), bad:!c.correct}; render(); focusObjectiveContinue(c); buzz(c.correct ? 14 : [10,50,10]); if(c.correct) floatXP("+3 光点"); return; }
     if(d.orderAdd != null && !c.checked){
       const oi = +d.orderAdd;
       if(!c.order.includes(oi)){ c.order.push(oi); render(); }
@@ -1939,13 +1943,53 @@ app.addEventListener("compositionend", e => {
 });
 app.addEventListener("keydown", e => {
   if(e.key !== "Enter") return;
-  if(e.repeat && e.target.matches('input.fill, [data-next], [data-pass]')){ e.preventDefault(); return; }
+  if(e.repeat && e.target.matches('input.fill, [data-next], [data-pass], [data-opt], [data-judge], [data-confirm]')){ e.preventDefault(); return; }
   if(!e.target.classList.contains("fill")) return;
   const ime = fillImeState.get(e.target);
   if(e.isComposing || e.keyCode === 229 || e.repeat || ime?.composing || (ime && performance.now() - ime.endedAt < 100)) return;
   e.preventDefault();
   const all = [...document.querySelectorAll("input.fill")], i = all.indexOf(e.target);
   if(i >= 0 && i < all.length - 1) all[i + 1].focus(); else { const b = document.querySelector("[data-check]"); if(b) b.click(); }
+});
+// Objective questions use an explicit keyboard cursor, separate from selected answers.
+document.addEventListener("keydown", e => {
+  if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229 || !ui.studying) return;
+  const s = curSess(), c = ui.card;
+  if(!s || !c || c.answered || c.learning || c.edit || s.pos >= s.queue.length) return;
+  const id = qId(s.queue[s.pos]);
+  if(id === "@station") return;
+  const q = studyQuestion(QMAP.get(id));
+  if(!q || !["c", "m", "j"].includes(q.k)) return;
+  const selector = q.k === "j" ? "[data-judge]" : "[data-opt]";
+  const options = [...app.querySelectorAll(selector)];
+  if(!options.length) return;
+  const target = e.target instanceof Element ? e.target : null;
+  const control = target?.closest('button,a,input,textarea,select,summary,[contenteditable]:not([contenteditable="false"]),[role="textbox"]');
+  if(control && !options.includes(control)) return;
+  const arrows = q.k === "j" ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"];
+  const space = q.k === "m" && e.key === " ";
+  if(e.key !== "Enter" && !arrows.includes(e.key) && !space) return;
+  const index = options.indexOf(document.activeElement);
+  if(index < 0){
+    if(e.key !== "Enter") return;
+    e.preventDefault();
+    if(e.repeat) return;
+    c.keyLastOpt = null;
+    options[Math.min(c.keyCursor || 0, options.length - 1)].focus({preventScroll:true});
+    return;
+  }
+  e.preventDefault();
+  if(arrows.includes(e.key)){
+    c.keyCursor = (index + (e.key === arrows[0] ? -1 : 1) + options.length) % options.length;
+    c.keyLastOpt = null; options[c.keyCursor].focus({preventScroll:true}); return;
+  }
+  if(e.repeat) return;
+  if(q.k === "m" && !space && c.keyLastOpt === index && c.sel.size){
+    app.querySelector("[data-confirm]:not(:disabled)")?.click(); return;
+  }
+  c.keyLastOpt = q.k === "m" && !space ? index : null;
+  options[index].click();
+  if(!c.answered) app.querySelectorAll(selector)[index]?.focus({preventScroll:true});
 });
 app.addEventListener("input", e => {
   if(e.target.matches("[data-feedback-note]")){ const id=e.target.dataset.feedbackNote;saveFeedback(id,e.target.value);const form=e.target.closest("details");form.querySelector("[data-feedback-online]").href=feedbackURL(QMAP.get(id));form.querySelector("[data-feedback-state]").textContent="草稿已自动保存在本机，尚未确认在线提交。在线提交会公开发布，需要登录 GitHub 并确认提交。";return; }

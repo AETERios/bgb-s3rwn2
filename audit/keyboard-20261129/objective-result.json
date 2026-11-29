@@ -1,0 +1,14 @@
+{
+  "version": "shiguang-unified-20261129-v10-r27",
+  "passed": 8,
+  "checks": [
+    "First Enter only focuses choices; arrows and held Enter do not answer or change records",
+    "Single choice Enter checks once, holding cannot skip, separate Enter advances once",
+    "Wrong single choice retains result and advances through normal grading",
+    "Multi choice preserves selections and focus; another Enter on the same option submits exactly once",
+    "Space cancels selections; moving resets consecutive confirmation; empty multi choice is never submitted",
+    "Judgment uses left/right without selecting, Enter checks and separate Enter advances",
+    "IME and feedback text entry do not activate the objective question shortcut",
+    "No browser errors"
+  ]
+}
