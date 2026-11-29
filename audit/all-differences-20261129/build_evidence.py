@@ -201,7 +201,10 @@ def main():
     refs.append({'ref':source_ids[key]})
    o['sources']=refs
  jud.update(revision='judgment-explanations-20261129-r36');obj.update(revision='objective-explanations-20261129-r36',entries=list(oe.values()),sources=source_table,basis='综合原题、所有选项、给定答案与填空原文。先判断题意，再记录命题真伪；仅同一完整错误句的明确反例可复原订正，文字相似只作参考。')
- html=inject(html,'judgment-explanation-data',jud);html=inject(html,'objective-explanation-data',obj);(ROOT/'index.html').write_text(html,'utf-8')
+ html=inject(html,'judgment-explanation-data',jud);html=inject(html,'objective-explanation-data',obj)
+ from original_corrections import apply_original_corrections
+ html=apply_original_corrections(html)
+ (ROOT/'index.html').write_text(html,'utf-8')
  report={'revision':'bank-evidence-20261129-r36','baselineCommit':'6368c0d','originalOptionRecords':len(ledger),'negativeStatementQuestions':len({r['questionId'] for r in ledger if r['intent']=='negative_statement'}),'recognizedTrueStatements':sum(r['statementTruth'] is True for r in ledger),'recognizedFalseStatements':sum(r['statementTruth'] is False for r in ledger),'positiveFactKeys':len(positives),'exactCounterexampleKeys':len(pairs),'choiceQuestions':len(oe),'choiceQuestionsWithExplanations':questions_covered,'optionStatuses':dict(option_counts),'newlyResolvedPendingJudgments':judgment_new,'additionalJudgmentConflicts':judgment_conflicts,'judgmentStatuses':dict(collections.Counter(e['status'] for e in jud['entries']))}
  (HERE/'coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()

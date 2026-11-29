@@ -1,4 +1,4 @@
-const CACHE = "jdbg-app-shiguang-unified-20261129-v10-r39";
+const CACHE = "jdbg-app-shiguang-unified-20261129-v10-r40";
 const CORE=["./index.html","./design-v3.css","./progress-sync.js?v=20261129-r39","./focus-companion.js?v=20261128-r23"];
 const DESKTOP=["./desktop.html","./desktop.css?v=20261129-r37","./desktop.js?v=20261129-r38","./audit/jidiao-merged-20261126/collection-data.json?v=20261129-r38"];
 const OPTIONAL=["./manifest.webmanifest","./icon-180-v3.png","./icon-192-v3.png","./icon-512-v3.png"];
