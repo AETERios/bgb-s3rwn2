@@ -375,7 +375,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261129-v10-r33";
+const APP_VERSION = "shiguang-unified-20261129-v10-r34";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 if("serviceWorker" in navigator){
@@ -871,14 +871,14 @@ function objectiveExplanationHTML(q,c){
   const chosen = c.sel, active = new Set([...right,...chosen]);
   const labels = indices => [...indices].sort((a,b)=>a-b).map(i=>LETTERS[i]).join("、");
   const missing = [...right].filter(i=>!chosen.has(i)), extra = [...chosen].filter(i=>!right.has(i));
-  const verdict = c.correct ? "本次选择与题库答案一致。" : (missing.length ? "漏选/未选本题应选项 "+labels(missing)+"。" : "")+(extra.length ? "选了本题不应选的 "+labels(extra)+"。" : "");
+  const verdict = c.historyUnknown ? "历史作答选项未保留，仅展示题库答案与解析。" : c.correct ? "本次选择与题库答案一致。" : (missing.length ? "漏选/未选本题应选项 "+labels(missing)+"。" : "")+(extra.length ? "选了本题不应选的 "+labels(extra)+"。" : "");
   let out = '<section class="corr objective-explanation" data-objective-explanation><b>选项解析 · 为什么这样选</b><p>题库答案：'+esc(labels(right))+'。'+esc(verdict)+'</p>';
   if(entry?.summary) out += '<p data-objective-summary>'+esc(entry.summary)+'</p>';
   else if(/错误|不正确|不属于|不包括|不符合|不包含/.test(q.q)) out += '<p class="note">审题提示：题干含有否定表述。一个选项是否应选，与这句话本身是否正确，要分别判断。</p>';
   const optionHTML = i => {
     const detail = entry?.options?.find(o=>o.index===i), status = detail?.status || "pending";
     const truthLabel = status === "conflict" ? " · 真伪有冲突" : detail?.statementTruth === true ? " · 题库认可该表述" : detail?.statementTruth === false ? " · 题库判该表述有误" : "";
-    const label = LETTERS[i]+' · '+(right.has(i)?"本题应选":"本题不应选")+(chosen.has(i)?"（已选）":"（未选）")+truthLabel;
+    const label = LETTERS[i]+' · '+(right.has(i)?"本题应选":"本题不应选")+(c.historyUnknown?"":chosen.has(i)?"（已选）":"（未选）")+truthLabel;
     let card = '<div class="objective-option-explanation" data-objective-option="'+i+'" data-explanation-status="'+esc(status)+'"><b>'+esc(label)+'</b>';
     if(["verified_bank","bank_option_contrast","answer_reconstruction","bank_supported","answer_supported","false_without_correction","conflict"].includes(status)){
       card += '<p>'+esc(detail.explanation)+'</p>';
@@ -1075,7 +1075,7 @@ function newSess(ids, type){
 function markSess(){ if(!S.sess) return; S.sess.u = Date.now(); dirty.add("sess"); scheduleFlush(1500); }
 function tickTime(){
   const s = curSess();
-  if(s && ui.studying && ui.t0){ const d = Math.min(300, Math.round((Date.now() - ui.t0) / 1000)); s.sec += d; s.segSec += d; }
+  if(s && ui.studying && !historyReview(s) && ui.t0){ const d = Math.min(300, Math.round((Date.now() - ui.t0) / 1000)); s.sec += d; s.segSec += d; }
   ui.t0 = Date.now();
 }
 function startDay(){
@@ -1160,13 +1160,60 @@ function wordBankHTML(q, c){
   const bank = wordBankFor(q, c), used = bankUsed(bank, c.vals);
   return `<div class="wordbank" aria-label="可选词">${bank.map((w, i) => `<button class="wchip" data-word="${i}" ${used[i] ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div>`;
 }
+// Transient answer snapshots never write to learning records or localStorage.
+const studyHistoryCards = new WeakMap();
+function historyEntries(s){
+  return s.queue.slice(0,s.pos).map((entry,pos)=>({entry,pos})).filter(item=>qId(item.entry)!=="@station" && QMAP.has(qId(item.entry)));
+}
+function historyReview(s){ return ui.historyReview?.sess===s ? ui.historyReview : null; }
+function saveHistoryCard(s){
+  let cards=studyHistoryCards.get(s); if(!cards){cards=new Map();studyHistoryCards.set(s,cards);}
+  const card=structuredClone({...ui.card,bank:null,pool:null,edit:null});
+  cards.set(s.pos,card);
+}
+function showHistory(direction){
+  const s=curSess(); if(!s || !ui.studying) return;
+  const entries=historyEntries(s), review=historyReview(s);
+  const current=review ? entries.findIndex(item=>item.pos===review.pos) : entries.length;
+  const index=current+direction;
+  if(index>=entries.length){ returnFromHistory(); return; }
+  if(index<0 || !entries[index]) return;
+  if(!review){readFills(ui.card);tickTime();ui.t0=0;}
+  ui.historyReview={sess:s,pos:entries[index].pos};
+  render();window.scrollTo(0,0);app.querySelector('[data-history-return]')?.focus({preventScroll:true});
+}
+function returnFromHistory(){
+  if(!ui.historyReview) return;
+  ui.historyReview=null;ui.t0=Date.now();render();window.scrollTo(0,0);
+  if(ui.card?.answered) focusObjectiveContinue(ui.card);
+  else if(ui.card?.checked) focusFillContinue(ui.card);
+  else focusFirstFill();
+  app.querySelector('[data-pass]')?.focus({preventScroll:true});
+}
+function viewHistory(){
+  const s=curSess(), review=historyReview(s), entries=historyEntries(s);
+  const index=entries.findIndex(item=>item.pos===review?.pos), item=entries[index];
+  if(!item){ui.historyReview=null;return viewStudy();}
+  const q=studyQuestion(QMAP.get(qId(item.entry))), snapshot=studyHistoryCards.get(s)?.get(item.pos);
+  let body;
+  if(snapshot){
+    const template=document.createElement('template');template.innerHTML=viewStudy({...item,card:structuredClone(snapshot)});
+    template.content.querySelector('.study-head')?.remove();
+    template.content.querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=true);
+    template.content.querySelectorAll('[data-next],[data-check],[data-giveup],[data-override],[data-edit-cloze],[data-learn-open],[data-learn-test],[data-feedback-online]').forEach(el=>el.remove());
+    body=template.innerHTML;
+  }else{
+    body='<article class="sheet card"><p class="note">这道题之前的作答内容未保留，以下展示题库答案与解析，不代表你当时的选择。</p>'+learningCardHTML(q)+(q.k==='j'?corrHTML(q):['c','m'].includes(q.k)?objectiveExplanationHTML(q,{sel:new Set(),historyUnknown:true}):'')+'</article>';
+  }
+  return `<div class="topbar"><button class="btn" data-history-prev ${index===0?'disabled':''} title="Alt+←">上一题</button><span class="num">回看 ${index+1} / ${entries.length}</span><button class="btn" data-history-next title="Alt+→">${index+1<entries.length?'后一题':'返回当前题'}</button></div><div class="sheet"><p class="note">仅回看，不重复计分，也不改变复习时间。</p><button class="btn primary" data-history-return>${s.pos>=s.queue.length?'返回本轮结果':'返回当前题'}</button></div><div data-history-review>${body}</div>`;
+}
 function blankCard(){ return {keyCursor:0,keyLastOpt:null,learnReady:false,learning:false,sel: new Set(), answered: false, correct: null, reveal: false, hint: false, skel: false, pts: new Set(), vals: [], checked: false, res: {}, allOk: false, override: false, shown: null, forId: null, data: null, edit: null, praise: null, mode: "type", bank: null, bankKey: "", order: [], pool: null, orderFor: ""}; }
-function enterStudy(){ const active = curSess(), paused = ui.pausedCard; ui.card = paused && paused.sess === active && paused.pos === active.pos ? paused.card : blankCard(); ui.pausedCard = null; ui.studying = true; ui.t0 = Date.now(); document.body.classList.add("studying"); render(); window.scrollTo(0, 0); focusFirstFill(); }
+function enterStudy(){ ui.historyReview=null; const active = curSess(), paused = ui.pausedCard; ui.card = paused && paused.sess === active && paused.pos === active.pos ? paused.card : blankCard(); ui.pausedCard = null; ui.studying = true; ui.t0 = Date.now(); document.body.classList.add("studying"); render(); window.scrollTo(0, 0); focusFirstFill(); }
 function pauseStudy(){
-  const active = curSess(); if(active && ui.card){ readFills(ui.card); ui.pausedCard = {sess: active, pos: active.pos, card: ui.card}; }
+  const active = curSess(); if(active && ui.card){ if(!historyReview(active)) readFills(ui.card); ui.pausedCard = {sess: active, pos: active.pos, card: ui.card}; }
   tickTime();
   if(ui.mode === "day") markSess();
-  flush(); ui.studying = false; document.body.classList.remove("studying"); render(); window.scrollTo(0, 0);
+  flush(); ui.historyReview=null; ui.studying = false; document.body.classList.remove("studying"); render(); window.scrollTo(0, 0);
 }
 function focusFillContinue(c){
   const selector = c.allOk || c.override ? '[data-next="2"][data-ok="1"]' : '[data-next="0"][data-ok="0"]';
@@ -1194,7 +1241,8 @@ const STATION_LINES = [
   "你已经比昨天的自己多走了一大段路。"
 ];
 function answer(g, correct){
-  const s = curSess(); if(!s) return;
+  const s = curSess(); if(!s || historyReview(s)) return;
+  saveHistoryCard(s);
   const e = s.queue[s.pos], id = qId(e), flag = qFlag(e);
   if(flag === 0) grade(id, g);
   else if(flag === 2 && g === 0) grade(id, 0);
@@ -1220,7 +1268,7 @@ function answer(g, correct){
   if(msg) toast(msg);
 }
 function passStation(){
-  const s = curSess(); s.pos++;
+  const s = curSess(); if(!s || historyReview(s)) return; s.pos++;
   if(ui.mode === "day") markSess();
   ui.t0 = Date.now(); ui.card = blankCard(); render(); window.scrollTo(0, 0); focusFirstFill();
 }
@@ -1335,6 +1383,7 @@ function topbar(s){
   return `<div class="study-head">
     <div class="study-head-row">
       <button class="btn" data-end>${ui.mode === "day" ? "暂停" : "结束"}</button>
+      <button class="btn" data-history-prev ${historyEntries(s).length ? "" : "disabled"} title="回看上一题（Alt+←）">上一题</button>
       <div class="progress" role="progressbar" aria-label="本关进度" aria-valuemin="0" aria-valuenow="${done}" aria-valuemax="${target}"><i style="width:${pct}%"></i></div>
       <button class="study-head-count" data-head-toggle aria-expanded="false" title="本关进度；点开查看今日安排"><b class="num">${done}</b><span class="num">/ ${target}</span></button>
       ${s.combo >= 3 ? `<span class="combo num" title="连续答对">连对 ${s.combo}</span>` : ""}
@@ -1362,7 +1411,7 @@ function stationView(s, e){
 }
 function doneView(s){
   const acc = s.ans ? Math.round(s.ok / s.ans * 100) : 0;
-  return `<div class="topbar"><button class="btn" data-end>回到今日</button><div class="progress"><i style="width:100%"></i></div></div>
+  return `<div class="topbar"><button class="btn" data-end>回到今日</button><button class="btn" data-history-prev ${historyEntries(s).length ? "" : "disabled"}>上一题</button><div class="progress"><i style="width:100%"></i></div></div>
   <div class="sheet done-card">
     <div class="celebrate"><span class="big">✦</span><strong>${s.ans} 次完成</strong><span class="num">正确率 ${acc}% · 最高连对 ${s.best} 题</span></div>
     <div>${ui.mode === "day" ? "这一轮完成，仍可继续学习" : "题做完了"}，共用 ${fmtMin(s.sec)}。</div>
@@ -1437,14 +1486,14 @@ function learningCardHTML(q){
   return out+`<button class="btn primary learn-test" data-learn-test>遮住答案，开始回忆</button>`;
 }
 
-function viewStudy(){
+function viewStudy(review=null){
   const s = curSess();
   if(!s){ ui.studying = false; return viewToday(); }
-  if(s.pos >= s.queue.length) return doneView(s);
-  const e = s.queue[s.pos], id = qId(e), flag = qFlag(e);
+  if(!review && s.pos >= s.queue.length) return doneView(s);
+  const e = review?.entry ?? s.queue[s.pos], id = qId(e), flag = qFlag(e);
   if(id === "@station") return stationView(s, e);
-  const q = s.type === "recite" ? baseQuestion(QMAP.get(id)) : studyQuestion(QMAP.get(id)), c = ui.card;
-  if(!q || !practiceEligible(id)){ s.pos++; return viewStudy(); }
+  const q = s.type === "recite" ? baseQuestion(QMAP.get(id)) : studyQuestion(QMAP.get(id)), c = review?.card ?? ui.card;
+  if(!q || (!review && !practiceEligible(id))){ if(review) return ""; s.pos++; return viewStudy(); }
   const tag = flag === 1 ? "再来一次 · " : flag === 2 ? "回顾 · " : "";
   let body = "";
   const chip = `<div class="chips"><span class="chip ${flag ? "again" : ""}">${tag}${esc(q.t)}</span>${hotBadge(q.i)}${scopeBadge(q)}</div>`;
@@ -1815,7 +1864,7 @@ function render(){
   document.getElementById("tabs").hidden = false;
   let html;
   if(ui.studying && !curSess()){ ui.studying = false; document.body.classList.remove("studying"); }
-  if(ui.studying) html = viewStudy();
+  if(ui.studying) html = historyReview(curSess()) ? viewHistory() : viewStudy();
   else if(ui.annotating) html = viewAnnotate();
   else if(ui.tab === "audio") html = viewAudio();
   else if(ui.tab === "bank") html = viewBank();
@@ -1886,7 +1935,11 @@ app.addEventListener("click", e => {
     if(more){ more.hidden = !more.hidden; t.setAttribute("aria-expanded", String(!more.hidden)); }
     return;
   }
+  if(t.hasAttribute("data-history-prev")){showHistory(-1);return;}
+  if(t.hasAttribute("data-history-next")){showHistory(1);return;}
+  if(t.hasAttribute("data-history-return")){returnFromHistory();return;}
   if(t.hasAttribute("data-end")){ pauseStudy(); return; }
+  if(ui.studying && historyReview(curSess())) return;
   if(t.hasAttribute("data-pass")){ passStation(); return; }
   const s = ui.studying ? curSess() : null;
   if(s && s.pos < s.queue.length && qId(s.queue[s.pos]) !== "@station"){
@@ -2047,10 +2100,14 @@ app.addEventListener("keydown", e => {
   if(i >= 0 && i < all.length - 1) all[i + 1].focus(); else { const b = document.querySelector("[data-check]"); if(b) b.click(); }
 });
 // Objective questions use an explicit keyboard cursor, separate from selected answers.
+document.addEventListener("keydown", e=>{
+  if(!ui.studying || e.defaultPrevented || e.isComposing || e.repeat || !e.altKey || e.ctrlKey || e.metaKey || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  e.preventDefault();showHistory(e.key==="ArrowLeft"?-1:1);
+});
 document.addEventListener("keydown", e => {
   if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229 || !ui.studying) return;
   const s = curSess(), c = ui.card;
-  if(!s || !c || c.answered || c.learning || c.edit || s.pos >= s.queue.length) return;
+  if(!s || !c || historyReview(s) || c.answered || c.learning || c.edit || s.pos >= s.queue.length) return;
   const id = qId(s.queue[s.pos]);
   if(id === "@station") return;
   const q = studyQuestion(QMAP.get(id));

@@ -1,0 +1,18 @@
+{
+  "version": "shiguang-unified-20261129-v10-r34",
+  "passed": 12,
+  "checks": [
+    "First question has disabled previous control",
+    "Previous question preserves BCD selection and source explanation with no regrade button",
+    "Enter returns to current question and preserves unfinished fill input",
+    "Fill history preserves submitted content and displays correct answers",
+    "Keyboard history browsing does not change records, queue, position, counters or learning time",
+    "Current graded judgment and correction survive returning from history",
+    "Previous control fits narrow mobile viewport",
+    "Final question remains accessible from completed session",
+    "History crosses stage boundary without advancing or regrading",
+    "Older/resumed sessions show answer-only fallback without inventing earlier user selections",
+    "Unsubmitted multi-choice selections survive history navigation",
+    "No browser runtime errors"
+  ]
+}
