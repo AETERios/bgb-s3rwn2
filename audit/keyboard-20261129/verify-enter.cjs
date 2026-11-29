@@ -87,7 +87,7 @@ const server=http.createServer((req,res)=>{
   assert.ok(await page.evaluate(()=>document.activeElement?.matches('input.fill')));
   checks.push('A separate Enter continues the stage without grading and focuses the next blank');
   assert.deepEqual(errors,[]);checks.push('No browser errors');
-  const result={version:'shiguang-unified-20261129-v10-r29',passed:checks.length,checks};
+  const result={version:'shiguang-unified-20261129-v10-r30',passed:checks.length,checks};
   fs.writeFileSync(path.join(__dirname,'test-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
   await context.close();
  }finally{await browser.close();server.close();}

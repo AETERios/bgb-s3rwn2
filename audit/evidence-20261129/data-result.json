@@ -1,0 +1,14 @@
+{
+  "version": "shiguang-unified-20261129-v10-r30",
+  "passed": 7,
+  "checks": [
+    "Eight protected datasets, including every original question/option/answer, unchanged",
+    "All 19,011 original options recorded; negative stems invert truth, multi-choice never forms a single-blank sentence",
+    "Every compressed option source resolves to its original stem, option, given answer and valid inference rule",
+    "All new corrections match exact known counterexamples; own-answer reconstructions never claimed independent",
+    "Both reported examples resolved with polarity, original sources and no stale pending warning",
+    "Numeric signs/decimals/times and content words cannot create false matches or negative-stem classification",
+    "All inline executable scripts and service worker pass node --check"
+  ],
+  "indexBytes": 28869110
+}

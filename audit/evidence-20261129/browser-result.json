@@ -1,0 +1,14 @@
+{
+  "version": "shiguang-unified-20261129-v10-r30",
+  "passed": 8,
+  "checks": [
+    "Reported false judgment explains 配属→支配, shows original option/answer evidence only after grading, and Enter advances",
+    "Negative-stem question marks A/B/D true and C false; every option remains inspectable without mobile overflow",
+    "Rendered evidence status: answer_reconstruction",
+    "Rendered evidence status: bank_option_contrast",
+    "Rendered evidence status: bank_supported",
+    "Rendered evidence status: conflict",
+    "Rendered evidence status: pending",
+    "No runtime browser errors with compact source-table loading"
+  ]
+}

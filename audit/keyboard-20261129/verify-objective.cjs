@@ -70,7 +70,7 @@ const server=http.createServer((req,res)=>{
   assert.equal((await state()).answered,false);assert.ok(await textarea.evaluate(e=>e===document.activeElement));
   checks.push('IME and feedback text entry do not activate the objective question shortcut');
   assert.deepEqual(errors,[]);checks.push('No browser errors');
-  const result={version:'shiguang-unified-20261129-v10-r29',passed:checks.length,checks};
+  const result={version:'shiguang-unified-20261129-v10-r30',passed:checks.length,checks};
   fs.writeFileSync(path.join(__dirname,'objective-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
   await context.close();
  }finally{await browser.close();server.close();}
