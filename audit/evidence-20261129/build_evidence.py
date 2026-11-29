@@ -176,6 +176,9 @@ def main():
  # Save reproducible polarity records, including all non-selected options of negative questions.
  ledger_data={'revision':'bank-evidence-20261129-r30','basis':'statementTruth只表示原题给定答案在该题语境下认可/否定该完整表述；null表示仅能确定该项是否应选。不同题有矛盾时单独标冲突。','options':ledger}
  (HERE/'option-ledger.json').write_text(encode(ledger_data)+'\n','utf-8')
+ # Reapply reviewed contextual explanations before packing shared sources.
+ from curated_options import apply_curated_options
+ apply_curated_options(oe,qm)
  # Store repeated evidence once; the loader restores shared source objects for rendering.
  source_table=[];source_ids={}
  for e in oe.values():

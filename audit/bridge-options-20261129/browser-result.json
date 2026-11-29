@@ -1,0 +1,13 @@
+{
+  "version": "shiguang-unified-20261129-v10-r33",
+  "passed": 7,
+  "checks": [
+    "Explanation remains hidden before answering",
+    "Reported BCD selection still grades against original ABC key",
+    "All four options have contextual same-article source explanations",
+    "D explains cargo-vs-loaded condition and highlights the changed character",
+    "Original C typo is explained without rewriting the original option",
+    "ABC grades correct and D remains available under other-option comparison",
+    "No browser runtime errors"
+  ]
+}
