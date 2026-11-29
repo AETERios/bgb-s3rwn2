@@ -179,6 +179,8 @@ def main():
  # Reapply reviewed contextual explanations before packing shared sources.
  from curated_options import apply_curated_options
  apply_curated_options(oe,qm)
+ from formula_judgments import apply_formula_crossrefs
+ apply_formula_crossrefs(je,qm)
  # Store repeated evidence once; the loader restores shared source objects for rendering.
  source_table=[];source_ids={}
  for e in oe.values():

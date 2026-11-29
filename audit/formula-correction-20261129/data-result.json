@@ -1,0 +1,13 @@
+{
+  "version": "shiguang-unified-20261129-v10-r35",
+  "passed": 7,
+  "checks": [
+    "Nine other datasets and all original questions unchanged",
+    "Only reported judgment explanation changed",
+    "Two agreeing original sources; correction deletes only final ×2",
+    "Both fill and correctly answered positive choice evidence required",
+    "Negative questions and generated evidence cannot establish correction",
+    "Conflicting fill/choice formulas, decimals and other differences remain unresolved",
+    "Application and service worker syntax pass"
+  ]
+}

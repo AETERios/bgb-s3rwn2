@@ -1,0 +1,12 @@
+{
+  "version": "shiguang-unified-20261129-v10-r35",
+  "passed": 6,
+  "checks": [
+    "No correction or answer exposed before answering",
+    "Wrong true selection receives exact ×2 deletion and complete corrected formula",
+    "Both source IDs and original correct choice can be inspected; stale pending text removed",
+    "Showing correction does not independently write learning records",
+    "Previous-question history displays the corrected explanation",
+    "No browser runtime errors"
+  ]
+}
