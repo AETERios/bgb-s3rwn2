@@ -47,7 +47,9 @@ def apply_original_corrections(html):
                       lambda m: m[1] + payload + m[2], html, count=1, flags=re.S)
     from reported_contrasts import apply_reported_contrasts
     from repair_loco_correction import apply_repair_loco_correction
-    return apply_repair_loco_correction(apply_reported_contrasts(apply_source_review(html)))
+    import runpy
+    apply_full_review = runpy.run_path(str(ROOT / 'audit/full-review-20261130/apply_review.py'))['apply_full_review']
+    return apply_full_review(apply_repair_loco_correction(apply_reported_contrasts(apply_source_review(html))))
 
 
 def apply_source_review(html):

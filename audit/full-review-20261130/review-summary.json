@@ -1,0 +1,18 @@
+{
+  "bankQuestions": 13391,
+  "falseJudgmentsAudited": 1688,
+  "newJudgmentContrasts": 414,
+  "newJudgmentConflicts": 0,
+  "rejected": [
+    {
+      "id": "j1-1689",
+      "reason": "opposite_answer_collision"
+    }
+  ],
+  "objectiveChanges": 395,
+  "objectiveCounts": {
+    "optionsAudited": 19257,
+    "bank_supported": 91,
+    "bank_option_contrast": 304
+  }
+}
