@@ -46,7 +46,8 @@ def apply_original_corrections(html):
         html = re.sub(r'(<script[^>]*id="' + name + r'"[^>]*>).*?(</script>)',
                       lambda m: m[1] + payload + m[2], html, count=1, flags=re.S)
     from reported_contrasts import apply_reported_contrasts
-    return apply_reported_contrasts(apply_source_review(html))
+    from repair_loco_correction import apply_repair_loco_correction
+    return apply_repair_loco_correction(apply_reported_contrasts(apply_source_review(html)))
 
 
 def apply_source_review(html):

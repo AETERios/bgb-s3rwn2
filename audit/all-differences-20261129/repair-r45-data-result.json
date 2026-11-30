@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "changedQuestionIds": [
+    "U-W-J0128"
+  ],
+  "unchangedDatasets": 8,
+  "bankQuestionsUnchanged": 13391,
+  "originalWorkbookRow": {
+    "A371": "369",
+    "B371": "多选",
+    "C371": "检修机车：为（）的机车。",
+    "D371": "定检",
+    "E371": "临修",
+    "F371": "等待修理",
+    "G371": "修理中",
+    "H371": "CD",
+    "I371": "机车统计规则",
+    "J371": "《机车统计规则》\n(铁发改﹝2020)203号)第十八条",
+    "L371": "",
+    "M371": ""
+  },
+  "originalWorkbookSha256": "cfca2949e3b265386e892ff24a7cc5a41a5d50c066ffa39f953664dcc3132113",
+  "idempotent": true
+}
