@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "intervalDays": [
+    1,
+    2,
+    4,
+    7,
+    15,
+    30,
+    60,
+    120,
+    240
+  ],
+  "wrongRetryGaps": [
+    6,
+    15
+  ],
+  "uncertainRetryGap": 25,
+  "maxImmediateRetries": 2,
+  "stationEveryAnswers": 10,
+  "stationRecaps": 2,
+  "earlyRecapCorrectPreservesDue": true,
+  "earlyRecapWrongResetsDue": true
+}
