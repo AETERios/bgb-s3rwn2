@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "bankUnchanged": true,
+  "unchangedDatasets": 8,
+  "changedExplanationsPerLayer": 2,
+  "originalSourcesChecked": [
+    "单选!145",
+    "Word段266/569/749"
+  ],
+  "unresolvedClausesNotPromoted": true,
+  "idempotent": true
+}

@@ -45,7 +45,8 @@ def apply_original_corrections(html):
         payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
         html = re.sub(r'(<script[^>]*id="' + name + r'"[^>]*>).*?(</script>)',
                       lambda m: m[1] + payload + m[2], html, count=1, flags=re.S)
-    return apply_source_review(html)
+    from reported_contrasts import apply_reported_contrasts
+    return apply_reported_contrasts(apply_source_review(html))
 
 
 def apply_source_review(html):
