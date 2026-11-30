@@ -377,7 +377,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261130-v10-r47";
+const APP_VERSION = "shiguang-unified-20261201-v10-r48";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -823,7 +823,14 @@ function plan(){
  const sprint=t>lastNew&&t<exam;
  due.sort((a,b)=>(S.recs[a][0]-S.recs[b][0])||(S.recs[a][4]-S.recs[b][4]));
  weak.sort((a,b)=>(S.recs[a][4]-S.recs[b][4])||(S.recs[a][1]-S.recs[b][1]));
- const dueSet=new Set(due),reinforce=(sprint?pool.filter(id=>S.recs[id]):unseen===0?weak:[]).filter(id=>!dueSet.has(id));
+ // Include earlier learned material even while new questions remain. Scheduling
+ // these rehearsals must not alter the stored interval or original due date.
+ const doneToday=new Set(S.sess?.day===t?S.sess.queue.slice(0,S.sess.pos).map(qId):[]);
+ const dayStartMinute=(Date.parse(keyOf(t)+"T00:00:00+08:00")+DAY_SHIFT)/6e4;
+ const dueSet=new Set(due),reinforce=pool.filter(id=>{
+  const r=S.recs[id];return r&&!dueSet.has(id)&&!doneToday.has(id)&&(!r[5]||r[5]<dayStartMinute);
+ });
+ reinforce.sort((a,b)=>(S.recs[a][4]-S.recs[b][4])||((S.recs[a][5]||0)-(S.recs[b][5]||0))||(S.recs[a][1]-S.recs[b][1]));
  return {t,start,exam,lastNew,pool,unseen,learned,mastered,weak,due,wrong,perDay,reviewed,reviewLeft:due.length,sprint,fullPerDay:perDay,newLeft:unseen,suggestedLeft,introduced,daysLeftNew,reinforce,totalDays:exam-start,dayIdx:t-start};
 }
 function nextNew(n, skip = new Set()){
@@ -1152,8 +1159,38 @@ function mixLists(a, b){
   }
   return out;
 }
+// Alternate learned/new questions while both exist. Within learned slots, give
+// due material two turns for each earlier (not-yet-due) rehearsal turn.
+function dailyQueue(p){
+  const buckets={due:p.due.map(id=>id+"|0"),old:p.reinforce.map(id=>id+"|2"),fresh:mixQuestions(nextNew(p.unseen).map(id=>id+"|0"))};
+  const out=[],seen=new Set(),reviewCycle=["due","due","old"];
+  let oldTurn=true,reviewTurn=0,lastSource=null;
+  function take(key){
+   const list=buckets[key];if(!list.length)return false;
+   // A short look-ahead spreads source banks without throwing away urgency order.
+   let i=0;if(QMAP.get(qId(list[0]))?.b===lastSource){const j=list.slice(1,12).findIndex(e=>QMAP.get(qId(e))?.b!==lastSource);if(j>=0)i=j+1;}
+   const e=list.splice(i,1)[0],id=qId(e);if(seen.has(id))return take(key);
+   seen.add(id);out.push(e);lastSource=QMAP.get(id)?.b;return true;
+  }
+  while(buckets.due.length||buckets.old.length||buckets.fresh.length){
+   if(oldTurn){const key=reviewCycle[reviewTurn++%reviewCycle.length];take(key)||take(key==="due"?"old":"due")||take("fresh");}
+   else take("fresh")||take("due")||take("old");
+   oldTurn=!oldTurn;
+  }
+  return out;
+}
+function upgradeDailyTail(fresh,tail,completed=new Set()){
+  const anchors=tail.map((entry,index)=>({entry,index})).filter(({entry})=>qId(entry)==="@station"||((qFlag(entry)===1||(qFlag(entry)===2&&completed.has(qId(entry))))&&practiceEligible(qId(entry))));
+  const retried=new Set(anchors.map(({entry})=>qId(entry)));
+  const queue=fresh.filter(e=>!retried.has(qId(e)));
+  // Preserve the currently displayed question, including any paused answer.
+  const current=tail[0],i=queue.findIndex(e=>qId(e)===qId(current));
+  if(i>0)queue.unshift(queue.splice(i,1)[0]);
+  for(const {entry,index} of anchors)queue.splice(Math.min(index,queue.length),0,entry);
+  return queue;
+}
 function newSess(ids, type){
-  return {type, planVersion:5, day: today(), scope:studyScope(), bank:S.cfg.bank, scopeRevision:SCOPE_REVISION, queue: ids.filter(id => practiceEligible(id)).map(id => id + "|0"), pos: 0, ans: 0, ok: 0, bad: 0, combo: 0, best: 0, sec: 0, segOk: 0, segN: 0, segSec: 0, recent: [], u: Date.now()};
+  return {type, planVersion:6, day: today(), scope:studyScope(), bank:S.cfg.bank, scopeRevision:SCOPE_REVISION, queue: ids.filter(id => practiceEligible(id)).map(id => id + "|0"), pos: 0, ans: 0, ok: 0, bad: 0, combo: 0, best: 0, sec: 0, segOk: 0, segN: 0, segSec: 0, recent: [], u: Date.now()};
 }
 function markSess(){ if(!S.sess) return; S.sess.u = Date.now(); dirty.add("sess"); scheduleFlush(1500); }
 function tickTime(){
@@ -1163,26 +1200,23 @@ function tickTime(){
 }
 function startDay(){
  prepareScope();ui.mode="day";
- const p=plan();let fresh=[...p.due,...nextNew(p.unseen)].map(id=>id+"|0");
- // An early rehearsal does not advance a future due date; a forgotten answer
- // still resets it through the existing flag-2 handling in answer().
- fresh.push(...p.reinforce.map(id=>id+"|2"));fresh=mixQuestions(fresh);
+ const p=plan(),fresh=dailyQueue(p);
  if(S.sess&&S.sess.day===today()&&S.sess.type==="day"){
-  const s=S.sess,prefix=s.queue.slice(0,s.pos),tail=s.queue.slice(s.pos);
-  const retries=tail.filter(e=>qId(e)==="@station"||(qFlag(e)===1&&practiceEligible(qId(e))));
-  const retried=new Set(retries.map(qId));
-  if(s.planVersion===5){
-   const eligible=new Set(fresh.map(qId)),kept=tail.filter(e=>qId(e)==="@station"||(qFlag(e)===1?practiceEligible(qId(e)):eligible.has(qId(e))));
+  const s=S.sess,prefix=s.queue.slice(0,s.pos),tail=s.queue.slice(s.pos),completed=new Set(prefix.map(qId));
+  if(s.planVersion===6){
+   const eligible=new Set(fresh.map(qId)),kept=tail.filter(e=>qId(e)==="@station"||((qFlag(e)===1||(qFlag(e)===2&&completed.has(qId(e))))?practiceEligible(qId(e)):eligible.has(qId(e))));
    const queued=new Set(kept.map(qId));
    s.queue=[...prefix,...kept,...fresh.filter(e=>!queued.has(qId(e)))];
   }else{
-   s.queue=[...prefix,...retries,...fresh.filter(e=>!retried.has(qId(e)))];ui.pausedCard=null;
+   const nextTail=upgradeDailyTail(fresh,tail,completed);
+   if(qId(nextTail[0])!==qId(tail[0]))ui.pausedCard=null;
+   s.queue=[...prefix,...nextTail];
   }
-  s.planVersion=5;markSess();
+  s.planVersion=6;markSess();
   if(s.pos<s.queue.length){enterStudy();return;}
  }
  if(!fresh.length){startExtra("random");return;}
- S.sess=newSess([],"day");S.sess.queue=fresh;S.sess.planVersion=5;markSess();enterStudy();
+ S.sess=newSess([],"day");S.sess.queue=fresh;S.sess.planVersion=6;markSess();enterStudy();
 }
 function startExtra(type){
   const p = plan(); let ids = [];
@@ -1306,10 +1340,11 @@ function focusObjectiveContinue(c){ if(c.answered) app.querySelector("[data-next
 function focusFirstFill(){ const el = document.querySelector("input.fill"); if(el) el.focus({preventScroll: true}); }
 function pickRecaps(s, n){
   const ahead = new Set(s.queue.slice(s.pos + 1).map(qId));
+  const justAnswered=new Set(s.queue.slice(0,s.pos+1).filter(e=>qId(e)!=="@station").slice(-6).map(qId));
   const seen = new Set(), weak = [], fine = [];
   for(let i = s.recent.length - 1; i >= 0; i--){
     const [id, g] = s.recent[i].split("|");
-    if(seen.has(id) || ahead.has(id) || !practiceEligible(id)) continue;
+    if(seen.has(id) || ahead.has(id) || justAnswered.has(id) || !practiceEligible(id)) continue;
     seen.add(id);
     (+g < 2 ? weak : fine).push(id);
   }
@@ -1441,6 +1476,7 @@ function viewToday(){
  <p class="note">运用资料 809 题已单列，重点题库不含；全部题库仍包含，学习记录共用。</p>
  <div class="home-counts"><div><b>${p.unseen}</b><span>还未学</span></div><div><b>${p.due.length}</b><span>今天到期复习</span></div><div><b>${p.mastered}</b><span>巩固达标</span></div></div>
  <p class="home-advice">今日已新学 <b>${p.introduced}</b> 题，今日建议还需新学 <b>${p.suggestedLeft}</b> 题。全部待学 <b>${p.unseen}</b> 题，每完成一道新题就减少一道；不限题数。</p>
+  <p class="note" data-daily-review-plan>新旧题交替：老题优先复习到期和薄弱项，也穿插前几天学过、尚未到期的题。${p.reinforce.length?`另有 ${p.reinforce.length} 道老题可穿插温习；`:''}随时暂停，继续时保留进度。</p>
  <p class="note">${bankName}共 ${total} 题 · 可练 ${p.pool.length} 题${pending?' · 待核 '+pending+' 题':''}。已学 + 待学 = 可练题数；到期题是已学题中的复习子集。</p></section>
  <section class="sheet home-plan"><div class="home-deadline"><span>新题完成日 <b>${keyOf(p.lastNew)}</b></span><span>截止日 <b>${esc(S.cfg.exam)}</b></span></div><p class="note">预留 ${+S.cfg.rev||0} 天复习${+S.cfg.rev?'，从 '+reviewStart+' 开始':''}；已学 ${p.learned} / ${p.pool.length}，待巩固 ${p.learned-p.mastered}。</p>
  ${p.t>p.lastNew&&p.unseen?`<p class="plan-alert">预留复习期已开始，还有 ${p.unseen} 道未学，需尽快补齐；也可调整截止日或预留天数。</p>`:''}
