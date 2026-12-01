@@ -94,6 +94,14 @@ function mergeApp(local,incoming){
  for(const list of Object.values(history))list.sort((x,y)=>JSON.stringify(canonical(x)).localeCompare(JSON.stringify(canonical(y))));
  next.cfg.clozes=marks;next.cfg.clozeEditedAt=times;next.cfg.clozeDeletedAt=deleted;next.cfg.clozeSyncConflicts=history;
  next.cfg.mnemonics=clone(a.mnemonics||{});for(const [id,v] of Object.entries(b.mnemonics||{}))if(!next.cfg.mnemonics[id]||(v.at||0)>(next.cfg.mnemonics[id].at||0))next.cfg.mnemonics[id]=clone(v);
+ // Supplementary retrievals merge per question, independently of config edits.
+ if(a.rehearsals||b.rehearsals){
+  next.cfg.rehearsals=clone(a.rehearsals||{});
+  for(const [id,v] of Object.entries(b.rehearsals||{})){
+   const mine=next.cfg.rehearsals[id];
+   if(!mine||v[0]>mine[0]||(v[0]===mine[0]&&v[1]<mine[1]))next.cfg.rehearsals[id]=clone(v);
+  }
+ }
  return next;
 }
 let adapter=null,timer=null,busy=false,again=false,auth=read(AUTH_KEY),status={mode:'local',text:'未登录云同步，进度保存在本机'},failures=0;

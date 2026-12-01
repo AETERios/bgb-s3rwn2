@@ -1,0 +1,148 @@
+const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict'),cp=require('child_process'),os=require('os');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+const root=path.resolve(__dirname,'../..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const base=cp.execFileSync('git',['show','7e586cf:index.html'],{cwd:root,maxBuffer:40e6}).toString('utf8');
+const scripts=s=>[...s.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const datasets=s=>Object.fromEntries(scripts(s).filter(m=>/id="[^"]+-data"/.test(m[1])).map(m=>[m[1].match(/id="([^"]+)"/)[1],m[2]]));
+assert.deepEqual(datasets(html),datasets(base));
+const bank=JSON.parse(datasets(html)['bank-data']);
+assert.equal(bank.order.length,13391,'original bank count retained');
+function extract(s,name){s=s.replace(/\r\n/g,'\n');const start=s.indexOf('function '+name+'(');return s.slice(start,s.indexOf('\nfunction ',start+1));}
+assert.ok(extract(html,'grade')===extract(base,'grade'),'grade handler unchanged');
+cp.execFileSync(process.execPath,['--check',path.join(root,'progress-sync.js')]);
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'shiguang-r48-'));
+let syntax=0;
+for(const m of scripts(html))if(!/application\/json|\bsrc=/.test(m[1])){
+ const name=path.join(tmp,`inline-${syntax++}.js`);fs.writeFileSync(name,m[2]);cp.execFileSync(process.execPath,['--check',name]);
+}
+cp.execFileSync(process.execPath,['--check',path.join(root,'sw.js')]);
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
+ if(!file.startsWith(root+path.sep)||!fs.existsSync(file)){res.writeHead(404).end();return;}
+ res.setHeader('Content-Type',file.endsWith('.js')?'application/javascript':file.endsWith('.json')?'application/json':'text/html; charset=utf-8');
+ fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ try{
+  const context=await browser.newContext({serviceWorkers:'block',viewport:{width:430,height:932}}),page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.__BGB_TEST__);
+  const result=await page.evaluate(()=>{
+   const checks=[];function check(ok,name){if(!ok)throw Error(name);checks.push(name);}
+   const api=window.__BGB_TEST__,S=api.state,ui=api.ui,t=today(),dayStart=(Date.parse(keyOf(t)+'T00:00:00+08:00')+DAY_SHIFT)/6e4;
+   S.cfg.bank='all';S.cfg.scope='all';S.cfg.objectiveOnly=0;S.cfg.unlimitedV5=1;S.cfg.deadlinePlanV13=1;
+   S.cfg.start=keyOf(t-2);S.cfg.exam=keyOf(t+9);S.cfg.rev=2;
+   const ids=poolIds(),due=ids.slice(0,200),old=ids.slice(200,400),news=ids.slice(400,1400);
+   check(ids.length>1400,'real eligible pool available');
+   const originalNext=nextNew;nextNew=n=>news.slice(0,n);
+   const p={due,reinforce:old,unseen:1000},q=dailyQueue(p);
+   check(q.length===1400&&new Set(q.map(qId)).size===1400,'all 1400 retained once without daily cap');
+   check(q.slice(0,100).filter(e=>news.includes(qId(e))).length===75,'first 100 contain 75 new and 25 learned');
+   check(q.slice(0,12).filter(e=>qFlag(e)===2).length===1,'two due turns then one eligible early rehearsal within learned slots');
+   check(q.slice(0,12).filter(e=>due.includes(qId(e))).length===2,'due priority preserved in review mix');
+   check(dailyQueue({due:[],reinforce:[],unseen:1000}).length===1000,'new-only queue complete');
+   check(dailyQueue({due,reinforce:old,unseen:0}).length===400,'review-only queue complete');
+   check(dailyQueue({due:[],reinforce:[],unseen:0}).length===0,'empty queue terminates');
+   check(dailyQueue({due:due.slice(0,1),reinforce:old.slice(0,1),unseen:1000}).length===1002,'short learned pool leaves all new available');
+   check(dailyQueue({due,reinforce:old,unseen:1}).length===401,'short new pool leaves all review available');
+   nextNew=originalNext;
+   S.recs={};S.log={};S.sess=null;
+   for(const id of due)S.recs[id]=[t-1,4,3,0,1,dayStart-60];
+   for(const id of old)S.recs[id]=[t+7,15,6,0,2,dayStart-60*24*6];
+   S.recs[ids[400]]=[t+1,1,1,0,2,dayStart];
+   S.recs[ids[401]]=[t+2,2,2,0,2,dayStart+30];
+   S.recs[ids[402]]=[t+10,15,6,0,2,0];
+   S.recs[ids[403]]=[t+3,4,3,0,2,dayStart-0.1];
+   S.sess=api.newSess([],'day');S.sess.queue=[old[0]+'|2'];S.sess.pos=1;
+   const snapshot=JSON.stringify({recs:S.recs,log:S.log,cfg:S.cfg}),planResult=plan();
+   check(planResult.unseen>0&&planResult.reinforce.includes(old[1]),'not-yet-due learned included before sprint while new remain');
+   check(!planResult.reinforce.includes(old[0]),'completed early rehearsal excluded on same day');
+   check(!planResult.reinforce.includes(ids[400])&&!planResult.reinforce.includes(ids[401]),'current learning-day records excluded');
+   check(planResult.reinforce.includes(ids[402])&&!planResult.reinforce.includes(ids[403]),'legacy age inferred and recently correct records deferred');
+   check(snapshot===JSON.stringify({recs:S.recs,log:S.log,cfg:S.cfg}),'planning leaves records, dates, logs, config byte-equivalent');
+   S.recs[old[2]][4]=0;
+   const upgrade=upgradeDailyTail([due[0]+'|0',news[0]+'|0',old[1]+'|2',old[2]+'|2'],[news[0]+'|0','@station|0',old[2]+'|1']);
+   check(upgrade[0]===news[0]+'|0'&&upgrade[1]==='@station|0'&&upgrade[2]===old[2]+'|1','migration preserves current question, station, retry positions');
+   check(upgrade.filter(e=>qId(e)===old[2]).length===1,'migration does not duplicate pending retry as normal card');
+   const sentinel={v:2,m:[[0,2]],x:'custom cloze sentinel'};
+   S.cfg.clozes||={};S.cfg.clozes['r49-sentinel']=sentinel;localStorage.setItem('r49-sentinel','preserve');
+   const realQueue=dailyQueue(planResult);
+   check(realQueue.slice(0,40).filter(e=>!S.recs[qId(e)]).length===30,'actual full-bank plan gives 30 new and 10 review in first 40');
+   const session=S.sess=api.newSess([],'day');session.planVersion=6;session.queue=[old[0]+'|2',news[10]+'|0','@station|0',old[2]+'|1',old[0]+'|2'];session.pos=1;session.ans=7;session.ok=5;session.sec=123;session.recent=[old[0]+'|2',old[2]+'|0'];
+   const pausedCard=blankCard();pausedCard.r48Sentinel='paused answer';ui.pausedCard={sess:session,pos:1,card:pausedCard};
+   const before=JSON.stringify(S.recs);const started=performance.now();startDay();const elapsedMs=performance.now()-started;
+   check(S.sess===session&&session.queue[0]===old[0]+'|2'&&session.pos===1,'existing answered prefix and position retained');
+   check(session.queue[1]===news[10]+'|0'&&session.ans===7&&session.ok===5&&session.sec===123,'active question and session statistics retained');
+   check(session.queue[2]==='@station|0'&&session.queue[3]===old[2]+'|1','active migration retains station and retry');
+   check(!session.queue.slice(session.pos).includes(old[0]+'|2'),'migration removes obsolete recap of a correct answer');
+   check(ui.card===pausedCard&&ui.card.r48Sentinel==='paused answer','paused answer survives queue migration');
+   check(session.planVersion===7&&JSON.stringify(S.recs)===before,'queue upgrade never grades or changes due dates');
+   const queueSnapshot=JSON.stringify(session.queue);startDay();check(JSON.stringify(session.queue)===queueSnapshot,'resuming version 7 does not reshuffle or duplicate queue');
+   const pendingNormal=session.queue.slice(session.pos).filter(e=>qId(e)!=='@station'&&qFlag(e)!==1).map(qId);
+   check(new Set(pendingNormal).size===pendingNormal.length,'ordinary pending cards unique after resume');
+   const recapSession={queue:ids.slice(0,31).map(id=>id+'|0'),pos:29,recent:ids.slice(0,30).map((id,i)=>id+'|'+(i<2?0:2))};
+   const recap=pickRecaps(recapSession,2),recentSix=new Set(ids.slice(10,30));
+   check(recap.length===2&&recap.every(id=>!recentSix.has(id)&&id!==ids[30]),'station recall excludes last twenty and pending cards');
+   check(recap.every(id=>ids.slice(0,2).includes(id)),'station recall prioritizes earlier weak cards');
+   const allCorrect={queue:ids.slice(0,41).map(id=>id+'|0'),pos:39,recent:ids.slice(0,40).map(id=>id+'|2')};
+   check(pickRecaps(allCorrect,2).length===0,'all-correct stage creates no filler recaps');
+   const recovered={...allCorrect,recent:[ids[0]+'|0',ids[0]+'|2']};
+   check(!pickRecaps(recovered,2).includes(ids[0]),'old wrong attempt cannot override later correct attempt');
+   const jid=ids.find(id=>QMAP.get(id).k==='j'&&!QMAP.get(id).answerPending);
+   check(!!jid,'eligible judgment available for actual grading');
+   const record=[t+7,15,6,1,2,dayStart-1440*8];S.recs[jid]=record.slice();
+   ui.mode='extra';ui.xs=api.newSess([jid,news[0]],'one');ui.xs.queue[0]=jid+'|2';api.enterStudy();
+   answer(2,true);check(JSON.stringify(S.recs[jid])===JSON.stringify(record),'correct early rehearsal preserves all six record fields');
+   check(S.cfg.rehearsals[jid][1]===2&&!earlyReviewReady(jid,t,t+9),'successful early rehearsal starts its own cooldown');
+   const overlayAt=S.cfg.rehearsals[jid][0];S.cfg.rehearsals[jid][0]=Date.now()-6*DAY;
+   check(earlyReviewReady(jid,t,t+9),'early rehearsal becomes eligible again after a real gap');
+   S.cfg.rehearsals[jid][0]=overlayAt;
+   S.recs[jid][0]=t-1;
+   check(!plan().due.includes(jid),'correct supplementary retrieval today suppresses stale overdue entry');
+   S.recs[jid]=record.slice();
+   ui.xs=api.newSess([jid,news[0]],'one');ui.xs.queue[0]=jid+'|2';api.enterStudy();answer(0,false);
+   check(S.recs[jid][0]===t+1&&S.recs[jid][3]===record[3]+1,'forgotten early rehearsal enters next-day retry schedule');
+   check(ui.xs.queue.slice(ui.xs.pos).includes(jid+'|1'),'wrong early rehearsal still queues short-gap retry');
+   const rest=ids.filter(id=>id!==jid).slice(0,45);
+   ui.xs=api.newSess([jid,...rest],'one');ui.xs.queue.push(jid+'|1',jid+'|2',jid+'|0');api.enterStudy();
+   answer(2,true);
+   check(!ui.xs.queue.slice(ui.xs.pos).some(e=>qId(e)===jid),'correct answer cancels all pending automatic duplicates');
+   let advanced=0;
+   while(advanced<30&&ui.xs.pos<ui.xs.queue.length){
+    if(qId(ui.xs.queue[ui.xs.pos])==='@station'){ui.xs.pos++;continue;}
+    answer(2,true);advanced++;
+    check(!ui.xs.queue.slice(ui.xs.pos).some(e=>qId(e)===jid),'correct answer stays absent after subsequent answer '+advanced);
+   }
+   check(ui.xs.queue.filter(e=>qId(e)==='@station').length>=3,'stage progress remains while correct recaps are disabled');
+   check(ui.xs.queue.every(e=>qId(e)==='@station'||qFlag(e)===0),'all-correct run adds no repeat questions across three stages');
+   const mergeBase={cfg:{u:1,clozes:{},rehearsals:{a:[100,2],b:[200,0]}},recs:{},log:{}};
+   const mergeOther={cfg:{u:2,clozes:{},rehearsals:{a:[300,0],c:[250,2]}},recs:{},log:{}};
+   const merged=ShiguangProgress.mergeApp(mergeBase,mergeOther),reverse=ShiguangProgress.mergeApp(mergeOther,mergeBase);
+   check(JSON.stringify(merged.cfg.rehearsals)===JSON.stringify({a:[300,0],b:[200,0],c:[250,2]}),'supplementary cooldowns merge per question across devices');
+   check(ShiguangProgress.same(merged.cfg.rehearsals,reverse.cfg.rehearsals),'cooldown merge independent of direction');
+   const copied=ShiguangProgress.mergeApp(mergeBase,{cfg:{u:3},recs:{},log:{}});
+   check(copied.cfg.rehearsals.b[0]===200,'older client without cooldown field cannot erase existing cooldowns');
+   const originalPool=poolIds;poolIds=()=>[jid];S.sess=null;S.recs[jid]=[t+1,1,2,0,2,Math.floor(Date.now()/6e4)];
+   startDay();check(S.sess===null&&!ui.studying&&ui.mode==='day','empty daily plan never falls back to random learned questions');poolIds=originalPool;
+   check(JSON.stringify(S.cfg.clozes['r49-sentinel'])===JSON.stringify(sentinel)&&localStorage.getItem('r49-sentinel')==='preserve','custom clozes and unrelated local storage preserved');
+   ui.tab='today';ui.studying=false;ui.mode='day';api.render();
+   check(!!document.querySelector('[data-daily-review-plan]'),'home explains interleaved old and new plan');
+   api.saveLocal();
+   return {checks,elapsedMs,eligible:ids.length,queue:session.queue.length,persistedId:jid,persistedAttempt:S.cfg.rehearsals[jid]};
+  });
+  await page.reload();await page.waitForFunction(()=>window.__BGB_TEST__);
+  const persisted=await page.evaluate(id=>window.__BGB_TEST__.state.cfg.rehearsals?.[id],result.persistedId);
+  assert.deepEqual(persisted,result.persistedAttempt,'supplementary cooldown survives reload');
+  result.checks.push('supplementary cooldown survives reload');
+  await page.screenshot({path:path.join(__dirname,'mobile.png'),fullPage:false});
+  await page.setViewportSize({width:1440,height:900});
+  await page.evaluate(()=>window.__BGB_TEST__.render());
+  await page.screenshot({path:path.join(__dirname,'desktop.png'),fullPage:false});
+  assert.deepEqual(errors,[]);
+  const output={version:'r49',datasetsUnchanged:Object.keys(datasets(html)).length,bankCount:bank.order.length,originalGradingHandlerUnchanged:true,inlineScriptsChecked:syntax,pageErrors:errors,...result};
+  fs.writeFileSync(path.join(__dirname,'result.json'),JSON.stringify(output,null,2));
+  console.log(JSON.stringify({checks:result.checks.length,datasetsUnchanged:output.datasetsUnchanged,bankCount:output.bankCount,elapsedMs:result.elapsedMs,eligible:result.eligible,pageErrors:errors}));
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(String(e.stack).slice(0,2500));server.close();process.exitCode=1;});
