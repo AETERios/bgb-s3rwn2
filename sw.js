@@ -1,5 +1,5 @@
-const CACHE = "jdbg-app-shiguang-unified-20261201-v10-r50";
-const CORE=["./index.html","./design-v3.css","./progress-sync.js?v=20261201-r49","./focus-companion.js?v=20261128-r23"];
+const CACHE = "jdbg-app-shiguang-unified-20261201-v10-r51";
+const CORE=["./index.html","./design-v3.css","./progress-sync.js?v=20261201-r51","./focus-companion.js?v=20261128-r23"];
 const DESKTOP=["./desktop.html","./desktop.css?v=20261129-r43","./desktop.js?v=20261129-r43","./audit/jidiao-merged-20261126/collection-data.json?v=20261129-r38"];
 const OPTIONAL=["./manifest.webmanifest","./icon-180-v3.png","./icon-192-v3.png","./icon-512-v3.png"];
 const absolute=path=>new URL(path,self.location.href).href;

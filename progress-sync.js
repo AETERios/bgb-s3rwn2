@@ -21,6 +21,12 @@ function validate(envelope){
   for(const c of Object.values(s.cfg.clozes||{})){
    if(!plain(c)||!Array.isArray(c.m)||c.m.some(m=>!Array.isArray(m)||m.length!==2||!m.every(Number.isInteger)||m[0]<0||m[1]<=m[0]))throw Error('挖空标注格式有误');
   }
+  if(s.cfg.relearning!==undefined){
+   if(!plain(s.cfg.relearning))throw Error('错题强化记录格式有误');
+   for(const r of Object.values(s.cfg.relearning)){
+    if(!plain(r)||r.v!==1||!plain(r.counts)||typeof r.active!=='boolean'||![r.base,r.step,r.streak,r.next,r.at].every(n=>Number.isSafeInteger(n)&&n>=0)||r.step>2||r.streak>3||Object.values(r.counts).some(n=>!Number.isSafeInteger(n)||n<0))throw Error('错题强化记录格式有误');
+   }
+  }
  }
  const d=envelope.desktop;
  if(d!==null&&(!plain(d)||!plain(d.entries||{})||!plain(d.days||{})))throw Error('默写进度格式有误');
@@ -100,6 +106,23 @@ function mergeApp(local,incoming){
   for(const [id,v] of Object.entries(b.rehearsals||{})){
    const mine=next.cfg.rehearsals[id];
    if(!mine||v[0]>mine[0]||(v[0]===mine[0]&&v[1]<mine[1]))next.cfg.rehearsals[id]=clone(v);
+  }
+ }
+ // Per-device monotone counters retain mistakes made offline on either device.
+ if(a.relearning||b.relearning){
+  next.cfg.relearning={};
+  for(const id of new Set([...Object.keys(a.relearning||{}),...Object.keys(b.relearning||{})])){
+   const x=a.relearning?.[id],y=b.relearning?.[id];
+   if(!x||!y){next.cfg.relearning[id]=clone(x||y);continue;}
+   const chosen=x.at>y.at?x:y.at>x.at?y:(x.lastGrade??2)<(y.lastGrade??2)?x:(y.lastGrade??2)<(x.lastGrade??2)?y:JSON.stringify(x)<JSON.stringify(y)?x:y;
+   const r=clone(chosen);r.base=Math.max(x.base||0,y.base||0);r.counts={};
+   for(const device of new Set([...Object.keys(x.counts||{}),...Object.keys(y.counts||{})]))r.counts[device]=Math.max(x.counts?.[device]||0,y.counts?.[device]||0);
+   if(Object.entries(r.counts).some(([device,n])=>n>(chosen.counts?.[device]||0))){
+    // A previously unseen offline mistake invalidates a success streak.
+    const mistakes=r.base+Object.values(r.counts).reduce((sum,n)=>sum+n,0);
+    r.active=true;r.step=0;r.streak=0;r.lastGrade=0;r.next=r.at+(mistakes>=4?10:mistakes>=2?15:20)*60000;
+   }
+   next.cfg.relearning[id]=r;
   }
  }
  return next;
