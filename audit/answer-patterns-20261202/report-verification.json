@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "viewports": [
+    {
+      "width": 430,
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

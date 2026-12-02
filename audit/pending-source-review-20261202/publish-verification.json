@@ -1,0 +1,26 @@
+{
+  "commit": "3e5337ec996ad39de963b042c9559bcd7e8ef4ce",
+  "files": [
+    {
+      "file": "index.html",
+      "match": true,
+      "bytes": 34016290
+    },
+    {
+      "file": "sw.js",
+      "match": true,
+      "bytes": 4299
+    },
+    {
+      "file": "progress-sync.js",
+      "match": true,
+      "bytes": 16624
+    },
+    {
+      "file": "desktop.html",
+      "match": true,
+      "bytes": 9402
+    }
+  ],
+  "passed": true
+}
