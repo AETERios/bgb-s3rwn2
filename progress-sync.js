@@ -84,7 +84,9 @@ function mergeApp(local,incoming){
  if(!incoming)return clone(local);if(!local)return clone(incoming);
  const a=local.cfg||{},b=incoming.cfg||{},next=clone(local);
  next.cfg={...a,...((b.u||0)>(a.u||0)?b:{})};
- for(const [id,r] of Object.entries(incoming.recs||{}))if(!next.recs[id]||r[5]>next.recs[id][5])next.recs[id]=clone(r);
+ // Minute stamps are retained in recs; use matching attempt metadata to order rapid answers.
+ const resultAt=(app,id)=>{const r=app.recs?.[id],practice=app.cfg?.rehearsals?.[id];return Math.max((r?.[5]||0)*60000,practice?.[1]===r?.[4]?practice[0]||0:0);};
+ for(const [id,r] of Object.entries(incoming.recs||{}))if(!next.recs[id]||resultAt(incoming,id)>resultAt(local,id))next.recs[id]=clone(r);
  for(const [day,v] of Object.entries(incoming.log||{})){const mine=next.log[day]||[];next.log[day]=Array.from({length:Math.max(mine.length,v.length)},(_,i)=>Math.max(mine[i]||0,v[i]||0));}
  if(incoming.sess&&(incoming.sess.u||0)>(next.sess?.u||0))next.sess=clone(incoming.sess);
  const marks={},times={},deleted={},history={};
