@@ -1,0 +1,36 @@
+{
+  "graduated": true,
+  "retained": 1,
+  "stages": [
+    {
+      "step": 1,
+      "streak": 0,
+      "active": true
+    },
+    {
+      "step": 2,
+      "streak": 0,
+      "active": true
+    },
+    {
+      "step": 2,
+      "streak": 1,
+      "active": true
+    },
+    {
+      "step": 2,
+      "streak": 2,
+      "active": true
+    },
+    {
+      "step": 2,
+      "streak": 3,
+      "active": false
+    }
+  ],
+  "afterRevisingWrongToGuess": {
+    "before": 0,
+    "afterSync": 1,
+    "lastGrade": 0
+  }
+}

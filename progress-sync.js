@@ -25,6 +25,7 @@ function validate(envelope){
    if(!plain(s.cfg.relearning))throw Error('错题强化记录格式有误');
    for(const r of Object.values(s.cfg.relearning)){
     if(!plain(r)||r.v!==1||!plain(r.counts)||typeof r.active!=='boolean'||![r.base,r.step,r.streak,r.next,r.at].every(n=>Number.isSafeInteger(n)&&n>=0)||r.step>2||r.streak>3||Object.values(r.counts).some(n=>!Number.isSafeInteger(n)||n<0))throw Error('错题强化记录格式有误');
+     for(const key of ['correctCounts','guessCounts','voidCounts','voidCorrectCounts','voidGuessCounts'])if(r[key]!==undefined&&(!plain(r[key])||Object.values(r[key]).some(n=>!Number.isSafeInteger(n)||n<0)))throw Error('答题次数记录格式有误');
    }
   }
  }
@@ -117,11 +118,15 @@ function mergeApp(local,incoming){
    const x=a.relearning?.[id],y=b.relearning?.[id];
    if(!x||!y){next.cfg.relearning[id]=clone(x||y);continue;}
    const chosen=x.at>y.at?x:y.at>x.at?y:(x.lastGrade??2)<(y.lastGrade??2)?x:(y.lastGrade??2)<(x.lastGrade??2)?y:JSON.stringify(x)<JSON.stringify(y)?x:y;
-   const r=clone(chosen);r.base=Math.max(x.base||0,y.base||0);r.counts={};
-   for(const device of new Set([...Object.keys(x.counts||{}),...Object.keys(y.counts||{})]))r.counts[device]=Math.max(x.counts?.[device]||0,y.counts?.[device]||0);
-   if(Object.entries(r.counts).some(([device,n])=>n>(chosen.counts?.[device]||0))){
+    const r=clone(chosen);r.base=Math.max(x.base||0,y.base||0);
+    for(const key of ['counts','correctCounts','guessCounts','voidCounts','voidCorrectCounts','voidGuessCounts']){
+     if(key!=='counts'&&!x[key]&&!y[key])continue;
+     r[key]={};
+     for(const device of new Set([...Object.keys(x[key]||{}),...Object.keys(y[key]||{})]))r[key][device]=Math.max(x[key]?.[device]||0,y[key]?.[device]||0);
+    }
+    if(r.base>(chosen.base||0)||Object.entries(r.counts).some(([device,n])=>Math.max(0,n-(r.voidCounts?.[device]||0))>Math.max(0,(chosen.counts?.[device]||0)-(chosen.voidCounts?.[device]||0)))){
     // A previously unseen offline mistake invalidates a success streak.
-    const mistakes=r.base+Object.values(r.counts).reduce((sum,n)=>sum+n,0);
+     const mistakes=r.base+Object.entries(r.counts).reduce((sum,[device,n])=>sum+Math.max(0,n-(r.voidCounts?.[device]||0)),0);
     r.active=true;r.step=0;r.streak=0;r.lastGrade=0;r.next=r.at+(mistakes>=4?10:mistakes>=2?15:20)*60000;
    }
    next.cfg.relearning[id]=r;
