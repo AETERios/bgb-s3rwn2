@@ -1,0 +1,47 @@
+[
+  {
+    "key": "charter-2022",
+    "title": "中国共产党章程（2022年）",
+    "url": "https://www.12371.cn/special/zggcdzc/zggcdzcqw/",
+    "status": "text_collected",
+    "textChars": 21100,
+    "sha256": "58194fa5a9bedba6c0315ad7903f55272c84d4d76e48ed7d7515cd26c7226f54"
+  },
+  {
+    "key": "labor-law",
+    "title": "中华人民共和国劳动法",
+    "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html",
+    "status": "fetch_failed",
+    "error": "403 Client Error: Forbidden for url: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb9"
+  },
+  {
+    "key": "civil-code",
+    "title": "中华人民共和国民法典",
+    "url": "https://fgw.sh.gov.cn/cmsres/c5/c5a58ca002d6457b876b1eb7cf48b25b/68190f121f0594096543923249591a4b.pdf",
+    "status": "fetch_failed",
+    "error": "403 Client Error: Forbidden for url: https://fgw.sh.gov.cn/cmsres/c5/c5a58ca002d6457b876b1eb7cf48b25b/68190f121f05940965"
+  },
+  {
+    "key": "dispatch-high-catalog",
+    "title": "铁路运输调度规则（高速铁路部分）目录",
+    "url": "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/gfxw/zuti/other/201802/t20180222_327741.shtml",
+    "status": "text_collected",
+    "textChars": 911,
+    "sha256": "959be1ec7f7fe3874e18d55cde7bce339f44c9aacf3043107667e03206052073"
+  },
+  {
+    "key": "civil-code-jinan",
+    "title": "中华人民共和国民法典",
+    "url": "https://bva.jinan.gov.cn/module/download/downfile.jsp?classid=0&filename=20a282ba908849c084dbed10e0d78b52.pdf&showname=中华人民共和国民法典.pdf",
+    "status": "fetch_failed",
+    "error": "403 Client Error: Forbidden for url: https://bva.jinan.gov.cn/module/download/downfile.jsp?classid=0"
+  },
+  {
+    "key": "civil-code-weihai",
+    "title": "中华人民共和国民法典",
+    "url": "https://www.weihai.gov.cn/attach/0/03210cf33aac4aa0a218fb4236187d68.pdf",
+    "status": "text_collected",
+    "textChars": 112628,
+    "sha256": "2974dd328887e63bcd27387f5768e2fd45295c9ffdc611a489da0ce1ff486bcc"
+  }
+]

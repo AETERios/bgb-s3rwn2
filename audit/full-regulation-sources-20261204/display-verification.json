@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "name": "j2-0069 has one judgment explanation",
+      "ok": true
+    },
+    {
+      "name": "j2-0069 displays reviewed explanation",
+      "ok": true
+    },
+    {
+      "name": "j2-0069 links to original source",
+      "ok": true
+    },
+    {
+      "name": "j2-0296 has one judgment explanation",
+      "ok": true
+    },
+    {
+      "name": "j2-0296 displays reviewed explanation",
+      "ok": true
+    },
+    {
+      "name": "j2-0296 links to original source",
+      "ok": true
+    },
+    {
+      "name": "U-W-J0304 has one judgment explanation",
+      "ok": true
+    },
+    {
+      "name": "U-W-J0304 displays reviewed explanation",
+      "ok": true
+    },
+    {
+      "name": "U-W-J0304 links to original source",
+      "ok": true
+    },
+    {
+      "name": "E-D0630 has one judgment explanation",
+      "ok": true
+    },
+    {
+      "name": "E-D0630 displays reviewed explanation",
+      "ok": true
+    },
+    {
+      "name": "E-D0630 links to original source",
+      "ok": true
+    },
+    {
+      "name": "objective has one explanation",
+      "ok": true
+    },
+    {
+      "name": "objective states literal source verification",
+      "ok": true
+    },
+    {
+      "name": "objective links to actual PDF page",
+      "ok": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "ok": true
+    }
+  ],
+  "passed": 16,
+  "errors": []
+}

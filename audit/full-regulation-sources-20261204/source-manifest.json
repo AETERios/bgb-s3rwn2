@@ -1,0 +1,140 @@
+[
+  {
+    "key": "tech-normal-2014",
+    "title": "中国铁路总公司《铁路技术管理规程》（普速铁路部分）.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E6%80%BB%E5%85%AC%E5%8F%B8%E3%80%8A%E9%93%81%E8%B7%AF%E6%8A%80%E6%9C%AF%E7%AE%A1%E7%90%86%E8%A7%84%E7%A8%8B%E3%80%8B%EF%BC%88%E6%99%AE%E9%80%9F%E9%93%81%E8%B7%AF%E9%83%A8%E5%88%86%EF%BC%89.pdf",
+    "path": "audit/pending-source-review-20261202/tech-2014.pdf",
+    "pages": 196,
+    "sha256": "3ddb9903df2695f469ecb959fc0f5e27faeca3ba498cb3cea2261c34fcd7db42",
+    "textChars": 147082,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "tech-high-2014",
+    "title": "中国铁路总公司《铁路技术管理规程》（高速铁路部分）.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E6%80%BB%E5%85%AC%E5%8F%B8%E3%80%8A%E9%93%81%E8%B7%AF%E6%8A%80%E6%9C%AF%E7%AE%A1%E7%90%86%E8%A7%84%E7%A8%8B%E3%80%8B%EF%BC%88%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF%E9%83%A8%E5%88%86%EF%BC%89.pdf",
+    "path": "audit/full-regulation-sources-20261204/sources/tech-high-2014.pdf",
+    "pages": 183,
+    "sha256": "9ea798b5e2e33e29d579ae980ea0eeb1eeb7174a6f21715f5386cd49653e462d",
+    "textChars": 146963,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "beijing-normal-2021",
+    "title": "北京局《普速铁路行车组织规则》-京铁科信 [2021] 328号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E5%8C%97%E4%BA%AC%E5%B1%80%E3%80%8A%E6%99%AE%E9%80%9F%E9%93%81%E8%B7%AF%E8%A1%8C%E8%BD%A6%E7%BB%84%E7%BB%87%E8%A7%84%E5%88%99%E3%80%8B-%E4%BA%AC%E9%93%81%E7%A7%91%E4%BF%A1%20%5B2021%5D%20328%E5%8F%B7.pdf",
+    "path": "audit/full-regulation-sources-20261204/sources/beijing-normal-2021.pdf",
+    "pages": 416,
+    "sha256": "e3ea7af4e951582635cfabc0f59edb1be5d91ccf21a4d4d5de709f42e75aadf8",
+    "textChars": 157020,
+    "scope": "北京局，仅作异局对照",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "beijing-high-2021",
+    "url": "https://jacksing.top/upload/sucai/%E5%8C%97%E4%BA%AC%E5%B1%80%E3%80%8A%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF%E8%A1%8C%E8%BD%A6%E7%BB%84%E7%BB%87%E8%A7%84%E5%88%99%E3%80%8B-%E4%BA%AC%E9%93%81%E7%A7%91%E4%BF%A1%20%5B2021%5D%20329%E5%8F%B7.pdf",
+    "status": "download_failed",
+    "error": "document identity mismatch"
+  },
+  {
+    "key": "beijing-driving-2013",
+    "title": "北京局《铁路机车操作规则补充规定》（京铁机 [2013] 157号）.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E5%8C%97%E4%BA%AC%E5%B1%80%E3%80%8A%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6%E6%93%8D%E4%BD%9C%E8%A7%84%E5%88%99%E8%A1%A5%E5%85%85%E8%A7%84%E5%AE%9A%E3%80%8B%EF%BC%88%E4%BA%AC%E9%93%81%E6%9C%BA%20%5B2013%5D%20157%E5%8F%B7%EF%BC%89.pdf",
+    "path": "audit/full-regulation-sources-20261204/sources/beijing-driving-2013.pdf",
+    "pages": 96,
+    "sha256": "82367bde47803a2f6cb7d37915796698bab4fe9d462d32cdd12be4d59a183bba",
+    "textChars": 44596,
+    "scope": "北京局，仅作异局对照",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "beijing-operation-2016",
+    "title": "北京局《铁路机车运用管理规则补充规定》（京铁机 [2016] 86号）.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E5%8C%97%E4%BA%AC%E5%B1%80%E3%80%8A%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6%E8%BF%90%E7%94%A8%E7%AE%A1%E7%90%86%E8%A7%84%E5%88%99%E8%A1%A5%E5%85%85%E8%A7%84%E5%AE%9A%E3%80%8B%EF%BC%88%E4%BA%AC%E9%93%81%E6%9C%BA%20%5B2016%5D%2086%E5%8F%B7%EF%BC%89.pdf",
+    "path": "audit/full-regulation-sources-20261204/sources/beijing-operation-2016.pdf",
+    "pages": 8,
+    "sha256": "5acfea7c0c9ed9ca13480f9db3b7d1427ae4f68b82f09e48cfb3762d74204baa",
+    "textChars": 2919,
+    "scope": "北京局，仅作异局对照",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "accident-ordinance-2007",
+    "title": "《铁路交通事故应急救援和调查处理条例》-中华人民共和国国务院令第501号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E3%80%8A%E9%93%81%E8%B7%AF%E4%BA%A4%E9%80%9A%E4%BA%8B%E6%95%85%E5%BA%94%E6%80%A5%E6%95%91%E6%8F%B4%E5%92%8C%E8%B0%83%E6%9F%A5%E5%A4%84%E7%90%86%E6%9D%A1%E4%BE%8B%E3%80%8B-%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9B%BD%E5%8A%A1%E9%99%A2%E4%BB%A4%E7%AC%AC501%E5%8F%B7.pdf",
+    "path": "audit/full-regulation-sources-20261204/sources/accident-ordinance-2007.pdf",
+    "pages": 5,
+    "sha256": "095f274ade1b410df90d5cd096f1fb3ae801161d74df3eda3c9388dd1b41dc33",
+    "textChars": 4949,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "accident-rule-2007",
+    "title": "《铁路交通事故调查处理规则》-中华人民共和国铁道部令第30号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E3%80%8A%E9%93%81%E8%B7%AF%E4%BA%A4%E9%80%9A%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E5%A4%84%E7%90%86%E8%A7%84%E5%88%99%E3%80%8B-%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E9%93%81%E9%81%93%E9%83%A8%E4%BB%A4%E7%AC%AC30%E5%8F%B7.pdf",
+    "path": "audit/full-regulation-sources-20261204/sources/accident-rule-2007.pdf",
+    "pages": 49,
+    "sha256": "99f2ee42d31b9d2eb5249bb8c90c84d76070ade776c02efe4ca578b58fdbef0b",
+    "textChars": 24683,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "statistics-2020",
+    "title": "《铁路机车统计规则》-铁发改 [2020] 203号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E3%80%8A%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6%E7%BB%9F%E8%AE%A1%E8%A7%84%E5%88%99%E3%80%8B-%E9%93%81%E5%8F%91%E6%94%B9%20%5B2020%5D%20203%E5%8F%B7.pdf",
+    "path": "audit/pending-source-review-20261202/statistics-2020.pdf",
+    "pages": 186,
+    "sha256": "53ad04c69b7fbb55b9ec7a85bf1d8ca379ae5aed40084712cb9a5b604b9ca65f",
+    "textChars": 118015,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "driving-2012",
+    "title": "《铁路机车操作规则》-铁运 [2012] 281号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E3%80%8A%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6%E6%93%8D%E4%BD%9C%E8%A7%84%E5%88%99%E3%80%8B-%E9%93%81%E8%BF%90%20%5B2012%5D%20281%E5%8F%B7.pdf",
+    "path": "audit/pending-source-review-20261202/driving-2012.pdf",
+    "pages": 95,
+    "sha256": "503bfb871835cfb7d535a09eae2c3a30e6708205511037f1e1b172ee01fb03ec",
+    "textChars": 57302,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "operation-2015",
+    "title": "《铁路机车运用管理规则》-铁总运 [2015] 314号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E3%80%8A%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6%E8%BF%90%E7%94%A8%E7%AE%A1%E7%90%86%E8%A7%84%E5%88%99%E3%80%8B-%E9%93%81%E6%80%BB%E8%BF%90%20%5B2015%5D%20314%E5%8F%B7.pdf",
+    "path": "audit/pending-source-review-20261202/operation-2015.pdf",
+    "pages": 59,
+    "sha256": "b4a486cdb70933889dc155844872d6fda6c2fdfa116bbca5998c762b4d371113",
+    "textChars": 32129,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "safety-2014",
+    "title": "《机务行车安全管理规则》-铁总运 [2014] 388号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E3%80%8A%E6%9C%BA%E5%8A%A1%E8%A1%8C%E8%BD%A6%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E8%A7%84%E5%88%99%E3%80%8B-%E9%93%81%E6%80%BB%E8%BF%90%20%5B2014%5D%20388%E5%8F%B7.pdf",
+    "path": "audit/pending-source-review-20261202/safety-2014.pdf",
+    "pages": 29,
+    "sha256": "a242efbdccd3f26006ab188c3c09661a3d80688618376801531cc8028e8c4bb2",
+    "textChars": 14136,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  },
+  {
+    "key": "dispatch-2017",
+    "title": "《铁路机车调度规则》-铁总机辆 [2017] 323号.pdf",
+    "url": "https://jacksing.top/upload/sucai/%E3%80%8A%E9%93%81%E8%B7%AF%E6%9C%BA%E8%BD%A6%E8%B0%83%E5%BA%A6%E8%A7%84%E5%88%99%E3%80%8B-%E9%93%81%E6%80%BB%E6%9C%BA%E8%BE%86%20%5B2017%5D%20323%E5%8F%B7.pdf",
+    "path": "audit/pending-source-review-20261202/dispatch-2017.pdf",
+    "pages": 48,
+    "sha256": "67f9bb3f9e7c705045732a42be109454a809c686830e0ac77d77a3a1dfbe608e",
+    "textChars": 12887,
+    "scope": "全国规章；原版文号及本次考试版本需分别核对",
+    "status": "full_text_collected"
+  }
+]

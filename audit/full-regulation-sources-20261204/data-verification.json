@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "name": "derived-context-data unchanged",
+      "ok": true
+    },
+    {
+      "name": "semantic-cloze-data unchanged",
+      "ok": true
+    },
+    {
+      "name": "memory-aid-data unchanged",
+      "ok": true
+    },
+    {
+      "name": "jidiao-merged-data unchanged",
+      "ok": true
+    },
+    {
+      "name": "bank-data unchanged",
+      "ok": true
+    },
+    {
+      "name": "scope-data unchanged",
+      "ok": true
+    },
+    {
+      "name": "seed-data unchanged",
+      "ok": true
+    },
+    {
+      "name": "runtime logic unchanged except build identifier",
+      "ok": true
+    },
+    {
+      "name": "progress-sync.js unchanged (line endings normalized)",
+      "ok": true
+    },
+    {
+      "name": "desktop.html unchanged (line endings normalized)",
+      "ok": true
+    },
+    {
+      "name": "all 1270 literal citations match full source text and preserve prior status",
+      "ok": true
+    },
+    {
+      "name": "all 60 reviewed decisions quote literal original passages",
+      "ok": true
+    },
+    {
+      "name": "308 pending judgments remain explicit",
+      "ok": true
+    },
+    {
+      "name": "source supporting question does not become a fabricated wrong point",
+      "ok": true
+    },
+    {
+      "name": "probation period difference corrected",
+      "ok": true
+    },
+    {
+      "name": "political standard difference corrected",
+      "ok": true
+    },
+    {
+      "name": "all objective selection and truth flags unchanged",
+      "ok": true
+    },
+    {
+      "name": "legacy correction lookup agrees with reviewed citations",
+      "ok": true
+    }
+  ],
+  "passed": 18,
+  "bankQuestions": 13391,
+  "bankSha256": "7e20b7c7f47880e6b4fbd5974e904fd369174f97fa9574ef290b9953a9c58b5b"
+}
