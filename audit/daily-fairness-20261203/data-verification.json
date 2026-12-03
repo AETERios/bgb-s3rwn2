@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "all ten embedded JSON datasets present",
+    "derived-context-data unchanged byte for byte",
+    "semantic-cloze-data unchanged byte for byte",
+    "memory-aid-data unchanged byte for byte",
+    "jidiao-merged-data unchanged byte for byte",
+    "bank-data unchanged byte for byte",
+    "scope-data unchanged byte for byte",
+    "judgment-explanation-data unchanged byte for byte",
+    "correction-data unchanged byte for byte",
+    "seed-data unchanged byte for byte",
+    "target objective explanation located",
+    "objective explanation IDs unchanged",
+    "all other objective explanations unchanged",
+    "option answer polarity unchanged",
+    "official source status verified",
+    "inline runtime, service worker and progress sync syntax valid"
+  ],
+  "count": 16
+}

@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "name": "one objective explanation panel after submission",
+      "ok": true
+    },
+    {
+      "name": "single panel explains C and D accident classifications",
+      "ok": true
+    },
+    {
+      "name": "higher-severity conditions remain explicit",
+      "ok": true
+    },
+    {
+      "name": "one official source link shared by all four options",
+      "ok": true
+    },
+    {
+      "name": "verified explanation has no pending-source warning",
+      "ok": true
+    },
+    {
+      "name": "reload restores one explanation and submitted answer",
+      "ok": true
+    },
+    {
+      "name": "history review retains exactly one explanation",
+      "ok": true
+    },
+    {
+      "name": "old daily session migration: version",
+      "ok": true
+    },
+    {
+      "name": "old daily session migration: removed",
+      "ok": true
+    },
+    {
+      "name": "old daily session migration: included",
+      "ok": true
+    },
+    {
+      "name": "old daily session migration: preserved",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "failed": 0
+}

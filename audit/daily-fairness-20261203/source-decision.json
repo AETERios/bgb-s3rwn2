@@ -1,0 +1,93 @@
+{
+  "id": "U-X-M0292",
+  "before": {
+    "id": "U-X-M0292",
+    "options": [
+      {
+        "index": 0,
+        "status": "pending",
+        "sources": [],
+        "shouldSelect": true,
+        "statementTruth": null,
+        "intent": "answer_in_context"
+      },
+      {
+        "index": 1,
+        "status": "pending",
+        "sources": [],
+        "shouldSelect": false,
+        "statementTruth": null,
+        "intent": "answer_in_context"
+      },
+      {
+        "index": 2,
+        "status": "pending",
+        "sources": [],
+        "shouldSelect": true,
+        "statementTruth": null,
+        "intent": "answer_in_context"
+      },
+      {
+        "index": 3,
+        "status": "pending",
+        "sources": [],
+        "shouldSelect": true,
+        "statementTruth": null,
+        "intent": "answer_in_context"
+      }
+    ]
+  },
+  "after": {
+    "id": "U-X-M0292",
+    "options": [
+      {
+        "index": 0,
+        "status": "verified_web",
+        "sources": [],
+        "shouldSelect": true,
+        "statementTruth": null,
+        "intent": "answer_in_context",
+        "explanation": "应选：第十四条C1明确列出“列车冲突”。"
+      },
+      {
+        "index": 1,
+        "status": "verified_web",
+        "sources": [],
+        "shouldSelect": false,
+        "statementTruth": null,
+        "intent": "answer_in_context",
+        "explanation": "不选：第十五条D3列出“挤道岔”，属于一般D类所列情形。"
+      },
+      {
+        "index": 2,
+        "status": "verified_web",
+        "sources": [],
+        "shouldSelect": true,
+        "statementTruth": null,
+        "intent": "answer_in_context",
+        "explanation": "应选：第十四条C3明确列出“列车火灾”。"
+      },
+      {
+        "index": 3,
+        "status": "verified_web",
+        "sources": [],
+        "shouldSelect": true,
+        "statementTruth": null,
+        "intent": "answer_in_context",
+        "explanation": "应选：第十四条C5明确列出“列车相撞”。"
+      }
+    ],
+    "status": "verified_web",
+    "reviewedAt": "2026-12-03",
+    "summary": "本题选A、C、D：第十四条分别列为C1列车冲突、C3列车火灾、C5列车相撞；B挤道岔列在第十五条D3。按条文，C类以未构成一般B类以上事故为前提；D类以未构成一般C类以上事故为前提。",
+    "sources": [
+      {
+        "title": "《铁路交通事故调查处理规则》（2007年铁道部令第30号）·国家铁路局公布原文",
+        "version": "国家铁路局网站公布文本；本题相关分类与题库给定答案一致",
+        "locator": "第十四条C1、C3、C5；第十五条D3",
+        "url": "https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/bmgz/202206/t20220624_327440.shtml",
+        "quote": "第十四条：有下列情形之一，未构成一般B类以上事故的，为一般C类事故。C1.列车冲突。C3.列车火灾。C5.列车相撞。第十五条：有下列情形之一，未构成一般C类以上事故的，为一般D类事故。D3.挤道岔。"
+      }
+    ]
+  }
+}
