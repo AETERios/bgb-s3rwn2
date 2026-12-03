@@ -1,0 +1,2077 @@
+{
+  "total": 345,
+  "newlyVerified": 15,
+  "remaining": 330,
+  "entries": [
+    {
+      "id": "U-W-J0007",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0008",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0011",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0080",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0081",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0082",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0086",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0087",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0095",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0096",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0105",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0167",
+      "outcome": "not_verified",
+      "scope": "机运规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-W-J0174",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0177",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0178",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0277",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0281",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0304",
+      "outcome": "not_verified",
+      "scope": "机统规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-W-J0340",
+      "outcome": "not_verified",
+      "scope": "机运规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-W-J0350",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0353",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0357",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-W-J0358",
+      "outcome": "not_verified",
+      "scope": "机运细",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "U-X-J0536",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-X-J0550",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0004",
+      "outcome": "not_verified",
+      "scope": "机务行车安全管理规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0017",
+      "outcome": "not_verified",
+      "scope": "铁路机车操作规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0027",
+      "outcome": "not_verified",
+      "scope": "铁路机车调度工作规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0031",
+      "outcome": "not_verified",
+      "scope": "铁路机车运用管理规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0032",
+      "outcome": "not_verified",
+      "scope": "铁路机车运用管理规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0035",
+      "outcome": "not_verified",
+      "scope": "铁路机车运用管理规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0038",
+      "outcome": "not_verified",
+      "scope": "铁路运输调度规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0039",
+      "outcome": "not_verified",
+      "scope": "铁路运输调度规则",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0041",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0042",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0043",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0044",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0045",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0047",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "U-N-J0050",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0054",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0056",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0057",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0060",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0062",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0068",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0069",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0073",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0074",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0080",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0081",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0085",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0089",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0090",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0091",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0094",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0096",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0098",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0099",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0103",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0107",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "U-N-J0108",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0109",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0117",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0118",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0119",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "U-N-J0120",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0124",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0125",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0128",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0129",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0133",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0137",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0139",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0140",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0142",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0144",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0145",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0149",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0151",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0152",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0155",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0157",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0161",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0163",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0175",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0176",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0182",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0185",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0187",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0188",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0189",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0194",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0195",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0197",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0201",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0204",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "U-N-J0208",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0214",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0215",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0218",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0219",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0220",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0225",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0230",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0236",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0237",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0238",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0243",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0244",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0245",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0246",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0247",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "U-N-J0253",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0258",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0260",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "U-N-J0262",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0268",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0270",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0273",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0279",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "U-N-J0287",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "j1-0309",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0354",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0355",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0377",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0496",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0527",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0532",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0573",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0582",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0588",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0603",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0606",
+      "outcome": "primary_verified_cited_version",
+      "scope": "技规",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "j1-0695",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-0859",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-0869",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-0893",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1298",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1336",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1391",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1399",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1400",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1402",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1404",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1407",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1410",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1418",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1422",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1425",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1426",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1430",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1434",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1435",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1438",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1441",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1444",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1445",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1446",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1448",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1449",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1450",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1452",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1453",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1454",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1456",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1457",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1458",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1466",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1467",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1475",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1480",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1483",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1484",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1486",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1488",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1489",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1490",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1491",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-1493",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1495",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1497",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1498",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1500",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1503",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1504",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1507",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1508",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1509",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1511",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1513",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1514",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1517",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1518",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1522",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1525",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1526",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1530",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1531",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1532",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1534",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1545",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1552",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1554",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1627",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1628",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1634",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1635",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1638",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1640",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1653",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1654",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1656",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1657",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1658",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1665",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1669",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1670",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1672",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1675",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1678",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1689",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1690",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1711",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1732",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1738",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1744",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-1747",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-1751",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-1752",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-1759",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-1763",
+      "outcome": "primary_verified_cited_version",
+      "scope": "站细",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "j1-1765",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1766",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j2-0032",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0069",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0085",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0266",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0270",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0271",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0294",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0296",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0297",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0298",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-0896",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1084",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1169",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1170",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1171",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1172",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1173",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1174",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1175",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1176",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1177",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1178",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1179",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1180",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1181",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1182",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1183",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1184",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1185",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1186",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1187",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1188",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1478",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1484",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1531",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1536",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j2-1537",
+      "outcome": "not_verified",
+      "scope": "技规",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0212",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0216",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0220",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0222",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0223",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0224",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0225",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0226",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0227",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0228",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0230",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0231",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0232",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0236",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0237",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0238",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0239",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0240",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0242",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0253",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0254",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0255",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0256",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0257",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0258",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0260",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0261",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0262",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0263",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0266",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0269",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0270",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0276",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0277",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0278",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0279",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0280",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0282",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0283",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0284",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0285",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0286",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0289",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0292",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0293",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0295",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0296",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0297",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0299",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0300",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0302",
+      "outcome": "not_verified",
+      "scope": "中华人民共和国安全生产法",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "sg-0320-d3",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0052",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0056",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0059",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "dv-0062",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0065",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0072",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0075",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0078",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "dv-0148",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "dv-0169",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "dv-0172",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "dv-0218",
+      "outcome": "primary_verified_cited_version",
+      "scope": "unknown",
+      "reason": "已人工核对PDF正文与实际页码"
+    },
+    {
+      "id": "dv-0333",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0353",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "dv-0361",
+      "outcome": "not_verified",
+      "scope": "unknown",
+      "reason": "自动检索候选尚未形成足以覆盖完整错因的已核实证据；不自动采纳相似文本"
+    },
+    {
+      "id": "j1-1442",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1512",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1519",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1520",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1521",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1626",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    },
+    {
+      "id": "j1-1663",
+      "outcome": "not_verified",
+      "scope": "行规",
+      "reason": "资料池未收录此局段规章；仍缺独立原文"
+    }
+  ]
+}
