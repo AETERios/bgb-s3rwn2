@@ -1,0 +1,70 @@
+{
+  "passed": 16,
+  "checks": [
+    {
+      "name": "home omits repeated scheduling and counting explanations",
+      "ok": true
+    },
+    {
+      "name": "settings retain plan, account and backup controls",
+      "ok": true
+    },
+    {
+      "name": "settings hide implementation and reassuring boilerplate",
+      "ok": true
+    },
+    {
+      "name": "registration help is collapsed by default",
+      "ok": true
+    },
+    {
+      "name": "phone screens do not show keyboard instructions",
+      "ok": true
+    },
+    {
+      "name": "wrong-group header contains status and actions only",
+      "ok": true
+    },
+    {
+      "name": "wrong-group status fits a compact header",
+      "ok": true
+    },
+    {
+      "name": "wrong-group header has no long explanation",
+      "ok": true
+    },
+    {
+      "name": "regroup remains available",
+      "ok": true
+    },
+    {
+      "name": "answer submission still exposes continuation",
+      "ok": true
+    },
+    {
+      "name": "copy changes preserve independent practice and all main progress",
+      "ok": true
+    },
+    {
+      "name": "main practice keeps concise answer counters",
+      "ok": true
+    },
+    {
+      "name": "reset retains its deliberate action control",
+      "ok": true
+    },
+    {
+      "name": "desktop retains concise save status",
+      "ok": true
+    },
+    {
+      "name": "desktop omits repeated progress-policy explanation",
+      "ok": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

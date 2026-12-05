@@ -1,0 +1,15 @@
+{
+  "datasetsUnchanged": 10,
+  "logicUnchanged": [
+    "plan",
+    "grade",
+    "recordRetryAttempt",
+    "refreshRetryQueue",
+    "startDay",
+    "advanceWrongGroup",
+    "startWrongGroups",
+    "mixWrongGroups",
+    "answer"
+  ],
+  "syncScriptUnchanged": true
+}

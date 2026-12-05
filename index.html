@@ -12,6 +12,7 @@
 /* Article-grouped source collection */
 .jm-group{margin:14px 0;padding:16px}.jm-group>summary::before{content:"▸"}.jm-group[open]>summary::before{content:"▾"}.jm-group>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.jm-group>summary .note{margin:0}.jm-group-body{padding-top:18px}.jm-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85}.jm-passage{padding:16px 0;border-bottom:1px solid var(--line)}.jm-passage h3{font-size:1em;line-height:1.65}.jm-originals{margin-top:20px}.jm-original{padding:14px 0;border-bottom:1px solid var(--line)}.jm-original>summary{cursor:pointer;overflow-wrap:anywhere;line-height:1.65}.jm-original-body{padding-top:10px}.jm-options{padding-left:2em;line-height:1.85}.jm-options li{padding-left:4px;overflow-wrap:anywhere}.jm-passages[hidden]{display:none}
 .competition-attribution{font-size:15px;line-height:1.6;margin:12px 0;text-align:left}
+.wrong-group-status{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}.wrong-group-status strong{font-size:16px}.wrong-group-status .note{margin:4px 0 0;font-size:13px}.wrong-group-status .btn{flex:none;min-height:40px;padding:8px 14px}@media(hover:none),(pointer:coarse){.keyboard-hint{display:none}}
 </style><style>.judgment-difference{margin:12px 0;padding:10px;border:1px solid var(--line,#c5cfc7);border-radius:10px;line-height:1.8}.judgment-difference del{color:#c64e46;text-decoration-thickness:2px}.judgment-difference strong{color:var(--green,#256653);text-decoration:underline;text-underline-offset:4px}.judgment-source{margin-top:10px;overflow-wrap:anywhere}.judgment-source details{font-size:.88em;line-height:1.7}.judgment-source a{text-decoration:underline}</style><style>
 .objective-option-explanation{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#c5cfc7);line-height:1.8}.objective-quote{margin:8px 0;padding-left:10px;border-left:3px solid var(--green,#256653)}.objective-explanation p{margin:8px 0}.objective-explanation>details{margin-top:12px}
 [data-opt]:focus-visible,[data-judge]:focus-visible{outline:3px solid var(--ink,currentColor);outline-offset:3px;box-shadow:0 0 0 5px var(--bg,#f5f4ed)}
@@ -377,7 +378,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261205-v10-r62";
+const APP_VERSION = "shiguang-unified-20261205-v10-r63";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -695,10 +696,8 @@ let db = null, col = null, syncMode = "local", dirty = new Set(), flushTimer = n
 const chunkOf = id => { let h = 0; for(let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return "p" + (h % CHUNKS); };
 function setSync(mode){ syncMode = mode; const el = document.getElementById("syncline"); if(el) el.innerHTML = syncHTML(); }
 function syncHTML(){
- const cloud=window.ShiguangProgress?.status;
- const cloudText=cloud?.text||"未登录云同步，进度保存在本机";
- const offline=OFFLINE_READY?"离线题库已就绪":OFFLINE_ERROR?"离线未就绪："+OFFLINE_ERROR:"正在准备离线题库，请保持联网";
- return '<span class="lamp '+(OFFLINE_READY?'green':'yellow')+'"></span>'+esc(cloudText)+' · '+esc(offline);
+ const offline=OFFLINE_READY?"已就绪":OFFLINE_ERROR?"未就绪":"准备中";
+ return '<span class="lamp '+(OFFLINE_READY?'green':'yellow')+'"></span>'+offline;
 }
 window.addEventListener("shiguang-sync-status",()=>{setSync(syncMode);const el=document.getElementById("s-cloud-status");if(el)el.textContent=ShiguangProgress.status.text;});
 
@@ -873,10 +872,9 @@ function recordRetryAttempt(id,g,right){
 function retryStatusHTML(id){
  const r=retryState(id),n=wrongCount(id);
  if(!n&&!r)return "";
- const gap=r?.active?Math.round(retryGaps(id)[r.step]/60000):0;
  const correct=retryCount(r,"correctCounts","voidCorrectCounts"),guessed=retryCount(r,"guessCounts","voidGuessCounts");
  const waiting=r?.active?Math.max(0,Math.ceil((r.next-Date.now())/60000)):0;
- return `<div class="note retry-status" data-wrong-count="${n}" data-correct-count="${correct}" data-guess-count="${guessed}">答对 ${correct} 次 · 蒙对 ${guessed} 次 · 累计答错 ${n} 次<br>${r?.active?`${r.lastGrade===2?"上次答对":r.lastGrade===1?"上次蒙对":"错题强化"} · 到期答对进度 ${r.step+r.streak}/5 · 当前间隔 ${gap} 分钟 · ${waiting?`约 ${waiting} 分钟后再考`:"已到期，待穿插复习"}${r.step===2?` · 最长间隔连续答对 ${r.streak}/3`:""}<br>提前答对也计入次数；达到间隔才推进强化，最长间隔需连续答对 3 次。`:"按正常计划复习，历史错次不会单独触发强化。"}<br><small>答对、蒙对次数自 2026-12-03 版起累计；更早的次数无法补算。</small></div>`;
+ return `<div class="note retry-status" data-wrong-count="${n}" data-correct-count="${correct}" data-guess-count="${guessed}">答对 ${correct} · 蒙对 ${guessed} · 答错 ${n}${r?.active?`<br>强化 ${r.step+r.streak}/5 · ${waiting?`${waiting} 分钟后复习`:"待复习"}`:""}</div>`;
 }
 function dailyEntryEligible(entry){
  const id=qId(entry);if(id==="@station")return true;
@@ -915,7 +913,7 @@ function retryWaitingHTML(){
  const active=poolIds().map(retryState).filter(r=>r?.active);
  if(!active.length)return "";
  const minutes=Math.max(0,Math.ceil((Math.min(...active.map(r=>r.next))-Date.now())/60000));
- return `<div class="note">${active.length} 道题处于强化阶段；${minutes?`最近一批还需约 ${minutes} 分钟` : "已有错题到强化时间，可继续答题"}。达到最长间隔后连续答对 3 次，再转入正常复习。</div>`;
+ return `<div class="note">错题强化 ${active.length} 道 · ${minutes?`${minutes} 分钟后复习`:"待复习"}</div>`;
 }
 
 function retryStillNeeded(id,s=S.sess){
@@ -1414,11 +1412,11 @@ function advanceWrongGroup(s,id,g,right){
   if(s.roundFailed){
    // Retry this entire group after exactly one other pending group, when available.
    s.waiting.splice(Math.min(1,s.waiting.length),0,index);
-   message=`第 ${index+1} 组未全对，${s.waiting.length>1?"先隔一组，再整组重做":"只剩这一组，继续整组重做"}`;
+   message=`第 ${index+1} 组待重练`;
   }else{
    group.passed=true;
    for(const qid of group.ids)wrongGroupStore().cleared[qid]=group.revisions[qid];
-   message=`第 ${index+1} 组全部答对，已通过`;
+   message=`第 ${index+1} 组通过`;
   }
   if(s.waiting.length)beginWrongRound(s,s.waiting.shift());
  }
@@ -1426,11 +1424,13 @@ function advanceWrongGroup(s,id,g,right){
 }
 function wrongGroupTopbar(s){
  const group=s.groups[s.groupIndex],n=group.ids.length,done=Math.max(0,s.pos-s.roundStart),passed=s.groups.filter(g=>g.passed).length;
- return `<div class="study-head"><div class="study-head-row"><button class="btn" data-end>暂停</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button><div class="progress" role="progressbar" aria-label="本组进度" aria-valuemin="0" aria-valuenow="${done}" aria-valuemax="${n}"><i style="width:${done/n*100}%"></i></div><b class="num">${done+1} / ${n}</b></div></div><section class="sheet" data-wrong-group="${s.groupIndex+1}"><strong>错题专练 · 第 ${s.groupIndex+1} / ${s.groups.length} 组 · 第 ${group.rounds} 轮</strong><p class="note">已通过 ${passed} 组。${n<5?`本组剩余 ${n} 题。`:"每组 5 题。"}错一道，整组重新答；先隔一组再回来，直到一轮全对。蒙对或不熟也需重练。</p><p class="note">专练进度单独保存，不计入总进度，不改今日学习及复习日期。新一轮随机混编，未通过的题全部保留。</p><button class="btn" data-start="wrong-shuffle">重新随机分组</button>${s.roundFailed?'<p class="note">本组已有未掌握题，做完本组后将安排整组回练。</p>':""}</section>`;
+ return `<div class="study-head"><div class="study-head-row"><button class="btn" data-end>暂停</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button><div class="progress" role="progressbar" aria-label="本组进度" aria-valuemin="0" aria-valuenow="${done}" aria-valuemax="${n}"><i style="width:${done/n*100}%"></i></div><b class="num">${done+1} / ${n}</b></div></div><section class="sheet wrong-group-status" data-wrong-group="${s.groupIndex+1}"><div><strong>错题专练 · ${s.groupIndex+1} / ${s.groups.length} 组</strong><div class="note">第 ${group.rounds} 轮 · 已过 ${passed} 组${s.roundFailed?" · 待重练":""}</div></div><button class="btn" data-start="wrong-shuffle">重组</button></section>`;
 }
+
 function wrongGroupDone(s){
- return `<div class="topbar"><button class="btn" data-end>回到今日</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button></div><article class="sheet done-card" data-wrong-groups-done><h2>本轮 ${s.groups.length} 组全部通过</h2><p>每组都已一轮全对。本轮共练 ${s.ans} 次。</p><p class="note">专练结果已单独保存，总进度和正常复习日期保持不变。今日学习中新答错的题会再次进入专练。</p><button class="btn primary" data-start="wrong">查看新增错题</button><button class="btn" data-end>回到今日</button></article>`;
+ return `<div class="topbar"><button class="btn" data-end>回到今日</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button></div><article class="sheet done-card" data-wrong-groups-done><h2>${s.groups.length} 组全部通过</h2><p>共练 ${s.ans} 次</p><button class="btn primary" data-start="wrong">查看新增错题</button><button class="btn" data-end>回到今日</button></article>`;
 }
+
 function startExtra(type){
   if(type === "wrong"||type === "wrong-shuffle"){ startWrongGroups(type === "wrong-shuffle"); return; }
   const p = plan(); let ids = [];
@@ -1533,9 +1533,9 @@ function viewHistory(){
     template.content.querySelectorAll('[data-next],[data-check],[data-giveup],[data-override],[data-edit-cloze],[data-learn-open],[data-learn-test],[data-feedback-online]').forEach(el=>el.remove());
     body=template.innerHTML;
   }else{
-    body='<article class="sheet card"><p class="note">这道题之前的作答内容未保留，以下展示题库答案与解析，不代表你当时的选择。</p>'+learningCardHTML(q)+(['c','m'].includes(q.k)?objectiveExplanationHTML(q,{sel:new Set(),historyUnknown:true}):'')+'</article>';
+    body='<article class="sheet card"><p class="note">未保留当时作答，现显示题库答案。</p>'+learningCardHTML(q)+(['c','m'].includes(q.k)?objectiveExplanationHTML(q,{sel:new Set(),historyUnknown:true}):'')+'</article>';
   }
-  return `<div class="topbar"><button class="btn" data-history-prev ${index===0?'disabled':''} title="Alt+←">上一题</button><span class="num">回看 ${index+1} / ${entries.length}</span><button class="btn" data-history-next title="Alt+→">${index+1<entries.length?'后一题':'返回当前题'}</button></div><div class="sheet"><p class="note">仅回看，不重复计分，也不改变复习时间。</p><button class="btn primary" data-history-return>${s.pos>=s.queue.length?'返回本轮结果':'返回当前题'}</button></div><div data-history-review>${body}</div>`;
+  return `<div class="topbar"><button class="btn" data-history-prev ${index===0?'disabled':''} title="Alt+←">上一题</button><span class="num">回看 ${index+1} / ${entries.length}</span><button class="btn" data-history-next title="Alt+→">${index+1<entries.length?'后一题':'返回当前题'}</button></div><div class="sheet"><button class="btn primary" data-history-return>${s.pos>=s.queue.length?'返回本轮结果':'返回当前题'}</button></div><div data-history-review>${body}</div>`;
 }
 function blankCard(){ return {keyCursor:0,keyLastOpt:null,learnReady:false,learning:false,sel: new Set(), answered: false, correct: null, reveal: false, hint: false, skel: false, pts: new Set(), vals: [], checked: false, res: {}, allOk: false, override: false, shown: null, forId: null, data: null, edit: null, praise: null, mode: "type", bank: null, bankKey: "", order: [], pool: null, orderFor: ""}; }
 function enterStudy(){ ui.historyReview=null; const active = curSess(), paused = ui.pausedCard, saved = pendingStudyResult(active); ui.card = paused && paused.sess === active && paused.pos === active.pos ? paused.card : (saved?.card && unpackStudyCard(saved.card)) || blankCard(); ui.pausedCard = null; ui.studying = true; ui.t0 = Date.now(); document.body.classList.add("studying"); render(); window.scrollTo(0, 0); focusFirstFill(); }
@@ -1749,19 +1749,19 @@ function viewToday(){
  const pending=total-p.pool.length,bankName=S.cfg.bank==="all"?"全部题库（含运用资料、操规）":BANK_LABEL[S.cfg.bank]||"重点题库";
  const remainingDays=Math.max(0,p.exam-p.t),reviewStart=keyOf(p.lastNew+1);
  return `<div class="simple-home"><header class="home-header"><div><h1>拾光</h1><p>${md(p.t)} · 距截止 ${remainingDays} 天</p></div><button class="btn" data-tab-go="settings">调整计划</button></header>
- <section class="sheet home-main"><div class="home-learned" data-home-learned><div><span>累计已学</span><strong data-learned-total>${cumulativeLearnedCount()}</strong><span>题</span></div><small>全部题库 · 每题只计一次，复习不重复累计</small></div><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <section class="sheet home-main"><div class="home-learned" data-home-learned><div><span>累计已学</span><strong data-learned-total>${cumulativeLearnedCount()}</strong><span>题</span></div><small>全部题库</small></div><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label>
  ${goButtonHTML(p)}
- <p class="note">运用资料 809 题已单列，重点题库不含；全部题库仍包含，学习记录共用。</p>
+
  <div class="home-counts"><div><b>${p.unseen}</b><span>还未学</span></div><div><b>${p.due.length}</b><span>今天到期复习</span></div><div><b>${p.mastered}</b><span>巩固达标</span></div></div>
  ${retryWaitingHTML()}
- <p class="home-advice">今日已新学 <b>${p.introduced}</b> 题，今日建议还需新学 <b>${p.suggestedLeft}</b> 题。全部待学 <b>${p.unseen}</b> 题，每完成一道新题就减少一道；不限题数。</p>
-  <p class="note" data-daily-review-plan>新题为主，间隔复习：新题和复习题都充足时，每 3 道新题穿插 1 道复习。答熟的题当天不再自动抽回；错题按累计错次安排 10～20 分钟起步、逐级拉长至 1 小时。最长间隔连续答对 3 次后，再按正常计划复习。${p.reinforce.length?`另有 ${p.reinforce.length} 道老题达到提前温习间隔；`:''}随时暂停，继续时保留进度。</p>
- <p class="note">${bankName}共 ${total} 题 · 可练 ${p.pool.length} 题${pending?' · 待核 '+pending+' 题':''}。已学 + 待学 = 可练题数；到期题是已学题中的复习子集。</p></section>
+ <p class="home-advice">今日新学 <b>${p.introduced}</b> · 建议再学 <b>${p.suggestedLeft}</b> 题</p>
+
+ <p class="note">${bankName}共 ${total} 题 · 可练 ${p.pool.length} 题${pending?' · 待核 '+pending+' 题':''}</p></section>
  <section class="sheet home-plan"><div class="home-deadline"><span>新题完成日 <b>${keyOf(p.lastNew)}</b></span><span>截止日 <b>${esc(S.cfg.exam)}</b></span></div><p class="note">预留 ${+S.cfg.rev||0} 天复习${+S.cfg.rev?'，从 '+reviewStart+' 开始':''}；已学 ${p.learned} / ${p.pool.length}，待巩固 ${p.learned-p.mastered}。</p>
- ${p.t>p.lastNew&&p.unseen?`<p class="plan-alert">预留复习期已开始，还有 ${p.unseen} 道未学，需尽快补齐；也可调整截止日或预留天数。</p>`:''}
- ${p.t>=p.exam?'<p class="plan-alert">截止日期已到，请在调整计划中设置下一次备考日期。</p>':''}</section>
+ ${p.t>p.lastNew&&p.unseen?`<p class="plan-alert">复习期已开始 · 还有 ${p.unseen} 道未学</p>`:''}
+ ${p.t>=p.exam?'<p class="plan-alert">已到截止日，可调整计划</p>':''}</section>
  <div class="row home-shortcuts"><button class="btn" data-jm-open>机调合并背诵 · 新题库</button><a class="btn" href="./desktop.html">电脑默写与专注</a><button class="btn" data-start="wrong">错题专练 · 5 题一组（${wrongGroupIds(p.pool).length} 题待练）</button><button class="btn" data-start="random">随机练习</button></div>
- <details class="home-details"><summary>查看复习安排与学习进度</summary><div class="sheet">${dailyForecastHTML(p)}<p>连续学习 ${r.streak} 天 · ${r.points} 光点 · LV.${r.level}</p><p class="note">“已学”表示做过；“巩固达标”表示最近答对且复习间隔已达 4 天，仍需继续按到期安排复习。考前巩固可以提前回忆，答对不会擅自推迟原到期日。待核题保留查阅，确认后再计分。</p></div></details></div>`;
+ <details class="home-details"><summary>复习安排</summary><div class="sheet">${dailyForecastHTML(p)}<p>连续学习 ${r.streak} 天 · ${r.points} 光点 · LV.${r.level}</p><p class="note">“已学”表示做过；“巩固达标”表示最近答对且复习间隔已达 4 天，仍需继续按到期安排复习。考前巩固可以提前回忆，答对不会擅自推迟原到期日。待核题保留查阅，确认后再计分。</p></div></details></div>`;
 }
 function fmtMin(sec){ const m = Math.round(sec / 60); return m < 60 ? `${m} 分钟` : `${Math.floor(m / 60)} 小时 ${m % 60} 分钟`; }
 function dayTrack(s){
@@ -1804,7 +1804,7 @@ function stationView(s, e){
       <div><span class="num">${Math.max(1, Math.round(segSec / 60))}</span><span class="label">这一站用时（分钟）</span></div>
     </div>
     ${dayTrack(s)}
-    <p class="note">${esc(line)} 今天还剩 ${left} 题。接下来继续按计划穿插新题和复习。</p>
+    <p class="note">${esc(line)} 还剩 ${left} 题</p>
     <button class="btn primary" data-pass>继续发车</button>
   </article>`;
 }
@@ -1815,7 +1815,7 @@ function doneView(s){
   <div class="sheet done-card">
     <div class="celebrate"><span class="big">✦</span><strong>${s.ans} 次完成</strong><span class="num">正确率 ${acc}% · 最高连对 ${s.best} 题</span></div>
     <div>${ui.mode === "day" ? "这一轮完成，仍可继续学习" : "题做完了"}，共用 ${fmtMin(s.sec)}。</div>
-    <div class="note">错题按实际时间逐级拉长间隔，正常复习继续按天安排。休息不会扣光点。</div>
+
     ${retryWaitingHTML()}
     <button class="btn primary" data-more>继续答题 · 不限量</button>
     <button class="btn" data-end>回到今日</button></div>`;
@@ -1858,18 +1858,18 @@ function memoryHTML(q,editable=true){
   }else{
     if(custom) out+=`<div class="memory-sentence">${esc(custom)}</div><div class="note">我的记忆句</div>`;
     else if(groups.length) out+=groups.map(g=>g.crafted?`<div class="note">${esc(g.kind)} · ${g.items.length} 项</div>${g.sentences.map(t=>`<p class="memory-sentence">${esc(t)}</p>`).join("")}`:`<details class="memory-extra"><summary>原文串记 · ${g.items.length} 项（展开按组读）</summary>${g.sentences.map(t=>`<p class="memory-sentence">${esc(t)}</p>`).join("")}</details>`).join("");
-    else out+=`<p class="note">这道题暂未编写记忆句。可以添加自己熟悉的串联句或谐音句。</p>`;
+    else out+=`<p class="note">暂无记忆句</p>`;
     if(editable)out+=`<div class="tools"><button class="btn ghost" data-memory-edit>${custom?"修改我的记忆句":"自己编一句"}</button>${custom?'<button class="btn ghost" data-memory-reset>恢复默认</button>':""}</div>`;
   }
   if(groups.length)out+=`<details class="memory-map"><summary>逐项对照完整原文（${groups.reduce((n,g)=>n+g.items.length,0)} 项）</summary>${groups.map((g,gi)=>`<div class="note">${groups.length>1?`第 ${gi+1} 组 · `:""}${g.basis==="correct-options"?"只列正确选项；原题中仍需判断全部选项":g.basis==="original-order"?"按原题顺序":"按原文顺序串记"}</div><ol>${g.items.map((item,i)=>`<li>${g.cues?.[i]?`<b>${esc(g.cues[i])}</b> → `:""}${esc(item)}</li>`).join("")}</ol>`).join("")}</details>`;
-  return out+`<div class="note">记忆句用于提示条目，答题以原文的数字、条件和限制为准。</div></section>`;
+  return out+`</section>`;
 }
 function shouldLearn(q,flag,c){return !!c.learning;}
 function learningCardHTML(q){
-  let out=`<div class="learn-label">先学这题</div><p class="note">先读懂完整内容，再遮住答案回忆。阅读不计答对，也不推进复习日期。</p>`;
+  let out=`<div class="learn-label">先学这题</div>`;
   if(q.k==="c" || q.k==="m"){
     const right=new Set(q.k==="m"?q.a:[q.a]);
-    out+=`<div class="stem">${esc(q.q)}</div><div class="note">${q.k==="m"?"多选题":"单选题"} · 保留原题全部选项</div>`;
+    out+=`<div class="stem">${esc(q.q)}</div><div class="note">${q.k==="m"?"多选题":"单选题"}</div>`;
     out+=(q.o||[]).map((v,i)=>`<div class="learn-option ${right.has(i)?"right":""}"><b>${LETTERS[i]}.</b> ${esc(v)}<small>${right.has(i)?"✓ 正确选项":"非正确选项"}</small></div>`).join("");
     if(q.x)out+=`<div class="answer">${esc(q.x)}</div>`;
   }else if(q.k==="j"){
@@ -1915,7 +1915,7 @@ function viewStudy(review=null){
       else if(c.sel.has(i)) cls += " sel";
       return `<button class="${cls}" data-opt="${i}" ${c.answered ? "disabled" : ""}><b>${LETTERS[i]}</b><span>${esc(o)}</span></button>`;
     }).join("");
-    body = `<div class="stem">${esc(q.q)}</div>${!c.answered ? `<div class="note">${multi ? "回车进入选项 · ↑↓移动 · 回车勾选 · 同一项再按回车提交；空格勾选或取消。" : "回车进入选项 · ↑↓移动 · 回车确定答案。"}</div>` : ""}<div class="opts">${opts}</div>`;
+    body = `<div class="stem">${esc(q.q)}</div>${!c.answered ? `<div class="note keyboard-hint">${multi ? "回车进入选项 · ↑↓移动 · 回车勾选 · 同一项再按回车提交；空格勾选或取消。" : "回车进入选项 · ↑↓移动 · 回车确定答案。"}</div>` : ""}<div class="opts">${opts}</div>`;
     if(multi && !c.answered) body += `<button class="btn primary" data-confirm ${c.sel.size ? "" : "disabled"}>确认答案</button>`;
     if(c.answered){
       body += `<div class="verdict ${c.correct ? "ok" : "bad"}"><span class="lamp ${c.correct ? "green" : "red"}"></span>${c.correct ? "回答正确" : "回答错误，正确答案是 " + [...right].sort((a, b) => a - b).map(i => LETTERS[i]).join("")}</div>`;
@@ -1926,7 +1926,7 @@ function viewStudy(review=null){
   } else if(q.k === "j"){
     body = `<div class="stem">${esc(q.q)}</div>`;
     if(!c.answered){
-      body += `<div class="note">回车进入选项 · ←→选择 · 回车确定答案。</div><div class="row"><button class="btn" data-judge="1" style="min-height:56px">正确</button><button class="btn" data-judge="0" style="min-height:56px">错误</button></div>`;
+      body += `<div class="note keyboard-hint">←→ 选择 · 回车确认</div><div class="row"><button class="btn" data-judge="1" style="min-height:56px">正确</button><button class="btn" data-judge="0" style="min-height:56px">错误</button></div>`;
     } else {
       body += `<div class="verdict ${c.correct ? "ok" : "bad"}"><span class="lamp ${c.correct ? "green" : "red"}"></span>${c.correct ? "回答正确" : "回答错误"}：这句话是${q.a ? "正确" : "错误"}的</div>`;
       if(c.praise) body += `<div class="praise ${c.praise.bad ? "bad" : ""}">✦ ${esc(c.praise.text)}</div>`;
@@ -1940,7 +1940,7 @@ function viewStudy(review=null){
     if(!d.spans.length){
       body = askHTML + `<div class="stem">${esc(d.text)}</div>`;
       if(c.reveal) body += `<div class="answer">${esc(q.x || d.text)}</div>${gradeButtons()}`;
-      else body += `<div class="tools"><button class="btn primary" data-reveal>看答案</button></div><div class="note">这道题没有可挖的空，按原文自评即可。</div>`;
+      else body += `<div class="tools"><button class="btn primary" data-reveal>看答案</button></div><div class="note">回忆后自评</div>`;
     } else {
     if(c.forId !== q.i || !c.data){
       c.forId = q.i; c.data = d; c.shown = pickShown(d.spans.length, ui.lastShown[q.i]); ui.lastShown[q.i] = c.shown.slice();
@@ -1959,20 +1959,20 @@ function viewStudy(review=null){
         chars += `<span class="${cls}" data-ci="${i}" role="button" tabindex="-1">${ed.text[i] === "\n" ? "⏎" : esc(ed.text[i])}</span>`;
       }
       body = askHTML + `<div class="cloze-edit"><div class="note">这道题现在挖的是：<b>${esc(marksText(ed) || "（还没选）")}</b></div>
-        <div class="note">点要挖掉的第一个字，再点最后一个字；点已经挖掉的字可以取消。</div>
+        <div class="note">点选起止字，点击标记可取消。</div>
         <div class="cloze-canvas" aria-label="点字选择要挖的空">${chars}</div>
         <div class="row"><button class="btn primary" data-cloze-save>保存挖空</button><button class="btn" data-cloze-clear>清空重标</button><button class="btn" data-cloze-auto>用自动空</button><button class="btn" data-cloze-cancel>取消</button></div>
-        <div class="note">只改这道题的挖空，原题、答案和学习记录都不动。</div></div>`;
+        </div>`;
     } else {
       body = askHTML + `<div class="stem fill-stem">${clozeCardHTML(c.data, c)}</div>`;
       body += `<div class="cloze-links"><button class="cloze-link" data-edit-cloze>调整挖空</button></div>`;
       if(!c.checked){
         body += `<div class="tools"><button class="btn" data-giveup>不会，看答案</button><button class="btn primary" data-check>核对</button></div>`;
-        body += `<div class="note">全部空同时显示；标点、空格和“3 / 三”不影响对错。</div>`;
+        body += ``;
       } else if(c.allOk || c.override){
         body += `<div class="verdict ok"><span class="lamp green"></span>${c.override ? "按你的意思算对" : (c.shown.length > 1 ? "全部填对" : "填对了")}</div>`;
         if(c.praise) body += `<div class="praise">✦ ${esc(c.praise.text)}</div>`;
-        body += `<div class="grades two"><button class="grade g1" data-next="1" data-ok="1">有点不熟<small>按间隔再练</small></button><button class="grade g2" data-next="2" data-ok="1">会了<small>隔久一点</small></button></div>`;
+        body += `<div class="grades two"><button class="grade g1" data-next="1" data-ok="1">有点不熟<small>按间隔再练</small></button><button class="grade g2" data-next="2" data-ok="1">会了</button></div>`;
       } else {
         const wrong = c.shown.filter(i => !c.res[i]).length;
         const touched = c.vals.some(v => String(v || "").trim());
@@ -1995,7 +1995,7 @@ function viewStudy(review=null){
     if(!c.checked){
       body += `<div class="wordbank">${c.pool.filter(i => !chosen.has(i)).map(i => `<button class="order-chip pool" data-order-add="${i}">${esc(opts[i])}</button>`).join("")}</div>`;
       body += `<div class="tools"><button class="btn" data-order-reveal>不会，看答案</button><button class="btn primary" data-order-check ${c.order.length === opts.length ? "" : "disabled"}>核对</button></div>`;
-      body += `<div class="note">按正确顺序点下面的条目；点上面已排好的条目可以撤回。</div>`;
+      body += `<div class="note">按顺序选择，点已选项可撤回。</div>`;
     } else {
       body += `<div class="verdict ${c.correct ? "ok" : "bad"}"><span class="lamp ${c.correct ? "green" : "red"}"></span>${c.correct ? "顺序正确" : "顺序不对，正确顺序如下"}</div>`;
       if(c.praise) body += `<div class="praise ${c.praise.bad ? "bad" : ""}">✦ ${esc(c.praise.text)}</div>`;
@@ -2009,11 +2009,11 @@ function viewStudy(review=null){
     if(c.reveal) body += `<div class="answer">${esc(q.x)}</div>`;
     body += `<div class="tools">${isCalc(q.x) ? "" : `<button class="btn" data-skel>${c.skel ? "收起骨架" : "要点骨架"}</button>`}${c.reveal ? "" : `<button class="btn" data-hint>${c.hint ? "收起提示" : "首字提示"}</button>`}<button class="btn" data-speak>朗读${c.reveal ? "答案" : ""}</button>${c.reveal ? "" : `<button class="btn primary" data-reveal>看答案</button>`}</div>`;
     if(c.reveal) body += gradeButtons();
-    else if(isCalc(q.x)) body += `<div class="note">计算题重点记公式：先写出公式，再代数字，最后点“看答案”对照。</div>`;
-    else body += `<div class="note">先回忆或在纸上默写，再点“看答案”对照，然后如实自评。</div>`;
+    else if(isCalc(q.x)) body += `<div class="note">先写公式，再代数计算。</div>`;
+    else body += ``;
   }
   const revealed=c.answered || c.checked || c.reveal;
-  body+=revealed?memoryHTML(q):`<button class="btn ghost" data-learn-open>不会做？先看完整知识卡</button>`;
+  body+=revealed?memoryHTML(q):`<button class="btn ghost" data-learn-open>查看知识卡</button>`;
   const evidence = c.answered || c.checked || c.reveal ? `<details class="question-evidence"><summary>题号 ${esc(q.i)} · 归属与核对说明</summary>${scopeEvidence(q)}</details>` : "";
   return `${topbar(s)}<article class="sheet card">${chip}${body}${feedbackHTML(q)}${evidence}</article>`;
 }
@@ -2035,14 +2035,14 @@ function saveFeedback(id,note){
 }
 function feedbackHTML(q){
  const r=(S.cfg.fillReports || {})[q.i], flagged=(S.cfg.flags || {})[q.i];
- return '<details class="feedback-form" data-feedback-id="'+esc(q.i)+'"><summary>这道题有问题？反馈给 Codex'+(flagged?' · 本机已记下':'')+'</summary><p class="note">题号 '+esc(q.i)+' · 可说明空位、题目、答案或原文问题；不确定也可以直接标记。</p><label for="feedback-note">问题与建议</label><textarea id="feedback-note" data-feedback-note="'+esc(q.i)+'" rows="3" maxlength="2000" placeholder="例如：空位不合理、题目无来源、答案疑似有误。">'+esc(r?.note || '')+'</textarea><div class="row"><button class="btn" data-feedback-save="'+esc(q.i)+'">保存到本机</button><a class="btn" data-feedback-online="'+esc(q.i)+'" href="'+esc(feedbackURL(q))+'" target="_blank" rel="noopener noreferrer">在线提交（GitHub）↗</a></div><p class="note" data-feedback-state>本机记录'+(flagged?'已保存':'尚未保存')+'，不代表已在线提交。在线入口需登录 GitHub 并手动确认发布；不会附带学习进度，也不会自动通知当前聊天。</p></details>';
+ return '<details class="feedback-form" data-feedback-id="'+esc(q.i)+'"><summary>题目反馈'+(flagged?' · 本机已记下':'')+'</summary><p class="note">题号 '+esc(q.i)+'</p><label for="feedback-note">问题与建议</label><textarea id="feedback-note" data-feedback-note="'+esc(q.i)+'" rows="3" maxlength="2000" placeholder="例如：空位不合理、题目无来源、答案疑似有误。">'+esc(r?.note || '')+'</textarea><div class="row"><button class="btn" data-feedback-save="'+esc(q.i)+'">保存到本机</button><a class="btn" data-feedback-online="'+esc(q.i)+'" href="'+esc(feedbackURL(q))+'" target="_blank" rel="noopener noreferrer">在线提交（GitHub）↗</a></div><p class="note" data-feedback-state>'+(flagged?'已保存到本机':'未保存')+'</p></details>';
 }
 function feedbackSettingsHTML(){
- const ids=feedbackIds();return '<div class="sheet"><div class="field"><h2>题目反馈</h2><p class="note">本机共 '+ids.length+' 道已标记（含旧版标记）。可导出清单，也可在题目中在线提交；不会自动发送。</p><button class="btn" data-feedback-export>导出全部题目反馈</button><p class="note"><a href="https://github.com/AETERios/bgb-s3rwn2/issues" target="_blank" rel="noopener noreferrer">查看在线反馈及处理结果 ↗</a></p>'+ids.slice(0,30).map(id=>'<details class="feedback-record"><summary>'+esc(id)+' · '+esc(((S.cfg.fillReports || {})[id]?.note || '旧版问题标记，未填写说明').slice(0,60))+'</summary><pre>'+esc(feedbackText(QMAP.get(id)))+'</pre><a href="'+esc(feedbackURL(QMAP.get(id)))+'" target="_blank" rel="noopener noreferrer">在线提交这条反馈 ↗</a></details>').join('')+(ids.length>30?'<p class="note">此处显示前30条，导出包含全部。</p>':'')+'</div></div>';
+ const ids=feedbackIds();return '<div class="sheet"><div class="field"><h2>题目反馈</h2><p class="note">已标记 '+ids.length+' 道</p><button class="btn" data-feedback-export>导出全部题目反馈</button><p class="note"><a href="https://github.com/AETERios/bgb-s3rwn2/issues" target="_blank" rel="noopener noreferrer">查看在线反馈及处理结果 ↗</a></p>'+ids.slice(0,30).map(id=>'<details class="feedback-record"><summary>'+esc(id)+' · '+esc(((S.cfg.fillReports || {})[id]?.note || '旧版问题标记，未填写说明').slice(0,60))+'</summary><pre>'+esc(feedbackText(QMAP.get(id)))+'</pre><a href="'+esc(feedbackURL(QMAP.get(id)))+'" target="_blank" rel="noopener noreferrer">在线提交这条反馈 ↗</a></details>').join('')+(ids.length>30?'<p class="note">此处显示前30条，导出包含全部。</p>':'')+'</div></div>';
 }
 
 function gradeButtons(){
-  return `<div class="grades"><button class="grade g0" data-next="0">不会<small>过一会儿再考</small></button><button class="grade g1" data-next="1">模糊<small>今天再看一次</small></button><button class="grade g2" data-next="2">会了<small>隔久一点</small></button></div>`;
+  return `<div class="grades"><button class="grade g0" data-next="0">不会</button><button class="grade g1" data-next="1">模糊</button><button class="grade g2" data-next="2">会了</button></div>`;
 }
 
 function viewAudio(){
@@ -2252,38 +2252,34 @@ function exportClozes(){
 }
 
 function viewSettings(){
-  return `<header class="board"><div class="brand">偏好<small>按自己的节奏来</small></div></header><div class="settings-intro">你的记录一直都在。调整内容或日期，只改变后续安排。</div>
+  return `<header class="board"><div class="brand">偏好<small>按自己的节奏来</small></div></header>
   <div class="sheet settings-plan"><h2 class="section-heading">安排与内容</h2>
-    <div class="field"><label for="s-scope">练习范围</label><select id="s-scope">${["all","core","pending"].map(v=>`<option value="${v}" ${studyScope()===v?"selected":""}>${SCOPE_LABELS[v]}</option>`).join("")}</select><span class="note">默认全部原题均可学。归属待核不再阻止学习；填空题按空作答，空不合适可以自己选。选择子范围仅改变当前内容，原题和记录保留。</span></div>
-    <div class="field"><label>开始方式</label><p class="note">开始后直接作答，提交后显示答案与解析。不会做时，可以主动打开完整知识卡；阅读不计入成绩。</p></div>
-    <div class="field"><label for="s-exam">考试日期</label><input type="date" id="s-exam" value="${S.cfg.exam}"><span class="note">按截止日期和预留复习天数计算建议新题量；每天答题不设上限。</span></div>
+    <div class="field"><label for="s-scope">练习范围</label><select id="s-scope">${["all","core","pending"].map(v=>`<option value="${v}" ${studyScope()===v?"selected":""}>${SCOPE_LABELS[v]}</option>`).join("")}</select></div>
+    <div class="field"><label for="s-exam">考试日期</label><input type="date" id="s-exam" value="${S.cfg.exam}"></div>
     <div class="field"><label for="s-start">开始日期</label><input type="date" id="s-start" value="${S.cfg.start}"></div>
     <div class="field"><label for="s-rev">考前几天侧重复习</label><select id="s-rev">${[0,1,2,3,4,5,6].map(n => `<option value="${n}" ${+S.cfg.rev === n ? "selected" : ""}>${n} 天</option>`).join("")}</select></div>
-    <div class="field"><label>题库范围</label><span class="note">首页可选择全部题库（含操规）、重点题库或操规；所选范围按截止日期统一规划，原题号和学习记录保留。</span></div>
-    <div class="field"><label>每日题数不限</label><span class="note">今日建议量只用于赶进度，达到后仍可继续学；到期复习全部开放。请在预留复习期开始前完成新题。</span></div>
-    <div class="field"><label>字号</label><div class="fs-row" role="group" aria-label="字号">${[[0.85,"小"],[0.95,"标准"],[1.1,"大"],[1.25,"特大"]].map(([v,t]) => `<button class="btn" data-fs="${v}" aria-pressed="${Math.abs((Number(S.cfg.fs)||0.95)-v)<0.01}">${t}</button>`).join("")}</div><span class="note">只改显示大小，题目、记录和计划都不变。练习页点顶部数字也能调。</span></div>
-    <div class="field"><label>题型</label><span class="note">问答题已全部改写成填空、选择、多选、判断和排序，题库里不再有需要自评的问答。有原文的按原文挖空，指标计算题直接填数值。</span></div>
+    <div class="field"><label>字号</label><div class="fs-row" role="group" aria-label="字号">${[[0.85,"小"],[0.95,"标准"],[1.1,"大"],[1.25,"特大"]].map(([v,t]) => `<button class="btn" data-fs="${v}" aria-pressed="${Math.abs((Number(S.cfg.fs)||0.95)-v)<0.01}">${t}</button>`).join("")}</div></div>
   </div>
   ${feedbackSettingsHTML()}
-  <div class="sheet"><div class="field"><label>挖空标注</label><span class="note">自动挖空可以直接作答；遇到挖得别扭的题，点句中的字自己选空。已自定义 ${Object.keys(S.cfg.clozes || {}).length} 道。标注只存本机，也可以导出 JSON 交给我写回题库。</span>
+  <div class="sheet"><div class="field"><label>挖空标注</label><span class="note">已标注 ${Object.keys(S.cfg.clozes || {}).length} 道</span>
     <button class="btn" data-annotate>逐题标注挖空</button>
     <button class="btn" data-ann-export>导出全部标注</button></div></div>
-  <div class="sheet"><div class="field"><label>进度保存</label><div class="sync" id="syncline">${syncHTML()}</div>
-    <span class="note">进度首先保存在本机。手机和电脑登录下方同一同步账号，即可联网自动合并；也可用进度文件互传。想像 App 一样用，在 Safari 里点分享按钮，选“添加到主屏幕”。</span></div></div>
+  <div class="sheet"><div class="field"><label>离线题库</label><div class="sync" id="syncline">${syncHTML()}</div>
+    </div></div>
   <div class="sheet"><div class="field"><label>手机与电脑自动同步</label>
     <span class="note" id="s-cloud-status">${esc(window.ShiguangProgress?.status.text||"未登录云同步")}</span>
-    <span class="note">两台设备登录同一邮箱。断网先保存在本机，恢复联网后自动合并。电脑默写草稿和专注时间也会一起同步；默写与正式答题仍分别统计。</span>
-    <span class="note">这里使用拾光同步账号，与 Supabase 管理后台账号分开。管理员已开通的账号可直接登录，无需再次注册。自行注册须完成邮件确认；若邮件发送失败，请联系管理员开通。</span>
+    <span class="note">同一账号可同步手机与电脑。</span>
+    <details><summary>注册帮助</summary><p class="note">注册后请确认邮件；收不到邮件时联系管理员。</p></details>
     <input id="s-cloud-email" type="email" autocomplete="email" placeholder="同步账号邮箱" value="${esc(window.ShiguangProgress?.user||'')}">
     <input id="s-cloud-password" type="password" autocomplete="current-password" placeholder="密码（至少8位）" minlength="8">
-    <div class="row"><button class="btn primary" id="s-cloud-login">登录并同步</button><button class="btn" id="s-cloud-signup">注册同步账号</button><button class="btn" id="s-cloud-now">立即同步</button><button class="btn" id="s-cloud-logout">退出同步</button></div></div></div>
+    <div class="row"><button class="btn primary" id="s-cloud-login">登录</button><button class="btn" id="s-cloud-signup">注册</button><button class="btn" id="s-cloud-now">同步</button><button class="btn" id="s-cloud-logout">退出</button></div></div></div>
   <div class="sheet"><div class="field"><label for="s-code">进度备份与互传</label>
-    <span class="note">推荐导出小体积进度文件，通过微信或文件传到另一台设备，再选择文件导入。不必发送很长的文字。旧版 JDBG1 进度码仍可导入。</span>
-    <div class="row"><button class="btn primary" id="s-export-file">导出进度文件</button><button class="btn" id="s-share-file">分享进度文件</button><button class="btn" id="s-import-file">选择进度文件导入</button></div>
+
+    <div class="row"><button class="btn primary" id="s-export-file">导出文件</button><button class="btn" id="s-share-file">分享文件</button><button class="btn" id="s-import-file">导入文件</button></div>
     <input id="s-file" type="file" accept=".sgprogress,.json,.txt,application/json,text/plain,application/octet-stream" hidden>
     <textarea id="s-code" rows="3" placeholder="可粘贴旧版或压缩进度码"></textarea>
     <div class="row"><button class="btn" id="s-export">生成压缩进度码</button><button class="btn" id="s-import">导入进度码</button></div>
-    <span class="note">同题挖空不同会采用较新的标注，并保留两份冲突备份；完整进度文件也包含这些备份。</span>
+
     <button class="btn" id="s-offline">重新检查／准备离线题库</button></div></div>
 
   <div class="sheet"><div class="field"><label>重新开始</label><span class="note">清空所有做题记录，题库和计划设置保留。</span>
@@ -2324,9 +2320,9 @@ document.getElementById("tabs").addEventListener("click", e => {
 app.addEventListener("click", e => {
   if(e.target.closest(".corr details, .scope-evidence details, .scope-evidence a, .memory-aid details")) return;
   const online = e.target.closest('[data-feedback-online]');
-  if(online){ const id=online.dataset.feedbackOnline, note=document.querySelector('[data-feedback-note]'); saveFeedback(id,note?.value || ''); online.href=feedbackURL(QMAP.get(id)); const status=online.closest('details').querySelector('[data-feedback-state]'); status.textContent='本机已保存；正在打开 GitHub。只有在 GitHub 点 Submit new issue 后才算在线提交。'; return; }
+  if(online){ const id=online.dataset.feedbackOnline, note=document.querySelector('[data-feedback-note]'); saveFeedback(id,note?.value || ''); online.href=feedbackURL(QMAP.get(id)); const status=online.closest('details').querySelector('[data-feedback-state]'); status.textContent='已打开 GitHub，请确认提交。'; return; }
   const save = e.target.closest('[data-feedback-save]');
-  if(save){ saveFeedback(save.dataset.feedbackSave,document.querySelector('[data-feedback-note]').value); const form=save.closest('details');form.querySelector('[data-feedback-state]').textContent='本机已保存，尚未确认在线提交。';form.querySelector('summary').textContent='这道题有问题？反馈给 Codex · 本机已记下';toast('反馈已保存在本机；可在线提交或导出');return; }
+  if(save){ saveFeedback(save.dataset.feedbackSave,document.querySelector('[data-feedback-note]').value); const form=save.closest('details');form.querySelector('[data-feedback-state]').textContent='已保存到本机';form.querySelector('summary').textContent='题目反馈 · 本机已记下';toast('已保存到本机');return; }
   if(e.target.closest('[data-feedback-export]')){ const ids=feedbackIds();if(!ids.length){toast('还没有标记的题目问题');return;}const blob=new Blob([ids.map(id=>feedbackText(QMAP.get(id))).join('\n\n---\n\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='拾光-题目反馈-'+dayKey()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return; }
   if(e.target.closest('.feedback-form') && !e.target.closest('button')) return;
   const ci = e.target.closest("[data-ci]");
@@ -2581,7 +2577,7 @@ document.addEventListener("keydown", e => {
   if(!c.answered) app.querySelectorAll(selector)[index]?.focus({preventScroll:true});
 });
 app.addEventListener("input", e => {
-  if(e.target.matches("[data-feedback-note]")){ const id=e.target.dataset.feedbackNote;saveFeedback(id,e.target.value);const form=e.target.closest("details");form.querySelector("[data-feedback-online]").href=feedbackURL(QMAP.get(id));form.querySelector("[data-feedback-state]").textContent="草稿已自动保存在本机，尚未确认在线提交。在线提交会公开发布，需要登录 GitHub 并确认提交。";return; }
+  if(e.target.matches("[data-feedback-note]")){ const id=e.target.dataset.feedbackNote;saveFeedback(id,e.target.value);const form=e.target.closest("details");form.querySelector("[data-feedback-online]").href=feedbackURL(QMAP.get(id));form.querySelector("[data-feedback-state]").textContent="草稿已保存 · 在线提交将公开";return; }
   if(e.target.classList.contains("fill") && ui.card){ ui.card.vals[+e.target.dataset.fi] = e.target.value; return; }
   if(e.target.id === "q-search"){ ui.search = e.target.value; if(e.isComposing || app._ime) return; clearTimeout(app._st); app._st = setTimeout(render, 350); }
 });
