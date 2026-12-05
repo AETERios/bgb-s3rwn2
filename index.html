@@ -378,7 +378,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261205-v10-r64";
+const APP_VERSION = "shiguang-unified-20261205-v10-r65";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -1372,12 +1372,13 @@ function beginWrongRound(s,index){
 function remixPendingWrongGroups(s){
  const passed=s.groups.filter(g=>g.passed),previous=s.groups.filter(g=>!g.passed),pool=new Set(poolIds());
  const ids=[...new Set([...previous.flatMap(g=>g.ids),...wrongGroupIds()])].filter(id=>pool.has(id));
- const counts=s.groupExposures||={},cooldown=new Set(s.groupCooldown||[]);
- const order=values=>shuffle(values).sort((a,b)=>(counts[a]||0)-(counts[b]||0));
- const available=order(ids.filter(id=>!cooldown.has(id))),recent=order(ids.filter(id=>cooldown.has(id)));
- const mixed=available.concat(recent),signature=ids=>ids.slice().sort().join("|");
- // Change membership as well as order whenever another fresh partner is available.
- if(available.length>5&&(counts[mixed[4]]||0)===(counts[mixed[5]]||0)&&previous.some(g=>signature(g.ids)===signature(mixed.slice(0,5))))
+ const counts=s.groupExposures||={},results=s.groupResults||={},cooldown=new Set(s.groupCooldown||[]);
+ const rank=id=>results[id]===0?0:results[id]===2?2:1;
+ const cooling=id=>rank(id)===2&&cooldown.has(id)?1:0;
+ const compare=(a,b)=>rank(a)-rank(b)||cooling(a)-cooling(b)||(counts[a]||0)-(counts[b]||0);
+ const mixed=shuffle(ids).sort(compare),signature=ids=>ids.slice().sort().join("|");
+ // Keep wrong answers first; vary partners only within the same priority.
+ if(mixed.length>5&&compare(mixed[4],mixed[5])===0&&previous.some(g=>signature(g.ids)===signature(mixed.slice(0,5))))
   [mixed[4],mixed[5]]=[mixed[5],mixed[4]];
  s.groups=passed.slice();s.waiting=[];s.groupMixVersion=2;
  for(let i=0;i<mixed.length;i+=5){
@@ -1391,20 +1392,25 @@ function startWrongGroups(regroup=false){
  let s=store.sessions[key];
  const pool=new Set(poolIds());
  const valid=s&&s.type==="wrong-groups"&&Array.isArray(s.groups)&&Array.isArray(s.queue);
+ if(valid&&!s.groupResults){
+  s.groupResults={};
+  for(const entry of s.recent||[]){const [id,g]=entry.split("|");s.groupResults[id]=Number(g)===2?2:0;}
+ }
  const previousGroups=valid?s.groups:[];
  const unfinished=previousGroups.filter(g=>!g.passed).flatMap(g=>g.ids);
  let ids=wrongGroupIds();
  if(regroup||!valid||s.groupMixVersion!==2||s.groups.every(g=>g.passed)||s.groups.some(g=>g.ids.some(id=>!pool.has(id)))){
   // A fresh batch mixes every outstanding question; failed groups keep all five obligations.
   ids=[...new Set([...unfinished.filter(id=>pool.has(id)),...ids])];
-  const exposures=valid?Object.assign({},s.groupExposures):{},cooldown=valid?(s.groupCooldown||[]):[];
+  const exposures=valid?Object.assign({},s.groupExposures):{},cooldown=valid?(s.groupCooldown||[]):[],results=valid?Object.assign({},s.groupResults):{};
   if(valid&&!s.groupExposures)for(const entry of s.queue.slice(0,s.pos)){const id=entry.split("|")[0];exposures[id]=(exposures[id]||0)+1;}
-  s=newSess([],"wrong-groups");Object.assign(s,{groupKey:key,groupMixVersion:2,groupExposures:exposures,groupCooldown:cooldown,groups:[],waiting:[],groupIndex:-1,roundStart:0,roundEnd:0,roundFailed:false});
+  s=newSess([],"wrong-groups");Object.assign(s,{groupKey:key,groupMixVersion:2,groupExposures:exposures,groupCooldown:cooldown,groupResults:results,groups:[],waiting:[],groupIndex:-1,roundStart:0,roundEnd:0,roundFailed:false});
  }
  const known=new Set(s.groups.flatMap(g=>g.ids));
  for(let i=0;i<s.groups.length;i++){
   const group=s.groups[i],changed=group.ids.some(id=>ids.includes(id)&&group.revisions[id]!==wrongRevision(id));
   if(!changed)continue;
+  for(const qid of group.ids)if(group.revisions[qid]!==wrongRevision(qid))s.groupResults[qid]=0;
   group.revisions=Object.fromEntries(group.ids.map(id=>[id,wrongRevision(id)]));
   if(group.passed){group.passed=false;if(!s.waiting.includes(i))s.waiting.push(i);}
   else if(s.pos<s.roundEnd&&s.groupIndex===i&&s.pos>s.roundStart)s.roundFailed=true;
@@ -1421,6 +1427,7 @@ function startWrongGroups(regroup=false){
  saveWrongGroups(s);enterStudy();
 }
 function advanceWrongGroup(s,id,g,right){
+ s.groupResults||={};s.groupResults[id]=right&&g===2?2:0;
  if(!right||g!==2)s.roundFailed=true;
  s.ans++;s.segN++;
  if(right&&g===2){s.ok++;s.combo++;s.best=Math.max(s.best,s.combo);}else{s.bad++;s.combo=0;}

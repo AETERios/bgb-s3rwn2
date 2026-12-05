@@ -1,0 +1,94 @@
+{
+  "passed": 22,
+  "checks": [
+    {
+      "name": "all 35 pending questions remain grouped",
+      "ok": true
+    },
+    {
+      "name": "both just-wrong questions lead the very next group",
+      "ok": true
+    },
+    {
+      "name": "correct answers from a failed group move behind unseen questions",
+      "ok": true
+    },
+    {
+      "name": "all five obligations of the failed group remain",
+      "ok": true
+    },
+    {
+      "name": "reload retains wrong-first order",
+      "ok": true
+    },
+    {
+      "name": "the newest wrong answer leads the next group",
+      "ok": true
+    },
+    {
+      "name": "previously wrong questions now answered correctly are postponed",
+      "ok": true
+    },
+    {
+      "name": "earlier correct questions stay behind unseen questions",
+      "ok": true
+    },
+    {
+      "name": "manual regroup retains wrong-answer priority",
+      "ok": true
+    },
+    {
+      "name": "guessed correct answer remains first for strengthening",
+      "ok": true
+    },
+    {
+      "name": "correctly completing a group releases the strengthened question",
+      "ok": true
+    },
+    {
+      "name": "passed question leaves the pending pool",
+      "ok": true
+    },
+    {
+      "name": "remaining pending questions can all finish",
+      "ok": true
+    },
+    {
+      "name": "no wrong or postponed question is lost",
+      "ok": true
+    },
+    {
+      "name": "final cleared groups contain exactly the original 35 questions",
+      "ok": true
+    },
+    {
+      "name": "errors, guesses, passes, reloading and regrouping leave main progress unchanged",
+      "ok": true
+    },
+    {
+      "name": "r64 recent answer history restores individual wrong priority",
+      "ok": true
+    },
+    {
+      "name": "r64 correct answers stay postponed after upgrade",
+      "ok": true
+    },
+    {
+      "name": "partial final group remains supported",
+      "ok": true
+    },
+    {
+      "name": "five simultaneous wrong answers form a full next group",
+      "ok": true
+    },
+    {
+      "name": "all five wrong questions remain first instead of being delayed as an old group",
+      "ok": true
+    },
+    {
+      "name": "no browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}
