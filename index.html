@@ -378,7 +378,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261205-v10-r63";
+const APP_VERSION = "shiguang-unified-20261205-v10-r64";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -1362,11 +1362,29 @@ function saveWrongGroups(s,card=null){
  catch{toast("错题专练暂未保存，请检查本机存储空间");}
 }
 function beginWrongRound(s,index){
+ s.groupTurn=(s.groupTurn||0)+1;
  s.groupIndex=index;
  const group=s.groups[index];group.rounds++;
  s.roundStart=s.queue.length;s.queue.push(...group.ids.map(id=>id+"|0"));
  s.roundEnd=s.queue.length;s.roundFailed=false;
  s.pos=s.roundStart;delete s.pendingAnswer;delete s.resumeCard;
+}
+function remixPendingWrongGroups(s){
+ const passed=s.groups.filter(g=>g.passed),previous=s.groups.filter(g=>!g.passed),pool=new Set(poolIds());
+ const ids=[...new Set([...previous.flatMap(g=>g.ids),...wrongGroupIds()])].filter(id=>pool.has(id));
+ const counts=s.groupExposures||={},cooldown=new Set(s.groupCooldown||[]);
+ const order=values=>shuffle(values).sort((a,b)=>(counts[a]||0)-(counts[b]||0));
+ const available=order(ids.filter(id=>!cooldown.has(id))),recent=order(ids.filter(id=>cooldown.has(id)));
+ const mixed=available.concat(recent),signature=ids=>ids.slice().sort().join("|");
+ // Change membership as well as order whenever another fresh partner is available.
+ if(available.length>5&&(counts[mixed[4]]||0)===(counts[mixed[5]]||0)&&previous.some(g=>signature(g.ids)===signature(mixed.slice(0,5))))
+  [mixed[4],mixed[5]]=[mixed[5],mixed[4]];
+ s.groups=passed.slice();s.waiting=[];s.groupMixVersion=2;
+ for(let i=0;i<mixed.length;i+=5){
+  const chunk=mixed.slice(i,i+5),index=s.groups.length;
+  s.groups.push({ids:chunk,revisions:Object.fromEntries(chunk.map(id=>[id,wrongRevision(id)])),rounds:Math.min(...chunk.map(id=>counts[id]||0)),passed:false});
+  s.waiting.push(index);
+ }
 }
 function startWrongGroups(regroup=false){
  const store=wrongGroupStore(),key=JSON.stringify([S.cfg.bank,studyScope(),!!S.cfg.objectiveOnly]);
@@ -1376,10 +1394,12 @@ function startWrongGroups(regroup=false){
  const previousGroups=valid?s.groups:[];
  const unfinished=previousGroups.filter(g=>!g.passed).flatMap(g=>g.ids);
  let ids=wrongGroupIds();
- if(regroup||!valid||s.groups.every(g=>g.passed)||s.groups.some(g=>g.ids.some(id=>!pool.has(id)))){
+ if(regroup||!valid||s.groupMixVersion!==2||s.groups.every(g=>g.passed)||s.groups.some(g=>g.ids.some(id=>!pool.has(id)))){
   // A fresh batch mixes every outstanding question; failed groups keep all five obligations.
   ids=[...new Set([...unfinished.filter(id=>pool.has(id)),...ids])];
-  s=newSess([],"wrong-groups");Object.assign(s,{groupKey:key,groups:[],waiting:[],groupIndex:-1,roundStart:0,roundEnd:0,roundFailed:false});
+  const exposures=valid?Object.assign({},s.groupExposures):{},cooldown=valid?(s.groupCooldown||[]):[];
+  if(valid&&!s.groupExposures)for(const entry of s.queue.slice(0,s.pos)){const id=entry.split("|")[0];exposures[id]=(exposures[id]||0)+1;}
+  s=newSess([],"wrong-groups");Object.assign(s,{groupKey:key,groupMixVersion:2,groupExposures:exposures,groupCooldown:cooldown,groups:[],waiting:[],groupIndex:-1,roundStart:0,roundEnd:0,roundFailed:false});
  }
  const known=new Set(s.groups.flatMap(g=>g.ids));
  for(let i=0;i<s.groups.length;i++){
@@ -1395,7 +1415,7 @@ function startWrongGroups(regroup=false){
   s.groups.push({ids:chunk,revisions:Object.fromEntries(chunk.map(id=>[id,wrongRevision(id)])),rounds:0,passed:false});s.waiting.push(index);
  }
  if(!s.groups.length){toast("当前范围暂无待练错题；刚答错的题会直接进入这里");return;}
- if(s.pos>=s.queue.length&&s.waiting.length)beginWrongRound(s,s.waiting.shift());
+ if(s.pos>=s.queue.length&&s.waiting.length){remixPendingWrongGroups(s);if(s.waiting.length)beginWrongRound(s,s.waiting.shift());}
  ui.xs=s;ui.mode="extra";ui.pausedCard=null;
  if(s.resumeCard&&!pendingStudyResult(s)?.card)ui.pausedCard={sess:s,pos:s.pos,card:unpackStudyCard(s.resumeCard)};
  saveWrongGroups(s);enterStudy();
@@ -1409,22 +1429,24 @@ function advanceWrongGroup(s,id,g,right){
  let message="";
  if(s.pos>=s.roundEnd){
   const index=s.groupIndex,group=s.groups[index];
+  s.groupExposures||={};
+  for(const qid of group.ids)s.groupExposures[qid]=(s.groupExposures[qid]||0)+1;
+  s.groupCooldown=group.ids.slice();
   if(s.roundFailed){
-   // Retry this entire group after exactly one other pending group, when available.
-   s.waiting.splice(Math.min(1,s.waiting.length),0,index);
-   message=`第 ${index+1} 组待重练`;
+   message="未通过，稍后混编重练";
   }else{
    group.passed=true;
    for(const qid of group.ids)wrongGroupStore().cleared[qid]=group.revisions[qid];
-   message=`第 ${index+1} 组通过`;
+   message="本组通过";
   }
+  remixPendingWrongGroups(s);
   if(s.waiting.length)beginWrongRound(s,s.waiting.shift());
  }
  saveWrongGroups(s);ui.card=blankCard();render();window.scrollTo(0,0);focusFirstFill();if(message)toast(message);
 }
 function wrongGroupTopbar(s){
  const group=s.groups[s.groupIndex],n=group.ids.length,done=Math.max(0,s.pos-s.roundStart),passed=s.groups.filter(g=>g.passed).length;
- return `<div class="study-head"><div class="study-head-row"><button class="btn" data-end>暂停</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button><div class="progress" role="progressbar" aria-label="本组进度" aria-valuemin="0" aria-valuenow="${done}" aria-valuemax="${n}"><i style="width:${done/n*100}%"></i></div><b class="num">${done+1} / ${n}</b></div></div><section class="sheet wrong-group-status" data-wrong-group="${s.groupIndex+1}"><div><strong>错题专练 · ${s.groupIndex+1} / ${s.groups.length} 组</strong><div class="note">第 ${group.rounds} 轮 · 已过 ${passed} 组${s.roundFailed?" · 待重练":""}</div></div><button class="btn" data-start="wrong-shuffle">重组</button></section>`;
+ return `<div class="study-head"><div class="study-head-row"><button class="btn" data-end>暂停</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button><div class="progress" role="progressbar" aria-label="本组进度" aria-valuemin="0" aria-valuenow="${done}" aria-valuemax="${n}"><i style="width:${done/n*100}%"></i></div><b class="num">${done+1} / ${n}</b></div></div><section class="sheet wrong-group-status" data-wrong-group="${s.groupIndex+1}"><div><strong>错题专练 · 第 ${s.groupTurn||1} 组</strong><div class="note">待练 ${s.groups.filter(g=>!g.passed).reduce((n,g)=>n+g.ids.length,0)} 题 · 已过 ${passed} 组${s.roundFailed?" · 待重练":""}</div></div><button class="btn" data-start="wrong-shuffle">重组</button></section>`;
 }
 
 function wrongGroupDone(s){

@@ -1,0 +1,146 @@
+{
+  "passed": 35,
+  "checks": [
+    {
+      "name": "all 35 pending questions are grouped",
+      "ok": true
+    },
+    {
+      "name": "starting drill preserves main progress",
+      "ok": true
+    },
+    {
+      "name": "full five-question group 0",
+      "ok": true
+    },
+    {
+      "name": "unseen questions enter before earlier repeats 0",
+      "ok": true
+    },
+    {
+      "name": "group number advances after remix even without a pass",
+      "ok": true
+    },
+    {
+      "name": "reload resumes current newly mixed group",
+      "ok": true
+    },
+    {
+      "name": "full five-question group 1",
+      "ok": true
+    },
+    {
+      "name": "unseen questions enter before earlier repeats 1",
+      "ok": true
+    },
+    {
+      "name": "failed questions have an intervening group",
+      "ok": true
+    },
+    {
+      "name": "full five-question group 2",
+      "ok": true
+    },
+    {
+      "name": "unseen questions enter before earlier repeats 2",
+      "ok": true
+    },
+    {
+      "name": "full five-question group 3",
+      "ok": true
+    },
+    {
+      "name": "unseen questions enter before earlier repeats 3",
+      "ok": true
+    },
+    {
+      "name": "full five-question group 4",
+      "ok": true
+    },
+    {
+      "name": "unseen questions enter before earlier repeats 4",
+      "ok": true
+    },
+    {
+      "name": "full five-question group 5",
+      "ok": true
+    },
+    {
+      "name": "unseen questions enter before earlier repeats 5",
+      "ok": true
+    },
+    {
+      "name": "full five-question group 6",
+      "ok": true
+    },
+    {
+      "name": "unseen questions enter before earlier repeats 6",
+      "ok": true
+    },
+    {
+      "name": "every pending question appears without starvation",
+      "ok": true
+    },
+    {
+      "name": "second pass changes members instead of only question order",
+      "ok": true
+    },
+    {
+      "name": "independent exposure count records completed groups",
+      "ok": true
+    },
+    {
+      "name": "one wrong retains all five obligations",
+      "ok": true
+    },
+    {
+      "name": "manual remix preserves all pending questions",
+      "ok": true
+    },
+    {
+      "name": "fully correct group passes",
+      "ok": true
+    },
+    {
+      "name": "passed questions leave current pending pool",
+      "ok": true
+    },
+    {
+      "name": "all groups can finish without lost or duplicated questions",
+      "ok": true
+    },
+    {
+      "name": "errors, passes, regrouping and completion preserve all main records and daily session",
+      "ok": true
+    },
+    {
+      "name": "legacy grouping upgrade includes newly wrong question",
+      "ok": true
+    },
+    {
+      "name": "partial final group retained",
+      "ok": true
+    },
+    {
+      "name": "a guessed answer retains the whole five-question group",
+      "ok": true
+    },
+    {
+      "name": "five remaining questions stay available when no other partners exist",
+      "ok": true
+    },
+    {
+      "name": "single remaining group can pass",
+      "ok": true
+    },
+    {
+      "name": "small pools introduce their untouched question before repeated questions",
+      "ok": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}
