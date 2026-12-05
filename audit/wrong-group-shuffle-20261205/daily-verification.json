@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "name": "inactive mastered questions are removed from stale retry slots",
+      "ok": true
+    },
+    {
+      "name": "waiting retries respect their next time",
+      "ok": true
+    },
+    {
+      "name": "ready weak question stays exactly once",
+      "ok": true
+    },
+    {
+      "name": "long-overdue weak question is not starved by lifetime wrong counts",
+      "ok": true
+    },
+    {
+      "name": "initial plan and live queue use the same fair priority",
+      "ok": true
+    },
+    {
+      "name": "normal review already correct today is removed from stale queue",
+      "ok": true
+    },
+    {
+      "name": "unseen questions remain available",
+      "ok": true
+    },
+    {
+      "name": "not-yet-due weak question is not injected",
+      "ok": true
+    },
+    {
+      "name": "omitted weak question returns when due without restarting the day",
+      "ok": true
+    },
+    {
+      "name": "one eligible success advances reinforcement once",
+      "ok": true
+    },
+    {
+      "name": "reinforcement preserves existing normal due date",
+      "ok": true
+    },
+    {
+      "name": "just-correct retry waits for its next interval",
+      "ok": true
+    },
+    {
+      "name": "planning does not rewrite progress or dates",
+      "ok": true
+    },
+    {
+      "name": "invalid duplicate does not suppress an eligible normal review",
+      "ok": true
+    },
+    {
+      "name": "a question failed today is recorded and enters reinforcement",
+      "ok": true
+    },
+    {
+      "name": "first failure receives the configured twenty minute delay",
+      "ok": true
+    },
+    {
+      "name": "today failure is not repeated before its delay",
+      "ok": true
+    },
+    {
+      "name": "today failure appears at the next review turn ahead of a later-due high-count question",
+      "ok": true
+    },
+    {
+      "name": "after a due weak question is answered the next due question gets its turn",
+      "ok": true
+    },
+    {
+      "name": "today failure returns again when its next reinforcement is due",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "failed": 0
+}

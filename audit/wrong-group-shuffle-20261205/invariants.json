@@ -1,0 +1,53 @@
+{
+  "passed": 12,
+  "checks": [
+    {
+      "name": "all ten embedded datasets remain byte-for-byte unchanged",
+      "ok": true
+    },
+    {
+      "name": "normal plan logic unchanged",
+      "ok": true
+    },
+    {
+      "name": "normal grade logic unchanged",
+      "ok": true
+    },
+    {
+      "name": "normal recordRetryAttempt logic unchanged",
+      "ok": true
+    },
+    {
+      "name": "normal refreshRetryQueue logic unchanged",
+      "ok": true
+    },
+    {
+      "name": "normal startDay logic unchanged",
+      "ok": true
+    },
+    {
+      "name": "desktop.html unchanged",
+      "ok": true
+    },
+    {
+      "name": "progress-sync.js unchanged",
+      "ok": true
+    },
+    {
+      "name": "reviewable helper exactly matches installed runtime",
+      "ok": true
+    },
+    {
+      "name": "page and service worker use r61",
+      "ok": true
+    },
+    {
+      "name": "installer reproduces final page from r61 exactly",
+      "ok": true
+    },
+    {
+      "name": "installer reproduces service worker",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "passed": 45,
+  "checks": [
+    {
+      "name": "groups contain five questions and retain a final partial group",
+      "ok": true
+    },
+    {
+      "name": "graduated historical wrong questions do not return automatically",
+      "ok": true
+    },
+    {
+      "name": "entering dedicated drills leaves all main state unchanged",
+      "ok": true
+    },
+    {
+      "name": "dedicated page explains current five-question group",
+      "ok": true
+    },
+    {
+      "name": "submitting a new error saves only the independent drill",
+      "ok": true
+    },
+    {
+      "name": "reload restores an already submitted wrong answer without regrading",
+      "ok": true
+    },
+    {
+      "name": "one wrong answer requires a full group retry after the next group",
+      "ok": true
+    },
+    {
+      "name": "pause resumes the submitted answer",
+      "ok": true
+    },
+    {
+      "name": "reload prioritizes the submitted card over an older pause snapshot",
+      "ok": true
+    },
+    {
+      "name": "A1-A5 all return after exactly one intervening B group",
+      "ok": true
+    },
+    {
+      "name": "all-correct B is marked passed",
+      "ok": true
+    },
+    {
+      "name": "previous-question history remains available",
+      "ok": true
+    },
+    {
+      "name": "history review does not advance drill groups",
+      "ok": true
+    },
+    {
+      "name": "passing a retry removes the entire group from rotation",
+      "ok": true
+    },
+    {
+      "name": "only remaining failed group repeats as a whole",
+      "ok": true
+    },
+    {
+      "name": "a guessed correct answer cannot pass the group",
+      "ok": true
+    },
+    {
+      "name": "all groups eventually pass only after one fully correct round",
+      "ok": true
+    },
+    {
+      "name": "completion page is specific to independent drills",
+      "ok": true
+    },
+    {
+      "name": "all right, wrong, guessed, repeated, paused and reloaded drill answers leave main counts, due dates, logs and daily queue unchanged",
+      "ok": true
+    },
+    {
+      "name": "passed historical errors are not immediately offered again",
+      "ok": true
+    },
+    {
+      "name": "a new round rebuilds from currently pending errors instead of fixed old partners",
+      "ok": true
+    },
+    {
+      "name": "reopened drills also leave main progress unchanged",
+      "ok": true
+    },
+    {
+      "name": "newly wrong questions join even before their one-hour normal review time",
+      "ok": true
+    },
+    {
+      "name": "a final one-question group can pass",
+      "ok": true
+    },
+    {
+      "name": "both groups failing alternates A B A before an untouched C group",
+      "ok": true
+    },
+    {
+      "name": "passing A returns to failed B",
+      "ok": true
+    },
+    {
+      "name": "passing B releases the following group",
+      "ok": true
+    },
+    {
+      "name": "alternating two failed groups leaves the normal plan unchanged",
+      "ok": true
+    },
+    {
+      "name": "unsubmitted fill input survives pause and reload",
+      "ok": true
+    },
+    {
+      "name": "fill-in answers are checked normally within independent practice",
+      "ok": true
+    },
+    {
+      "name": "a wrong single choice repeats the entire mixed-type group",
+      "ok": true
+    },
+    {
+      "name": "a failed fill-in answer also prevents whole-group completion",
+      "ok": true
+    },
+    {
+      "name": "single choice, multiple choice, fill-in and judgment can pass one mixed group",
+      "ok": true
+    },
+    {
+      "name": "all question types preserve main answer counts, due dates and daily progress",
+      "ok": true
+    },
+    {
+      "name": "all pending questions are grouped, with no five-group limit",
+      "ok": true
+    },
+    {
+      "name": "initial grouping shuffles question order",
+      "ok": true
+    },
+    {
+      "name": "randomized groups still repeat the original full failed group after one group",
+      "ok": true
+    },
+    {
+      "name": "regroup retains every question from failed or untouched groups, including their correct partners",
+      "ok": true
+    },
+    {
+      "name": "already passed groups are excluded from fresh mixing",
+      "ok": true
+    },
+    {
+      "name": "fresh mixing changes group membership, not just the order of groups",
+      "ok": true
+    },
+    {
+      "name": "regroup preserves all normal-study statistics and schedules",
+      "ok": true
+    },
+    {
+      "name": "pause and reload resume current randomized groups without reshuffling",
+      "ok": true
+    },
+    {
+      "name": "next batch randomly groups all newly pending errors and drops fixed old groups",
+      "ok": true
+    },
+    {
+      "name": "the next batch is shuffled again",
+      "ok": true
+    },
+    {
+      "name": "no browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}
