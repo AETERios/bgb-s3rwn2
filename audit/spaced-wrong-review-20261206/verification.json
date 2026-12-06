@@ -1,0 +1,150 @@
+{
+  "passed": 36,
+  "checks": [
+    {
+      "name": "new wrong answer still leads next group",
+      "ok": true
+    },
+    {
+      "name": "correct answers are withheld until their review time",
+      "ok": true
+    },
+    {
+      "name": "wrong answer resets review stage",
+      "ok": true
+    },
+    {
+      "name": "current due wave finishes",
+      "ok": true
+    },
+    {
+      "name": "all 12 questions retain durable review records",
+      "ok": true
+    },
+    {
+      "name": "first correct does not graduate",
+      "ok": true
+    },
+    {
+      "name": "fully correct groups remain scheduled instead of permanently cleared",
+      "ok": true
+    },
+    {
+      "name": "completion screen keeps future review count",
+      "ok": true
+    },
+    {
+      "name": "completion screen shows pending consolidation",
+      "ok": true
+    },
+    {
+      "name": "first pass leaves all main progress unchanged",
+      "ok": true
+    },
+    {
+      "name": "early correct recall cannot advance stage or due time",
+      "ok": true
+    },
+    {
+      "name": "manual regroup does not repeat correct answers early",
+      "ok": true
+    },
+    {
+      "name": "reload keeps future due times and stages",
+      "ok": true
+    },
+    {
+      "name": "nine minutes is too early",
+      "ok": true
+    },
+    {
+      "name": "ten-minute review becomes answerable",
+      "ok": true
+    },
+    {
+      "name": "current due wave finishes",
+      "ok": true
+    },
+    {
+      "name": "second correct advances to hour interval",
+      "ok": true
+    },
+    {
+      "name": "ten-minute recall does not graduate",
+      "ok": true
+    },
+    {
+      "name": "hour review cannot be advanced at 59 minutes",
+      "ok": true
+    },
+    {
+      "name": "current due wave finishes",
+      "ok": true
+    },
+    {
+      "name": "third correct schedules next-day recall",
+      "ok": true
+    },
+    {
+      "name": "hour recall still requires next-day consolidation",
+      "ok": true
+    },
+    {
+      "name": "next-day review cannot be advanced at 23 hours",
+      "ok": true
+    },
+    {
+      "name": "current due wave finishes",
+      "ok": true
+    },
+    {
+      "name": "next-day recall completes all spaced stages",
+      "ok": true
+    },
+    {
+      "name": "only completed spaced recalls graduate",
+      "ok": true
+    },
+    {
+      "name": "graduated questions leave consolidation queue",
+      "ok": true
+    },
+    {
+      "name": "all timed recalls preserve main records, due dates and total progress",
+      "ok": true
+    },
+    {
+      "name": "final correct answers in a failed group remain incomplete",
+      "ok": true
+    },
+    {
+      "name": "old cleared markers cannot hide unfinished final-group obligations",
+      "ok": true
+    },
+    {
+      "name": "old passed questions join delayed consolidation after upgrade",
+      "ok": true
+    },
+    {
+      "name": "migration preserves one known correct without claiming repeated recall",
+      "ok": true
+    },
+    {
+      "name": "guessed recall resets and immediately returns before correct answers",
+      "ok": true
+    },
+    {
+      "name": "due correct recalls occupy at most one slot while wrong questions remain",
+      "ok": true
+    },
+    {
+      "name": "new main-plan error resets independent consolidation",
+      "ok": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

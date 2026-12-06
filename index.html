@@ -378,7 +378,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261205-v10-r65";
+const APP_VERSION = "shiguang-unified-20261206-v10-r66";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -1332,6 +1332,13 @@ function wrongGroupStore(){
   try{const x=JSON.parse(localStorage.getItem(WRONG_GROUP_KEY));if(x?.v===1&&x.cleared&&x.sessions)wrongGroupData=x;}catch{}
   wrongGroupData||={v:1,cleared:{},sessions:{}};
  }
+ wrongGroupData.reviews||={};
+ if(!wrongGroupData.reviewVersion){
+  const next=Date.now()+10*60000;
+  for(const [id,revision] of Object.entries(wrongGroupData.cleared))
+   wrongGroupData.reviews[id]||={revision,step:1,next};
+  wrongGroupData.reviewVersion=1;
+ }
  return wrongGroupData;
 }
 function wrongRevision(id){
@@ -1339,10 +1346,28 @@ function wrongRevision(id){
  const sorted=o=>Object.entries(o||{}).sort(([a],[b])=>a.localeCompare(b));
  return JSON.stringify([wrongCount(id),r?.base||0,sorted(r?.counts),sorted(r?.voidCounts)]);
 }
+function wrongGroupReview(id,create=false){
+ const store=wrongGroupStore(),revision=wrongRevision(id);
+ let r=store.reviews[id];
+ if(r&&r.revision!==revision)r=store.reviews[id]={revision,step:0,next:0};
+ if(!r&&create)r=store.reviews[id]={revision,step:0,next:0};
+ return r;
+}
+function recordWrongGroupReview(id,right){
+ const r=wrongGroupReview(id,true),now=Date.now();
+ if(!right){r.step=0;r.next=0;r.complete=false;return;}
+ if(r.step&&now<r.next)return;
+ r.step=Math.min(4,r.step+1);
+ r.next=now+([0,10*60000,60*60000,24*3600000,24*3600000][r.step]);
+}
 function wrongGroupIds(pool=poolIds()){
  const cleared=wrongGroupStore().cleared;
- return pool.filter(id=>wrongCount(id)>0&&(retryState(id)?.active||S.recs[id]?.[4]===0)&&cleared[id]!==wrongRevision(id))
-  .sort((a,b)=>(S.recs[a]?.[2]||0)-(S.recs[b]?.[2]||0)||(lastPractice(b).at-lastPractice(a).at)||a.localeCompare(b));
+ return pool.filter(id=>{
+  if(wrongCount(id)<=0)return false;
+  const r=wrongGroupReview(id),revision=wrongRevision(id);
+  if(r&&!r.complete)return true;
+  return cleared[id]!==revision&&(retryState(id)?.active||S.recs[id]?.[4]===0);
+ }).sort((a,b)=>(S.recs[a]?.[2]||0)-(S.recs[b]?.[2]||0)||(lastPractice(b).at-lastPractice(a).at)||a.localeCompare(b));
 }
 function mixWrongGroups(ids,previous=[]){
  const mixed=shuffle(ids.slice()),included=new Set(ids);
@@ -1370,19 +1395,30 @@ function beginWrongRound(s,index){
  s.pos=s.roundStart;delete s.pendingAnswer;delete s.resumeCard;
 }
 function remixPendingWrongGroups(s){
- const passed=s.groups.filter(g=>g.passed),previous=s.groups.filter(g=>!g.passed),pool=new Set(poolIds());
+ const passed=s.groups.filter(g=>g.passed),previous=s.groups.filter(g=>!g.passed),pool=new Set(poolIds()),now=Date.now();
  const ids=[...new Set([...previous.flatMap(g=>g.ids),...wrongGroupIds()])].filter(id=>pool.has(id));
- const counts=s.groupExposures||={},results=s.groupResults||={},cooldown=new Set(s.groupCooldown||[]);
- const rank=id=>results[id]===0?0:results[id]===2?2:1;
- const cooling=id=>rank(id)===2&&cooldown.has(id)?1:0;
- const compare=(a,b)=>rank(a)-rank(b)||cooling(a)-cooling(b)||(counts[a]||0)-(counts[b]||0);
- const mixed=shuffle(ids).sort(compare),signature=ids=>ids.slice().sort().join("|");
- // Keep wrong answers first; vary partners only within the same priority.
- if(mixed.length>5&&compare(mixed[4],mixed[5])===0&&previous.some(g=>signature(g.ids)===signature(mixed.slice(0,5))))
-  [mixed[4],mixed[5]]=[mixed[5],mixed[4]];
- s.groups=passed.slice();s.waiting=[];s.groupMixVersion=2;
- for(let i=0;i<mixed.length;i+=5){
-  const chunk=mixed.slice(i,i+5),index=s.groups.length;
+ const counts=s.groupExposures||={},results=s.groupResults||={};
+ const due=[],future=[],active=[];
+ for(const id of ids){
+  const r=wrongGroupReview(id);
+  if(r?.step>0){
+   if(r.complete&&wrongGroupStore().cleared[id]===r.revision)continue;
+   (r.next<=now?due:future).push(id);
+  }else active.push(id);
+ }
+ const rank=id=>results[id]===0?0:1;
+ const compare=(a,b)=>rank(a)-rank(b)||(counts[a]||0)-(counts[b]||0);
+ const fresh=shuffle(active).sort(compare),reviews=shuffle(due).sort((a,b)=>wrongGroupReview(a).next-wrongGroupReview(b).next);
+ const signature=ids=>ids.slice().sort().join("|");
+ if(fresh.length>5&&compare(fresh[4],fresh[5])===0&&previous.some(g=>signature(g.ids)===signature(fresh.slice(0,5))))
+  [fresh[4],fresh[5]]=[fresh[5],fresh[4]];
+ s.reviewPending=future.length;s.reviewNext=future.length?Math.min(...future.map(id=>wrongGroupReview(id).next)):0;
+ s.groups=passed.slice();s.waiting=[];s.groupMixVersion=3;
+ while(fresh.length||reviews.length){
+  const chunk=fresh.splice(0,reviews.length?4:5);
+  if(reviews.length)chunk.push(reviews.shift());
+  while(chunk.length<5&&(fresh.length||reviews.length))chunk.push(fresh.length?fresh.shift():reviews.shift());
+  const index=s.groups.length;
   s.groups.push({ids:chunk,revisions:Object.fromEntries(chunk.map(id=>[id,wrongRevision(id)])),rounds:Math.min(...chunk.map(id=>counts[id]||0)),passed:false});
   s.waiting.push(index);
  }
@@ -1396,15 +1432,18 @@ function startWrongGroups(regroup=false){
   s.groupResults={};
   for(const entry of s.recent||[]){const [id,g]=entry.split("|");s.groupResults[id]=Number(g)===2?2:0;}
  }
+ if(valid)for(const [id,result] of Object.entries(s.groupResults)){
+  if(result===2&&!wrongGroupReview(id))recordWrongGroupReview(id,true);
+ }
  const previousGroups=valid?s.groups:[];
  const unfinished=previousGroups.filter(g=>!g.passed).flatMap(g=>g.ids);
  let ids=wrongGroupIds();
- if(regroup||!valid||s.groupMixVersion!==2||s.groups.every(g=>g.passed)||s.groups.some(g=>g.ids.some(id=>!pool.has(id)))){
+ if(regroup||!valid||s.groupMixVersion!==3||s.groups.every(g=>g.passed)||s.groups.some(g=>g.ids.some(id=>!pool.has(id)))){
   // A fresh batch mixes every outstanding question; failed groups keep all five obligations.
   ids=[...new Set([...unfinished.filter(id=>pool.has(id)),...ids])];
   const exposures=valid?Object.assign({},s.groupExposures):{},cooldown=valid?(s.groupCooldown||[]):[],results=valid?Object.assign({},s.groupResults):{};
   if(valid&&!s.groupExposures)for(const entry of s.queue.slice(0,s.pos)){const id=entry.split("|")[0];exposures[id]=(exposures[id]||0)+1;}
-  s=newSess([],"wrong-groups");Object.assign(s,{groupKey:key,groupMixVersion:2,groupExposures:exposures,groupCooldown:cooldown,groupResults:results,groups:[],waiting:[],groupIndex:-1,roundStart:0,roundEnd:0,roundFailed:false});
+  s=newSess([],"wrong-groups");Object.assign(s,{groupKey:key,groupMixVersion:3,groupExposures:exposures,groupCooldown:cooldown,groupResults:results,groups:[],waiting:[],groupIndex:-1,roundStart:0,roundEnd:0,roundFailed:false});
  }
  const known=new Set(s.groups.flatMap(g=>g.ids));
  for(let i=0;i<s.groups.length;i++){
@@ -1428,6 +1467,7 @@ function startWrongGroups(regroup=false){
 }
 function advanceWrongGroup(s,id,g,right){
  s.groupResults||={};s.groupResults[id]=right&&g===2?2:0;
+ recordWrongGroupReview(id,right&&g===2);
  if(!right||g!==2)s.roundFailed=true;
  s.ans++;s.segN++;
  if(right&&g===2){s.ok++;s.combo++;s.best=Math.max(s.best,s.combo);}else{s.bad++;s.combo=0;}
@@ -1443,7 +1483,7 @@ function advanceWrongGroup(s,id,g,right){
    message="未通过，稍后混编重练";
   }else{
    group.passed=true;
-   for(const qid of group.ids)wrongGroupStore().cleared[qid]=group.revisions[qid];
+   for(const qid of group.ids){const r=wrongGroupReview(qid);if(r?.step>=4){r.complete=true;wrongGroupStore().cleared[qid]=group.revisions[qid];}}
    message="本组通过";
   }
   remixPendingWrongGroups(s);
@@ -1457,7 +1497,8 @@ function wrongGroupTopbar(s){
 }
 
 function wrongGroupDone(s){
- return `<div class="topbar"><button class="btn" data-end>回到今日</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button></div><article class="sheet done-card" data-wrong-groups-done><h2>${s.groups.length} 组全部通过</h2><p>共练 ${s.ans} 次</p><button class="btn primary" data-start="wrong">查看新增错题</button><button class="btn" data-end>回到今日</button></article>`;
+ const waiting=s.reviewPending>0,next=waiting?new Date(s.reviewNext).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+ return `<div class="topbar"><button class="btn" data-end>回到今日</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button></div><article class="sheet done-card" data-wrong-groups-done><h2>${waiting?"本轮完成":"全部通过"}</h2><p>${waiting?`${s.reviewPending} 题待巩固 · 下次 ${next}`:`共练 ${s.ans} 次`}</p><button class="btn primary" data-start="wrong">继续专练</button><button class="btn" data-end>回到今日</button></article>`;
 }
 
 function startExtra(type){
