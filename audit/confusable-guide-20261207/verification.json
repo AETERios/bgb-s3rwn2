@@ -1,0 +1,140 @@
+{
+  "at": "2026-12-07T15:45:39.900Z",
+  "checks": [
+    {
+      "name": "全部10个内嵌数据集逐字节未变",
+      "pass": true
+    },
+    {
+      "name": "新增与现有内嵌脚本语法通过",
+      "pass": true
+    },
+    {
+      "name": "37专题、7分类、177条",
+      "pass": true
+    },
+    {
+      "name": "所有相关题号均存在且专题ID唯一",
+      "pass": true
+    },
+    {
+      "name": "机统7与9对应正确，未虚构机统8",
+      "pass": true
+    },
+    {
+      "name": "24小时两版边界分列",
+      "pass": true
+    },
+    {
+      "name": "长备局段支配差异、应急备用路用保留",
+      "pass": true
+    },
+    {
+      "name": "备用解除2/48/72小时条件齐全",
+      "pass": true
+    },
+    {
+      "name": "机车计划与列车计划时点分别列出",
+      "pass": true
+    },
+    {
+      "name": "单机率使用公里；空车率分母为重车",
+      "pass": true
+    },
+    {
+      "name": "回送争议未编成确定订正",
+      "pass": true
+    },
+    {
+      "name": "所有原文对照有具名版本和PDF页码",
+      "pass": true
+    },
+    {
+      "name": "文档与App共用相同专题及每一条对照",
+      "pass": true
+    },
+    {
+      "name": "手机首次加载全部专题，默认收起",
+      "pass": true
+    },
+    {
+      "name": "搜索机统7直接展示对应表簿",
+      "pass": true
+    },
+    {
+      "name": "备用分类只显示7个专题",
+      "pass": true
+    },
+    {
+      "name": "键盘可展开边界差异；来源默认收起",
+      "pass": true
+    },
+    {
+      "name": "来源包含两版原文并可展开",
+      "pass": true
+    },
+    {
+      "name": "390像素手机无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "无结果状态与输入转义正常",
+      "pass": true
+    },
+    {
+      "name": "可按题号查到相关专题",
+      "pass": true
+    },
+    {
+      "name": "打印时展开全部专题及出处",
+      "pass": true
+    },
+    {
+      "name": "打印后还原展开状态",
+      "pass": true
+    },
+    {
+      "name": "断网后速查内容完整可用",
+      "pass": true
+    },
+    {
+      "name": "断网可下载完整复习文档",
+      "pass": true
+    },
+    {
+      "name": "搜索分类下载与打印均未改动学习存储",
+      "pass": true
+    },
+    {
+      "name": "320像素窄屏无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "深色桌面与搜索链接可用",
+      "pass": true
+    },
+    {
+      "name": "今日学习提供速查入口",
+      "pass": true
+    },
+    {
+      "name": "题库提供速查入口",
+      "pass": true
+    },
+    {
+      "name": "App入口可打开速查",
+      "pass": true
+    },
+    {
+      "name": "浏览器无运行错误",
+      "pass": true
+    }
+  ],
+  "hashes": {
+    "guide.html": "e942cbcbd3983ffb6a7610b2c2d0f37b4913afdbe85d983c1637bde6a72dfeab",
+    "guide.css": "8beb0de957af1c8a4dd6be60e6e897665fa77fb33f0a71e61a5bbecc52199971",
+    "guide.js": "5fafd87698d8c119b0e19b99229c49a19a018a0f38494d4e246a3965c81f516d",
+    "guide-data.json": "f9f210b65263cc87edbfdece32d2e9272030cbdce2f31a8932eb99368614cde7",
+    "易混考点分类速查.md": "6d8dbf1f3f5d60e5067da9c49b87a68d9a4d3a52e932b6ceab96d28f06ce5eb1"
+  }
+}

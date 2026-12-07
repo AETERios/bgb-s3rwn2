@@ -378,7 +378,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261206-v10-r66";
+const APP_VERSION = "shiguang-unified-20261207-v10-r67";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -1830,7 +1830,7 @@ function viewToday(){
  <section class="sheet home-plan"><div class="home-deadline"><span>新题完成日 <b>${keyOf(p.lastNew)}</b></span><span>截止日 <b>${esc(S.cfg.exam)}</b></span></div><p class="note">预留 ${+S.cfg.rev||0} 天复习${+S.cfg.rev?'，从 '+reviewStart+' 开始':''}；已学 ${p.learned} / ${p.pool.length}，待巩固 ${p.learned-p.mastered}。</p>
  ${p.t>p.lastNew&&p.unseen?`<p class="plan-alert">复习期已开始 · 还有 ${p.unseen} 道未学</p>`:''}
  ${p.t>=p.exam?'<p class="plan-alert">已到截止日，可调整计划</p>':''}</section>
- <div class="row home-shortcuts"><button class="btn" data-jm-open>机调合并背诵 · 新题库</button><a class="btn" href="./desktop.html">电脑默写与专注</a><button class="btn" data-start="wrong">错题专练 · 5 题一组（${wrongGroupIds(p.pool).length} 题待练）</button><button class="btn" data-start="random">随机练习</button></div>
+ <div class="row home-shortcuts"><a class="btn" href="./guide.html">易混速查</a><button class="btn" data-jm-open>机调合并背诵 · 新题库</button><a class="btn" href="./desktop.html">电脑默写与专注</a><button class="btn" data-start="wrong">错题专练 · 5 题一组（${wrongGroupIds(p.pool).length} 题待练）</button><button class="btn" data-start="random">随机练习</button></div>
  <details class="home-details"><summary>复习安排</summary><div class="sheet">${dailyForecastHTML(p)}<p>连续学习 ${r.streak} 天 · ${r.points} 光点 · LV.${r.level}</p><p class="note">“已学”表示做过；“巩固达标”表示最近答对且复习间隔已达 4 天，仍需继续按到期安排复习。考前巩固可以提前回忆，答对不会擅自推迟原到期日。待核题保留查阅，确认后再计分。</p></div></details></div>`;
 }
 function fmtMin(sec){ const m = Math.round(sec / 60); return m < 60 ? `${m} 分钟` : `${Math.floor(m / 60)} 小时 ${m % 60} 分钟`; }
@@ -2251,7 +2251,7 @@ function viewBank(){
   const scopeOpts = [["all",SCOPE_LABELS.all],["core",SCOPE_LABELS.core],["pending",SCOPE_LABELS.pending]].map(([v,t]) => `<option value="${v}" ${v === ui.sScope ? "selected" : ""}>${esc(t)}</option>`).join("");
   const subjectOpts = [["","全部科目"],...SCOPE_SUBJECTS].map(([v,t]) => `<option value="${v}" ${v === ui.sSubject ? "selected" : ""}>${esc(t)}</option>`).join("");
   const kindOpts = [["","全部题型"],["c","单选"],["m","多选"],["j","判断"],["f","填空"],["o","排序"]].map(([v, t]) => `<option value="${v}" ${v === ui.sKind ? "selected" : ""}>${t}</option>`).join("");
-  return `<header class="board"><div class="brand">题库<small>搜关键词，比如“第256条”“编挂”“党章”</small></div></header>
+  return `<header class="board"><div class="brand">题库<small>搜关键词，比如“第256条”“编挂”“党章”</small></div><a class="btn" href="./guide.html">易混速查</a></header>
   <div class="search">
     <input type="search" id="q-search" placeholder="搜索题目或答案" value="${esc(ui.search)}" autocomplete="off">
     <div class="filters"><select id="q-scope" aria-label="范围">${scopeOpts}</select><select id="q-subject" aria-label="科目">${subjectOpts}</select></div>

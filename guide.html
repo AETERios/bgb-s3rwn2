@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#265f50">
+  <meta name="description" content="拾光备考：机统表、机车分类、备用、周转图、汇报时间等易混考点对照。">
+  <title>易混速查 · 拾光</title>
+  <link rel="icon" href="./icon-192-v3.png">
+  <link rel="stylesheet" href="./guide.css">
+  <script src="./guide.js" defer></script>
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-header">
+      <a class="back" href="./" aria-label="返回拾光">‹ 拾光</a>
+      <nav aria-label="文档操作">
+        <a href="./易混考点分类速查.md" download>复习文档</a>
+        <button type="button" id="print-guide">打印</button>
+      </nav>
+    </header>
+    <h1>易混速查</h1>
+    <div class="tools">
+      <label class="search-label" for="guide-search">搜索考点</label>
+      <input id="guide-search" type="search" placeholder="机统7、短期备用、汇报时间…" autocomplete="off">
+      <div id="categories" class="categories" role="group" aria-label="考点分类"></div>
+    </div>
+    <p id="result-count" class="result-count" role="status" aria-live="polite">正在载入…</p>
+    <main id="topics" aria-busy="true"></main>
+    <noscript><p>请启用 JavaScript，或下载<a href="./易混考点分类速查.md">复习文档</a>。</p></noscript>
+    <footer id="updated"></footer>
+  </div>
+</body>
+</html>
