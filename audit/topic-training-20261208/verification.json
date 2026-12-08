@@ -1,0 +1,218 @@
+{
+  "at": "2026-12-08T10:19:08.147Z",
+  "checks": [
+    {
+      "name": "10个内嵌题库与解析数据逐字节不变",
+      "pass": true
+    },
+    {
+      "name": "新增及内嵌脚本语法有效",
+      "pass": true
+    },
+    {
+      "name": "37知识点均有专题且全部非空",
+      "pass": true
+    },
+    {
+      "name": "全部题号有效并保留原题型",
+      "pass": true
+    },
+    {
+      "name": "专题内部题号与完全重复原题只出现一次",
+      "pass": true
+    },
+    {
+      "name": "所有匹配题均入选或有完全相同原题代表",
+      "pass": true
+    },
+    {
+      "name": "训练不再限制8道示例且跨全部原始题库",
+      "pass": true
+    },
+    {
+      "name": "单选多选判断填空阅读排序六类均保留",
+      "pass": true
+    },
+    {
+      "name": "速查37专题均有专项训练入口",
+      "pass": true
+    },
+    {
+      "name": "机统专题显示完整22题数量",
+      "pass": true
+    },
+    {
+      "name": "暗色模式训练按钮文字使用深色",
+      "pass": true
+    },
+    {
+      "name": "知识点入口进入对应完整专题",
+      "pass": true
+    },
+    {
+      "name": "狭窄题库与范围不裁剪专题队列",
+      "pass": true
+    },
+    {
+      "name": "37专题实际训练队列完整且没有范围漏题",
+      "pass": true
+    },
+    {
+      "name": "单选按原答案即时判对",
+      "pass": true
+    },
+    {
+      "name": "答后刷新保留当前题与判定且不重复计数",
+      "pass": true
+    },
+    {
+      "name": "蒙对单独记入待巩固",
+      "pass": true
+    },
+    {
+      "name": "上一题回看不改变专题进度",
+      "pass": true
+    },
+    {
+      "name": "从回看返回当前题",
+      "pass": true
+    },
+    {
+      "name": "多选全部正确选项判对",
+      "pass": true
+    },
+    {
+      "name": "答对次数与已答题数均增加",
+      "pass": true
+    },
+    {
+      "name": "判断错误保留原答案并显示解析",
+      "pass": true
+    },
+    {
+      "name": "答错计数独立保存",
+      "pass": true
+    },
+    {
+      "name": "专题仍可键盘确认判断答案",
+      "pass": true
+    },
+    {
+      "name": "未提交填空刷新保留已输入内容",
+      "pass": true
+    },
+    {
+      "name": "填空使用原题及已有挖空正确判定",
+      "pass": true
+    },
+    {
+      "name": "排序题保持原始次序判定",
+      "pass": true
+    },
+    {
+      "name": "阅读题保留完整内容与自评",
+      "pass": true
+    },
+    {
+      "name": "各题型训练不改今日安排、学习记录、累计错次和挖空",
+      "pass": true
+    },
+    {
+      "name": "超过10题仍逐题推进且不插入中转站或重复题",
+      "pass": true
+    },
+    {
+      "name": "重新载入保留12题进度及对错数",
+      "pass": true
+    },
+    {
+      "name": "返回对应知识点并显示续练进度",
+      "pass": true
+    },
+    {
+      "name": "再次进入从第13题继续",
+      "pass": true
+    },
+    {
+      "name": "全部22题做完显示专题结果",
+      "pass": true
+    },
+    {
+      "name": "已完成专题刷新不自动重开",
+      "pass": true
+    },
+    {
+      "name": "再练一遍仅重置当前专题",
+      "pass": true
+    },
+    {
+      "name": "训练320px无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "训练390px无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "训练1280px无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "训练暗色模式仍可操作",
+      "pass": true
+    },
+    {
+      "name": "超过300题的专题在320px仍无溢出",
+      "pass": true
+    },
+    {
+      "name": "无效专题清楚提示且不生成随机题",
+      "pass": true
+    },
+    {
+      "name": "无效URL片段不影响速查使用",
+      "pass": true
+    },
+    {
+      "name": "可按完整专题题号查找知识点",
+      "pass": true
+    },
+    {
+      "name": "普通今日学习仍记录答题并推进",
+      "pass": true
+    },
+    {
+      "name": "专题载入失败有重试且不误开今日题",
+      "pass": true
+    },
+    {
+      "name": "重试可恢复正确专题",
+      "pass": true
+    },
+    {
+      "name": "无法保存时提醒且训练仍可继续",
+      "pass": true
+    },
+    {
+      "name": "训练清单异常不阻断已有速查",
+      "pass": true
+    },
+    {
+      "name": "缓存后离线可从知识点进入完整专题",
+      "pass": true
+    },
+    {
+      "name": "浏览器无运行错误",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "files": {
+    "index.html": "1ed42f80efe20ba5fbe75e49bfa63ec1bf7eb1a05c3092817d61cc33724177ec",
+    "guide.js": "6215a3e95fe88809a090b08a7a1359e4ca40ddfa59540ad5300d30678469b45e",
+    "guide.css": "1b9e8f6be99c40e92c3a9e073dbb33437c4499d24dcfa9f5dd4e2bd5ed9eab28",
+    "topic-practice.js": "0ddea643dec4c6436bef3afbea0fe638b9054dd49f190c523d8ab6a84db05775",
+    "topic-data.json": "a301dc9c709b886bc5779be102e38bdeb1513b6f5c4fe754258f5497dabbe4cd",
+    "sw.js": "ab8b9e771b9413f38df2c2778e959ec493a7d145d435cc20e244c27302707358"
+  }
+}
