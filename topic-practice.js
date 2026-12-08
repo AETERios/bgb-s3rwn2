@@ -25,7 +25,7 @@ const TopicTraining = (() => {
     if (s?.type !== "topic") return;
     if (card && !historyReview(s)) { readFills(card); s.topicCard = packStudyCard(card); }
     const value = read();
-    const keys = ["type","topicId","topicTitle","topicCategory","queue","pos","ans","ok","bad","unsure","combo","best","sec","segOk","segN","segSec","recent","results","pendingAnswer","topicCard"];
+    const keys = ["type","topicId","topicTitle","topicCategory","queue","pos","ans","ok","bad","unsure","reviewed","combo","best","sec","segOk","segN","segSec","recent","results","pendingAnswer","topicCard"];
     value.sessions[s.topicId] = Object.fromEntries(keys.filter(k => s[k] !== undefined).map(k => [k,s[k]]));
     value.sessions[s.topicId].u = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(value)); }
@@ -44,14 +44,15 @@ const TopicTraining = (() => {
     const results = {};
     for (const id of done) {
       const result = saved.results?.[id];
-      if (!Array.isArray(result) || ![0,1,2].includes(result[0]) || typeof result[1] !== "boolean") return null;
+      if (!Array.isArray(result) || !((result[0]===null && result[1]===null) || ([0,1,2].includes(result[0]) && typeof result[1] === "boolean"))) return null;
       results[id] = result;
     }
     const s = {...newSess([],"topic"), ...saved, queue:[...done,...tail].map(id => id+"|0"), pos:done.length, ans:done.length, results, topicTitle:t.title,topicCategory:t.category};
-    const grades = Object.values(results);
+    const grades = Object.entries(results).filter(([id,[g]]) => g!==null && !SourceExplanations.isConflict(id)).map(([,result])=>result);
     s.ok = grades.filter(([g,right]) => g===2 && right).length;
     s.unsure = grades.filter(([g,right]) => g===1 && right).length;
-    s.bad = s.ans - s.ok - s.unsure;
+    s.bad = grades.length - s.ok - s.unsure;
+    s.reviewed = s.ans - grades.length;
     const oldCurrent = qId(saved.queue[saved.pos] || "");
     if (qId(s.queue[s.pos] || "") !== oldCurrent) { delete s.pendingAnswer; delete s.topicCard; }
     else if (s.pendingAnswer) s.pendingAnswer.pos = s.pos;
@@ -83,7 +84,8 @@ const TopicTraining = (() => {
     tickTime();
     s.results[id] = [g,right];
     s.ans++; s.segN++;
-    if (right && g===2) { s.ok++; s.combo++; s.best=Math.max(s.best,s.combo); }
+    if (g===null) { s.reviewed=(s.reviewed||0)+1; }
+    else if (right && g===2) { s.ok++; s.combo++; s.best=Math.max(s.best,s.combo); }
     else { if (right && g===1) s.unsure++; else s.bad++; s.combo=0; }
     s.pos++; delete s.topicCard;
     save(s); ui.card=blankCard(); render(); window.scrollTo(0,0); focusFirstFill();
@@ -93,7 +95,7 @@ const TopicTraining = (() => {
     return `<div class="study-head"><div class="study-head-row"><button class="btn" data-end>返回专题</button><button class="btn" data-history-prev ${historyEntries(s).length?"":"disabled"}>上一题</button><div class="progress" role="progressbar" aria-label="专题训练进度" aria-valuemin="0" aria-valuenow="${done}" aria-valuemax="${total}"><i style="width:${done/total*100}%"></i></div><b class="num">${done} / ${total}</b></div></div><section class="sheet topic-training-status"><strong>${esc(s.topicTitle)}</strong></section>`;
   }
   function done(s) {
-    return `${header(s)}<section class="sheet done-card"><div class="celebrate"><span class="big">✓</span><strong>本专题已完成</strong><span class="num">共 ${s.ans} 题 · 答对 ${s.ok} · 待巩固 ${s.bad+s.unsure}</span></div><div class="row"><button class="btn primary" data-topic-restart="${esc(s.topicId)}">再练一遍</button><button class="btn" data-end>返回专题</button></div></section>`;
+    return `${header(s)}<section class="sheet done-card"><div class="celebrate"><span class="big">✓</span><strong>本专题已完成</strong><span class="num">共 ${s.ans} 题 · 答对 ${s.ok} · 待巩固 ${s.bad+s.unsure}${s.reviewed?` · 未评分 ${s.reviewed}`:""}</span></div><div class="row"><button class="btn primary" data-topic-restart="${esc(s.topicId)}">再练一遍</button><button class="btn" data-end>返回专题</button></div></section>`;
   }
   function exit() {
     const s=curSess();

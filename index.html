@@ -375,11 +375,12 @@ body.kb-open .study-head .study-head-count{display:none}
 <script id="seed-data" type="application/json">{"cfg":{"bank":"all","scope":"core","cap":0,"exam":"2026-11-27","heard":{},"rev":4,"start":"2026-11-08","u":0},"recs":{},"log":{},"sess":null}</script>
 <script src="./progress-sync.js?v=20261203-r57"></script>
 <script src="./topic-practice.js"></script>
+<script src="./source-explanations.js"></script>
 <script>
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261208-v10-r69";
+const APP_VERSION = "shiguang-unified-20261208-v10-r70";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -439,7 +440,7 @@ function questionScope(id){ return SCOPE.get(id) || {status:"pending", subjects:
 function operationsMaterial(q){ return q?.b === "S" && String(q.t || "").startsWith("运用资料·"); }
 function sourceMatches(id, bankKey = S.cfg.bank){ const q = QMAP.get(id); if(!q)return false; if(bankKey === "jidiao")return JM_IDS.has(id); if(q.sourceOnly)return false; if(bankKey === "operations")return operationsMaterial(q); if(bankKey === "key")return q.g !== "misc" && !operationsMaterial(q); if(bankKey === "misc")return q.g === "misc"; return true; }
 function needsClozeReview(q){ return !!q?.autoCloze?.pending && !(S.cfg.clozes?.[q.i]?.m?.length); }
-function practiceEligible(id, scope = studyScope(), bankKey = S.cfg.bank){ const q = QMAP.get(id); return !!q && !q.answerPending && !needsClozeReview(q) && (scope === "all" || questionScope(id).status === scope) && sourceMatches(id, bankKey); }
+function practiceEligible(id, scope = studyScope(), bankKey = S.cfg.bank){ const q = QMAP.get(id); return !!q && !SourceExplanations.isConflict(q) && !q.answerPending && !needsClozeReview(q) && (scope === "all" || questionScope(id).status === scope) && sourceMatches(id, bankKey); }
 function scopeTitle(id){ const e = questionScope(id); const subjects = e.subjects.map(s => SCOPE_SUBJECTS.get(s) || s).join("、"); return SCOPE_LABELS[e.status] + (subjects ? " · " + subjects : ""); }
 function referenceOnly(q){ return q.k === "v"; }
 function originalStem(q){ return q.k === "f" ? q.q.replace(/\{\{blank:(\d+)\}\}/g, (_,n) => (q.a || [])[+n-1] || "") : q.q; }
@@ -947,6 +948,7 @@ function nextNew(n, skip = new Set()){
   return shuffle(poolIds().filter(id=>!S.recs[id]&&!skip.has(id))).slice(0,n);
 }
 function grade(id,g){
+  if(SourceExplanations.isConflict(id))return;
   if(QMAP.get(id)?.answerPending || needsClozeReview(QMAP.get(id)))return;
   const t=today(), old=S.recs[id], isNew=!old;
   let [due,ivl,reps,lapses]=old||[t,0,0,0];
@@ -1043,44 +1045,34 @@ function judgmentExplanationHTML(q,e){
 }
 
 function objectiveExplanationHTML(q,c){
-  const entry = OBJECTIVE_EXPLANATIONS.get(q.i), right = new Set(q.k === "m" ? q.a : [q.a]);
-  const chosen = c.sel, active = new Set([...right,...chosen]);
-  const labels = indices => [...indices].sort((a,b)=>a-b).map(i=>LETTERS[i]).join("、");
-  const missing = [...right].filter(i=>!chosen.has(i)), extra = [...chosen].filter(i=>!right.has(i));
-  const verdict = c.historyUnknown ? "历史作答选项未保留，仅展示题库答案与解析。" : c.correct ? "本次选择与题库答案一致。" : (missing.length ? "漏选/未选本题应选项 "+labels(missing)+"。" : "")+(extra.length ? "选了本题不应选的 "+labels(extra)+"。" : "");
-  let out = '<section class="corr objective-explanation" data-objective-explanation><b>选项解析 · 为什么这样选</b><p>题库答案：'+esc(labels(right))+'。'+esc(verdict)+'</p>';
-  if(entry?.summary) out += '<p data-objective-summary>'+esc(entry.summary)+'</p>';
-  else if(/错误|不正确|不属于|不包括|不符合|不包含/.test(q.q)) out += '<p class="note">审题提示：题干含有否定表述。一个选项是否应选，与这句话本身是否正确，要分别判断。</p>';
-  const optionHTML = i => {
-    const detail = entry?.options?.find(o=>o.index===i), status = detail?.status || "pending";
-    const truthLabel = status === "conflict" ? " · 真伪有冲突" : detail?.statementTruth === true ? " · 题库认可该表述" : detail?.statementTruth === false ? " · 题库判该表述有误" : "";
-    const label = LETTERS[i]+' · '+(right.has(i)?"本题应选":"本题不应选")+(c.historyUnknown?"":chosen.has(i)?"（已选）":"（未选）")+truthLabel;
-    let card = '<div class="objective-option-explanation" data-objective-option="'+i+'" data-explanation-status="'+esc(status)+'"><b>'+esc(label)+'</b>';
-    if(["verified_web","verified_bank","bank_option_contrast","answer_reconstruction","bank_supported","answer_supported","false_without_correction","conflict"].includes(status)){
-      card += '<p>'+esc(detail.explanation)+'</p>';
-      if(detail.correctedText){
-        const slot=/\{\{blank(?::[^}]*)?\}\}|[（(]\s*[)）]|_{2,}/g,holes=[...q.q.matchAll(slot)];
-        const wrong=detail.comparisonText ?? (holes.length===1?q.q.replace(slot,()=>q.o[i]):q.o[i]);
-        card += '<div class="objective-quote" data-correction-text><strong>'+(status === "answer_reconstruction" ? "按本题答案复原（尚缺独立原文）：" : ["bank_supported","answer_supported"].includes(status) ? "完整表述：" : "正确说法对照：")+'</strong>'+correctionTextHTML(wrong,detail.correctedText)+'</div>';
-      }
-      if(detail.note)card+='<p class="note">'+esc(detail.note)+'</p>';
-    } else if(detail?.sources?.length){
-      card += '<p class="note">'+(detail.relation === "verbatim" ? "检索到与该项逐字对应的题库原文；仍需结合题意和原文适用条件判断。" : "检索到同名定义，供对照；尚不能单凭文字相似认定错误点。")+'</p>';
-      card += '<div class="objective-quote">'+esc(detail.sources[0].quote)+'</div>';
-    } else {
-      card += '<p class="note">'+(q.x ? "原题附有答案说明，见上方原文；该选项的独立订正依据仍待核对。" : "原题只给了答案，当前未找到该选项的可靠解析原文。错误原因待核对，暂不编造订正。")+'</p>';
+  if(SourceExplanations.get(q)) return SourceExplanations.html(q);
+  const entry=OBJECTIVE_EXPLANATIONS.get(q.i);
+  const boilerplate=/^(按本题给定答案|本题给定答案|该选项为本题|题库答案|本题应选|原题只给|原题附有|当前未找到|错误原因待核对|暂不编造)/;
+  const sources=[], seen=new Set();
+  const addSources=items=>(items||[]).forEach(source=>{
+    const key=JSON.stringify(source);if(!seen.has(key)){seen.add(key);sources.push(source);}
+  });
+  addSources(entry?.sources);
+  let content=entry?.summary&&!boilerplate.test(entry.summary)?`<p>${esc(entry.summary)}</p>`:"";
+  for(const detail of entry?.options||[]){
+    const explanation=detail.explanation&&!boilerplate.test(detail.explanation)?detail.explanation:"";
+    const corrected=detail.correctedText&&detail.statementTruth===false;
+    if(!explanation&&!corrected) continue;
+    content+=`<div class="objective-option-explanation"><b>${LETTERS[detail.index]}</b>${explanation?`<p>${esc(explanation)}</p>`:""}`;
+    if(corrected){
+      const slot=/\{\{blank(?::[^}]*)?\}\}|[（(]\s*[)）]|_{2,}/g,holes=[...q.q.matchAll(slot)];
+      const wrong=detail.comparisonText??(holes.length===1?q.q.replace(slot,()=>q.o[detail.index]):q.o[detail.index]);
+      content+=`<div class="objective-quote">${correctionTextHTML(wrong,detail.correctedText)}</div>`;
     }
-    card += (detail?.sources || []).map(judgmentSourceHTML).join("");
-    return card+'</div>';
-  };
-  out += [...active].sort((a,b)=>a-b).map(optionHTML).join("");
-  const rest = q.o.map((_,i)=>i).filter(i=>!active.has(i));
-  if(rest.length) out += '<details><summary>其他选项对照</summary>'+rest.map(optionHTML).join("")+'</details>';
-  out += (entry?.sources || []).map(judgmentSourceHTML).join("");
-  return out+'</section>';
+    content+='</div>';addSources(detail.sources);
+  }
+  const title=content?"解析":"解析待补充";
+  if(!content) content="<p>已保留题库答案，具体依据尚待核实。</p>";
+  const evidence=sources.length?'<details><summary>查看依据</summary>'+sources.map(judgmentSourceHTML).join("")+'</details>':"";
+  return '<section class="corr objective-explanation" data-objective-explanation><b>'+title+'</b>'+content+evidence+'</section>';
 }
-
 function corrHTML(q){
+  if(SourceExplanations.get(q))return SourceExplanations.html(q);
   const supplement = JUDGMENT_EXPLANATIONS.get(q.i);
   if(supplement && supplement.status !== "existing_verified") return judgmentExplanationHTML(q,supplement);
   const trusted = CORRECTIONS.get(q.i);
@@ -1662,6 +1654,7 @@ function packStudyCard(c){return JSON.stringify({...c,bank:null,pool:c.orderFor?
 function unpackStudyCard(text){try{return JSON.parse(text,(_,v)=>v&&Array.isArray(v.$set)?new Set(v.$set):v);}catch{return null;}}
 function pendingStudyResult(s){const p=s?.pendingAnswer;return p&&p.pos===s.pos&&p.id===qId(s.queue[s.pos]||'')?p:null;}
 function commitStudyResult(s,id,flag,g,right){
+  if(SourceExplanations.isConflict(id))return;
   if(s.type === "topic"){
     s.pendingAnswer={...pendingStudyResult(s),id,pos:s.pos,g,right};TopicTraining.save(s);return;
   }
@@ -1714,6 +1707,11 @@ function answer(g, correct){
   saveHistoryCard(s);
   const e = s.queue[s.pos], id = qId(e), flag = qFlag(e);
   const right = correct == null ? g > 0 : !!correct;
+  if(SourceExplanations.isConflict(id)){
+    delete s.pendingAnswer;
+    if(s.type === "topic")TopicTraining.advance(s,id,null,null);
+    return;
+  }
   commitStudyResult(s,id,flag,g,right);
   delete s.pendingAnswer;
   if(s.type === "topic"){ TopicTraining.advance(s,id,g,right); return; }
@@ -1952,7 +1950,7 @@ function learningCardHTML(q){
     if(q.x)out+=`<div class="answer">${esc(q.x)}</div>`;
   }else if(q.k==="j"){
     out+=`<div class="verdict ${q.a?"ok":"bad"}">原判断题：这句话是${q.a?"正确":"错误"}的</div><div class="stem">${esc(q.q)}</div>`;
-    out+=q.a?(q.x?`<div class="answer">${esc(q.x)}</div>`:""):corrHTML(q);
+    out+=SourceExplanations.get(q)?SourceExplanations.html(q):q.a?(q.x?`<div class="answer">${esc(q.x)}</div>`:""):corrHTML(q);
   }else if(q.k==="o"){
     out+=`<div class="stem">${esc(q.q)}</div><ol class="answer">${(q.o||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`;
   }else{
@@ -1961,6 +1959,7 @@ function learningCardHTML(q){
     const text=q.k==="f"?clozeData(q).text:(q.x||originalStem(q));
     out+=`<div class="answer learn-fulltext">${esc(text)}</div>`;
   }
+  if(q.k!=="j" && SourceExplanations.get(q))out+=SourceExplanations.html(q);
   out+=memoryHTML(q);
   return out+`<button class="btn primary learn-test" data-learn-test>遮住答案，开始回忆</button>`;
 }
@@ -1981,6 +1980,11 @@ function viewStudy(review=null){
   const afterObjective = ok => ok
     ? `<div class="row"><button class="btn primary" data-next="2" data-ok="1">下一题</button><button class="btn" data-next="1" data-ok="1" style="flex:0 0 auto">蒙对的</button></div>`
     : `<button class="btn primary" data-next="0" data-ok="0">下一题</button>`;
+  if(SourceExplanations.isConflict(q)){
+    const options=(q.o||[]).map((o,i)=>`<div class="learn-option"><b>${LETTERS[i]}.</b> ${esc(o)}</div>`).join("");
+    const next=review?"":`<button class="btn primary" data-source-next>下一题</button>`;
+    return `${topbar(s)}<article class="sheet card">${chip}<div class="stem">${esc(q.q)}</div>${options}${SourceExplanations.html(q)}${next}${feedbackHTML(q)}</article>`;
+  }
   if(s.type !== "topic" && shouldLearn(q,flag,c)){
     return `${topbar(s)}<article class="sheet card">${chip}${learningCardHTML(q)}${feedbackHTML(q)}</article>`;
   }
@@ -1997,7 +2001,7 @@ function viewStudy(review=null){
     if(multi && !c.answered) body += `<button class="btn primary" data-confirm ${c.sel.size ? "" : "disabled"}>确认答案</button>`;
     if(c.answered){
       body += `<div class="verdict ${c.correct ? "ok" : "bad"}"><span class="lamp ${c.correct ? "green" : "red"}"></span>${c.correct ? "回答正确" : "回答错误，正确答案是 " + [...right].sort((a, b) => a - b).map(i => LETTERS[i]).join("")}</div>`;
-      if(q.x) body += `<div class="answer">${esc(q.x)}</div>`;
+      if(q.x && !SourceExplanations.get(q)) body += `<div class="answer">${esc(q.x)}</div>`;
       body += objectiveExplanationHTML(q,c);
       body += afterObjective(c.correct);
     }
@@ -2008,7 +2012,8 @@ function viewStudy(review=null){
     } else {
       body += `<div class="verdict ${c.correct ? "ok" : "bad"}"><span class="lamp ${c.correct ? "green" : "red"}"></span>${c.correct ? "回答正确" : "回答错误"}：这句话是${q.a ? "正确" : "错误"}的</div>`;
       if(c.praise) body += `<div class="praise ${c.praise.bad ? "bad" : ""}">✦ ${esc(c.praise.text)}</div>`;
-      if(q.a === 0) body += corrHTML(q);
+      if(SourceExplanations.get(q))body+=SourceExplanations.html(q);
+      else if(q.a === 0) body += corrHTML(q);
       else if(q.x) body += `<div class="answer">${esc(q.x)}</div>`;
       body += afterObjective(c.correct);
     }
@@ -2050,12 +2055,14 @@ function viewStudy(review=null){
       } else if(c.allOk || c.override){
         body += `<div class="verdict ok"><span class="lamp green"></span>${c.override ? "按你的意思算对" : (c.shown.length > 1 ? "全部填对" : "填对了")}</div>`;
         if(c.praise) body += `<div class="praise">✦ ${esc(c.praise.text)}</div>`;
+        body += SourceExplanations.html(q);
         body += `<div class="grades two"><button class="grade g1" data-next="1" data-ok="1">有点不熟<small>按间隔再练</small></button><button class="grade g2" data-next="2" data-ok="1">会了</button></div>`;
       } else {
         const wrong = c.shown.filter(i => !c.res[i]).length;
         const touched = c.vals.some(v => String(v || "").trim());
         body += `<div class="verdict bad"><span class="lamp red"></span>${touched ? `有 ${wrong} 个空不对，绿色是正确答案` : "正确答案已经填上，先记一遍"}</div>`;
         if(c.praise) body += `<div class="praise bad">✦ ${esc(c.praise.text)}</div>`;
+        body += SourceExplanations.html(q);
         body += `<button class="btn primary" data-next="0" data-ok="0">下一题（稍后按间隔再考）</button>`;
         if(touched) body += `<button class="btn ghost" data-override>我写的意思对，算对</button>`;
       }
@@ -2457,6 +2464,10 @@ app.addEventListener("click", e => {
   const s = ui.studying ? curSess() : null;
   if(s && s.pos < s.queue.length && qId(s.queue[s.pos]) !== "@station"){
     const q = studyQuestion(QMAP.get(qId(s.queue[s.pos]))), c = ui.card;
+    if(SourceExplanations.isConflict(q)){
+      if(t.hasAttribute("data-source-next"))answer(null,null);
+      return;
+    }
     if(t.hasAttribute("data-learn-open")){c.learning=true;c.edit=null;render();return;}
     if(t.hasAttribute("data-learn-test")){ui.card={...blankCard(),learnReady:true};ui.memoryEditId=null;render();focusFirstFill();return;}
     if(t.hasAttribute("data-memory-edit")){ui.memoryEditId=q.i;render();return;}
@@ -2624,6 +2635,10 @@ document.addEventListener("keydown", e => {
   const id = qId(s.queue[s.pos]);
   if(id === "@station") return;
   const q = studyQuestion(QMAP.get(id));
+  if(SourceExplanations.isConflict(q)){
+    if(e.key === "Enter"){e.preventDefault();document.querySelector("[data-source-next]")?.click();}
+    return;
+  }
   if(!q || !["c", "m", "j"].includes(q.k)) return;
   const selector = q.k === "j" ? "[data-judge]" : "[data-opt]";
   const options = [...app.querySelectorAll(selector)];
