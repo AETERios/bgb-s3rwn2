@@ -32,6 +32,21 @@
       ]
     },
     {
+      "id": "jibao",
+      "title": "机报表：编号对应什么",
+      "category": "class",
+      "ids": [
+        "U-X-S0604",
+        "U-X-S0605",
+        "U-X-F0385",
+        "U-N-S0017",
+        "U-N-S0018",
+        "U-N-S0290",
+        "U-N-S0314",
+        "U-N-S0393"
+      ]
+    },
+    {
       "id": "three-axes",
       "title": "配属、支配、运用：三种分类",
       "category": "class",

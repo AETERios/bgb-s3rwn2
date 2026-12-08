@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "name": "33个机报表号和名称与PDF表格逐项相符",
+      "pass": true
+    },
+    {
+      "name": "来源定位第36条PDF24至25页",
+      "pass": true
+    },
+    {
+      "name": "保留不连续表号及字母后缀",
+      "pass": true
+    },
+    {
+      "name": "复习文档包含全部33项对照",
+      "pass": true
+    },
+    {
+      "name": "guide-data.json原有37专题内容及题序不变",
+      "pass": true
+    },
+    {
+      "name": "topic-data.json原有37专题内容及题序不变",
+      "pass": true
+    },
+    {
+      "name": "8道机报及机统对照原题全部纳入",
+      "pass": true
+    }
+  ],
+  "source": {
+    "file": "audit\\pending-source-review-20261202\\statistics-2020.pdf",
+    "sha256": "53ad04c69b7fbb55b9ec7a85bf1d8ca379ae5aed40084712cb9a5b604b9ca65f",
+    "edition": "2020 · 铁发改〔2020〕203号",
+    "pdfPages": [
+      24,
+      25
+    ],
+    "rows": 33
+  },
+  "note": "U-X-F0385原题称机报9为机车检修成绩报表；本表按2020版名称列示，原题与答案保持原样。"
+}

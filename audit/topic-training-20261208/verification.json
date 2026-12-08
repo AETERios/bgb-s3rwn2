@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T10:19:08.147Z",
+  "at": "2026-12-08T11:01:02.306Z",
   "checks": [
     {
       "name": "10个内嵌题库与解析数据逐字节不变",
@@ -10,7 +10,7 @@
       "pass": true
     },
     {
-      "name": "37知识点均有专题且全部非空",
+      "name": "38知识点均有专题且全部非空",
       "pass": true
     },
     {
@@ -34,7 +34,11 @@
       "pass": true
     },
     {
-      "name": "速查37专题均有专项训练入口",
+      "name": "速查38专题均有专项训练入口",
+      "pass": true
+    },
+    {
+      "name": "新增机报专题显示8道专项训练",
       "pass": true
     },
     {
@@ -54,7 +58,7 @@
       "pass": true
     },
     {
-      "name": "37专题实际训练队列完整且没有范围漏题",
+      "name": "38专题实际训练队列完整且没有范围漏题",
       "pass": true
     },
     {
@@ -208,11 +212,13 @@
   ],
   "errors": [],
   "files": {
-    "index.html": "1ed42f80efe20ba5fbe75e49bfa63ec1bf7eb1a05c3092817d61cc33724177ec",
+    "index.html": "87df0911f8f3eb051383b111f9c75073d8318c5da1ea711d5a3aeb7c337ada66",
     "guide.js": "6215a3e95fe88809a090b08a7a1359e4ca40ddfa59540ad5300d30678469b45e",
     "guide.css": "1b9e8f6be99c40e92c3a9e073dbb33437c4499d24dcfa9f5dd4e2bd5ed9eab28",
+    "guide-data.json": "09d3a30bc6b85142110306024ab8e39906c225ae21206d825337a8a432eece71",
+    "易混考点分类速查.md": "26303c028970e155adcded6d3dbfeb6361bec374489878d638434bcb50325b9f",
     "topic-practice.js": "0ddea643dec4c6436bef3afbea0fe638b9054dd49f190c523d8ab6a84db05775",
-    "topic-data.json": "a301dc9c709b886bc5779be102e38bdeb1513b6f5c4fe754258f5497dabbe4cd",
-    "sw.js": "ab8b9e771b9413f38df2c2778e959ec493a7d145d435cc20e244c27302707358"
+    "topic-data.json": "48b232ef0fd0d669d566b03887870985692dbbed76f227bd51e551e15ca38d1c",
+    "sw.js": "7c697a9460b3995f732141891f446e80c797e9677e73a4d2a89c44de008f0d64"
   }
 }

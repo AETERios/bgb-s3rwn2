@@ -14,6 +14,7 @@ qmap = {q['i']: q for q in bank}
 # Match the actual question and options, not an entire explanatory article in x.
 # Fill-in answers restore words hidden by {{blank:N}} before classification.
 rules = {
+ 'jibao': r'机报\s*[-—－]?\s*[0-9]|机车运用检修状况报表|分机型机车台日报表|机车运用效率报表|机车能源消耗报表|机车型号工作成绩综合报表|机车修竣定检走行公里报表',
  'jitong': r'机统[一二三四五六七八九十0-9]|机务本段运转日志|机车检修走行公里统计簿|站段分界点日志|非图定客运机车运行登记簿|机车临修登记票|机车检修登记簿|机车段修竣工交验单',
  'three-axes': r'配属机车|支配机车|非运用机车|机车.*(?:配属关系|支配关系|工作状态)',
  'control': r'长期备用|长备|非支配|封存',
