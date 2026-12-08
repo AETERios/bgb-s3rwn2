@@ -2,11 +2,12 @@
 const SourceExplanations = (() => {
   "use strict";
   const data = /* REVIEW_DATA */;
-  const get = q => data.entries[typeof q === "string" ? q : q?.i] || null;
+  const get = q => data.entries[typeof q === "string" ? q : q?.i] || BankExplanations.get(q);
   const isConflict = q => get(q)?.status === "conflict";
-  function html(q) {
+  function html(q, displayOptions = {}) {
     const e = get(q);
     if (!e) return "";
+    if (!data.entries[q.i]) return BankExplanations.html(q, displayOptions);
     const conflict = e.status === "conflict";
     const title = conflict ? "答案有冲突 · 暂不评分" : e.status === "pending" ? "错因待核实" : "解析";
     const options = e.options ? `<div class="source-option-reasons">${e.options.map((reason, i) => `<p><b>${String.fromCharCode(65 + i)}</b> ${esc(reason)}</p>`).join("")}</div>` : "";

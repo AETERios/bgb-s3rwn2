@@ -1,0 +1,178 @@
+{
+  "checks": [
+    {
+      "name": "10个原始数据块逐字节保持不变",
+      "pass": true
+    },
+    {
+      "name": "全部修改脚本语法有效",
+      "pass": true
+    },
+    {
+      "name": "全库清单包含13391原题及77补充原题",
+      "pass": true
+    },
+    {
+      "name": "每个引用均可解析",
+      "pass": true
+    },
+    {
+      "name": "近似检索结果未直接升级为核实答案",
+      "pass": true
+    },
+    {
+      "name": "实际页面已加载全库解析",
+      "pass": true
+    },
+    {
+      "name": "13468题逐题均有且仅有一个解析容器",
+      "pass": true
+    },
+    {
+      "name": "全库渲染不修改学习记录及配置",
+      "pass": true
+    },
+    {
+      "name": "学习卡完整原文不在解析中重复",
+      "pass": true
+    },
+    {
+      "name": "j2-0270呈现具体错误差异且只出现一次",
+      "pass": true
+    },
+    {
+      "name": "j2-0294呈现具体错误差异且只出现一次",
+      "pass": true
+    },
+    {
+      "name": "dv-0056呈现具体错误差异且只出现一次",
+      "pass": true
+    },
+    {
+      "name": "dv-0072呈现具体错误差异且只出现一次",
+      "pass": true
+    },
+    {
+      "name": "U-W-M0002显示分类或职责条文而非选项套话",
+      "pass": true
+    },
+    {
+      "name": "U-W-M0001显示分类或职责条文而非选项套话",
+      "pass": true
+    },
+    {
+      "name": "U-W-S0002显示分类或职责条文而非选项套话",
+      "pass": true
+    },
+    {
+      "name": "U-X-M0001显示分类或职责条文而非选项套话",
+      "pass": true
+    },
+    {
+      "name": "U-X-M0073显示分类或职责条文而非选项套话",
+      "pass": true
+    },
+    {
+      "name": "E-D0101显示分类或职责条文而非选项套话",
+      "pass": true
+    },
+    {
+      "name": "j1-1306冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j1-1322冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j1-1602冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j1-1605冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j1-1685冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j1-1688冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j1-1728冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j1-1730冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "j2-0312冲突不评分且普通出题池排除",
+      "pass": true
+    },
+    {
+      "name": "新增冲突题可以键盘继续且不记错",
+      "pass": true
+    },
+    {
+      "name": "保留114题逐题核对的解释",
+      "pass": true
+    },
+    {
+      "name": "离线重开仍可加载新解析",
+      "pass": true
+    },
+    {
+      "name": "浏览器无运行错误",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "coverage": {
+    "questions": 13468,
+    "original": 13391,
+    "extra": 77,
+    "coverage": {
+      "bank_supported": 11286,
+      "source_matched": 1634,
+      "pending": 420,
+      "curated": 114,
+      "disputed": 1,
+      "conflict": 9,
+      "verified_correction": 4
+    },
+    "objectiveDetail": {
+      "answer_fact": 2480,
+      "source_clause": 1490,
+      "specific_reason": 349,
+      "unresolved": 113,
+      "bank_clause": 363
+    },
+    "sourceMatchedQuestions": 1642,
+    "sourceMatches": 1773,
+    "exactConflictGroups": [
+      [
+        "j1-1306",
+        "j1-1322"
+      ],
+      [
+        "j1-1602",
+        "j1-1605"
+      ],
+      [
+        "j1-1685",
+        "j1-1688"
+      ],
+      [
+        "j1-1728",
+        "j1-1730"
+      ]
+    ],
+    "unresolved": 420,
+    "objectiveFollowup": 2593,
+    "sourceDocuments": 20,
+    "sources": 6711
+  }
+}

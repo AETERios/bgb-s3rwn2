@@ -375,12 +375,13 @@ body.kb-open .study-head .study-head-count{display:none}
 <script id="seed-data" type="application/json">{"cfg":{"bank":"all","scope":"core","cap":0,"exam":"2026-11-27","heard":{},"rev":4,"start":"2026-11-08","u":0},"recs":{},"log":{},"sess":null}</script>
 <script src="./progress-sync.js?v=20261203-r57"></script>
 <script src="./topic-practice.js"></script>
+<script src="./bank-explanations.js"></script>
 <script src="./source-explanations.js"></script>
 <script>
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261208-v10-r70";
+const APP_VERSION = "shiguang-unified-20261209-v10-r71";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -1947,7 +1948,7 @@ function learningCardHTML(q){
     const right=new Set(q.k==="m"?q.a:[q.a]);
     out+=`<div class="stem">${esc(q.q)}</div><div class="note">${q.k==="m"?"多选题":"单选题"}</div>`;
     out+=(q.o||[]).map((v,i)=>`<div class="learn-option ${right.has(i)?"right":""}"><b>${LETTERS[i]}.</b> ${esc(v)}<small>${right.has(i)?"✓ 正确选项":"非正确选项"}</small></div>`).join("");
-    if(q.x)out+=`<div class="answer">${esc(q.x)}</div>`;
+    if(q.x && !SourceExplanations.get(q))out+=`<div class="answer">${esc(q.x)}</div>`;
   }else if(q.k==="j"){
     out+=`<div class="verdict ${q.a?"ok":"bad"}">原判断题：这句话是${q.a?"正确":"错误"}的</div><div class="stem">${esc(q.q)}</div>`;
     out+=SourceExplanations.get(q)?SourceExplanations.html(q):q.a?(q.x?`<div class="answer">${esc(q.x)}</div>`:""):corrHTML(q);
@@ -1959,7 +1960,7 @@ function learningCardHTML(q){
     const text=q.k==="f"?clozeData(q).text:(q.x||originalStem(q));
     out+=`<div class="answer learn-fulltext">${esc(text)}</div>`;
   }
-  if(q.k!=="j" && SourceExplanations.get(q))out+=SourceExplanations.html(q);
+  if(q.k!=="j" && SourceExplanations.get(q))out+=SourceExplanations.html(q,{shownText:q.k==="f"?clozeData(q).text:q.k==="r"?(q.x||originalStem(q)):""});
   out+=memoryHTML(q);
   return out+`<button class="btn primary learn-test" data-learn-test>遮住答案，开始回忆</button>`;
 }
@@ -2055,14 +2056,14 @@ function viewStudy(review=null){
       } else if(c.allOk || c.override){
         body += `<div class="verdict ok"><span class="lamp green"></span>${c.override ? "按你的意思算对" : (c.shown.length > 1 ? "全部填对" : "填对了")}</div>`;
         if(c.praise) body += `<div class="praise">✦ ${esc(c.praise.text)}</div>`;
-        body += SourceExplanations.html(q);
+        body += SourceExplanations.html(q,{shownText:c.data.text});
         body += `<div class="grades two"><button class="grade g1" data-next="1" data-ok="1">有点不熟<small>按间隔再练</small></button><button class="grade g2" data-next="2" data-ok="1">会了</button></div>`;
       } else {
         const wrong = c.shown.filter(i => !c.res[i]).length;
         const touched = c.vals.some(v => String(v || "").trim());
         body += `<div class="verdict bad"><span class="lamp red"></span>${touched ? `有 ${wrong} 个空不对，绿色是正确答案` : "正确答案已经填上，先记一遍"}</div>`;
         if(c.praise) body += `<div class="praise bad">✦ ${esc(c.praise.text)}</div>`;
-        body += SourceExplanations.html(q);
+        body += SourceExplanations.html(q,{shownText:c.data.text});
         body += `<button class="btn primary" data-next="0" data-ok="0">下一题（稍后按间隔再考）</button>`;
         if(touched) body += `<button class="btn ghost" data-override>我写的意思对，算对</button>`;
       }
@@ -2726,6 +2727,7 @@ async function boot(){
     document.getElementById("boot").innerHTML = `<div class="sheet empty">题库没有载入成功（${esc(e.message)}）。请检查网络后刷新页面。</div>`;
     return;
   }
+  await BankExplanations.load();
   render();
   const topicId = new URLSearchParams(location.search).get("topic");
   if(topicId)await TopicTraining.open(topicId);

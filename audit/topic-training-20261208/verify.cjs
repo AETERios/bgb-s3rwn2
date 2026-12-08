@@ -169,7 +169,7 @@ async function run(){
   offline.on('pageerror',e=>errors.push(e.message));
   await offline.goto(base+'/guide.html');await offline.waitForSelector('[data-topic-start]',{state:'attached'});
   await offline.evaluate(async()=>{await navigator.serviceWorker.ready;await Promise.all(['guide.html','guide.css','guide.js','guide-data.json','topic-data.json','topic-practice.js','index.html'].map(x=>fetch('./'+x)));});
-  await offline.waitForFunction(async()=>{const c=await caches.open('jdbg-app-shiguang-unified-20261208-v10-r70');return !!await c.match('./topic-data.json')&&!!await c.match('./topic-practice.js')&&!!await c.match('./index.html');});
+  await offline.waitForFunction(async()=>{const c=await caches.open('jdbg-app-shiguang-unified-20261209-v10-r71');return !!await c.match('./topic-data.json')&&!!await c.match('./topic-practice.js')&&!!await c.match('./index.html');});
   await offlineContext.setOffline(true);await offline.reload();await offline.waitForSelector('[data-topic-start]',{state:'attached'});
   await offline.locator('#jitong > summary').click();await offline.locator('#jitong [data-topic-start]').click();await offline.waitForFunction(()=>window.__BGB_TEST__&&ui.studying&&curSess()?.topicId==='jitong');
   check('缓存后离线可从知识点进入完整专题',await offline.evaluate(()=>curSess().queue.length===22));

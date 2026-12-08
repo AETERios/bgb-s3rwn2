@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T18:34:43.838Z",
+  "at": "2026-12-08T19:54:30.251Z",
   "checks": [
     {
       "name": "10个内嵌题库与解析数据逐字节不变",
@@ -212,13 +212,13 @@
   ],
   "errors": [],
   "files": {
-    "index.html": "06d21ea48bec7b0b847eacff53920b1bd2eaf923097985074b9c7e38bbe7d9f1",
+    "index.html": "27ef2f0d427fd16dce896fe264919c060b78570647bacf01e9512c054bfc7c20",
     "guide.js": "6215a3e95fe88809a090b08a7a1359e4ca40ddfa59540ad5300d30678469b45e",
     "guide.css": "1b9e8f6be99c40e92c3a9e073dbb33437c4499d24dcfa9f5dd4e2bd5ed9eab28",
     "guide-data.json": "9b9aa293aed56323e641ac0d19c0a253c5519990628b5e18f833bc6b49ffa1fe",
     "易混考点分类速查.md": "96ea54f6b82a91c1b2c14a5dbaa973ed74f6274f8219b8cb2be4108015e552bd",
     "topic-practice.js": "2cb148d61a8373696ec0d0d1b9051bd9c31c9fc2c155ee2c10c1e1bb0fb5906d",
     "topic-data.json": "48b232ef0fd0d669d566b03887870985692dbbed76f227bd51e551e15ca38d1c",
-    "sw.js": "5da6b19d39427275397e8c5a65c77a8919c2b8682361cf018c366035e697c6ae"
+    "sw.js": "a07538059d5ac754222966114adaf174e3a5d5340a15e5384eb9ae04e1364375"
   }
 }
