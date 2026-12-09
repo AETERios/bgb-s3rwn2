@@ -1,0 +1,130 @@
+{
+  "at": "2026-12-09T03:41:15.955Z",
+  "checks": [
+    {
+      "name": "10个内嵌数据块逐字节保留",
+      "pass": true
+    },
+    {
+      "name": "原有38个速查知识点内容完整保留",
+      "pass": true
+    },
+    {
+      "name": "原有38个专题训练题目与顺序完整保留",
+      "pass": true
+    },
+    {
+      "name": "只新增一个事故分类",
+      "pass": true
+    },
+    {
+      "name": "新增10个事故知识点及对应非空训练",
+      "pass": true
+    },
+    {
+      "name": "事故专题共覆盖332道相关题",
+      "pass": true
+    },
+    {
+      "name": "22道题兼属既有专题，新增独立题310道",
+      "pass": true
+    },
+    {
+      "name": "复习文档原有章节及文末备注保留",
+      "pass": true
+    },
+    {
+      "name": "复习文档包含全部新增事故知识点",
+      "pass": true
+    },
+    {
+      "name": "C类项目完整连续且逐项对应独立原文",
+      "pass": true
+    },
+    {
+      "name": "D类项目完整连续且逐项对应独立原文",
+      "pass": true
+    },
+    {
+      "name": "事故来源明确标注所引2007版本",
+      "pass": true
+    },
+    {
+      "name": "全部来源页码均有效",
+      "pass": true
+    },
+    {
+      "name": "人数分级保留特别重大到一般B五档及边界",
+      "pass": true
+    },
+    {
+      "name": "A/B后果指标保留事故类型前提",
+      "pass": true
+    },
+    {
+      "name": "C/D易混点区分列车、调车及挤道岔",
+      "pass": true
+    },
+    {
+      "name": "来源资料不进入产品训练数据",
+      "pass": true
+    },
+    {
+      "name": "事故分类入口仅显示10个新增知识点",
+      "pass": true
+    },
+    {
+      "name": "事故筛选按钮为选中状态",
+      "pass": true
+    },
+    {
+      "name": "手机直接显示已选事故分类，无需横向寻找",
+      "pass": true
+    },
+    {
+      "name": "事故等级训练入口显示完整213题",
+      "pass": true
+    },
+    {
+      "name": "依据默认收起",
+      "pass": true
+    },
+    {
+      "name": "320px事故分类无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px事故分类无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "768px事故分类无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "事故分类可检索挤道岔并找到C/D对照及D类",
+      "pass": true
+    },
+    {
+      "name": "C类入口实际载入本专题全部49题",
+      "pass": true
+    },
+    {
+      "name": "事故训练手机无横向溢出",
+      "pass": true
+    },
+    {
+      "name": "浏览器无运行错误",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "files": {
+    "index.html": "656c855094b8c8391b979662ef23d2c22db5a0006eeae15aa1860cc3ccd0d031",
+    "sw.js": "162c928f34449fb023ff6a5e453b6cc5e1749d31fd4612d268a52d11596411f9",
+    "guide.js": "5226888878a2f337d4715af2f99498b2e9fd7a6e3ff44cae41977ff315fe3eda",
+    "guide-data.json": "298cb63f1eba41b686f5eb4def13605cb500250c69280dbf9434a402c3b12034",
+    "topic-data.json": "fd52cfe0c6d7371e15a19a37e6541037e3c6a5ea5b2beccefc1906a288ee1083",
+    "易混考点分类速查.md": "d6a1909a2913df18a19632e9e157e5ed79d81492fbeb07273be793eccd3172f6"
+  }
+}

@@ -47,6 +47,8 @@
     const found = data.topics.filter(t => query.every(p => t.blob.includes(p)));
     const shown = found.filter(t => category === "all" || t.category === category);
     filters.innerHTML = [{id:"all", title:"全部"}, ...data.categories].map(c => `<button type="button" data-category="${c.id}" aria-pressed="${category === c.id}">${escape(c.title)}</button>`).join("");
+    const selected = filters.querySelector('[aria-pressed="true"]');
+    if (selected) filters.scrollLeft = selected.offsetLeft - filters.firstElementChild.offsetLeft;
     count.textContent = `${shown.length} 个专题`;
     main.innerHTML = data.categories.map(c => {
       const list = shown.filter(t => t.category === c.id);

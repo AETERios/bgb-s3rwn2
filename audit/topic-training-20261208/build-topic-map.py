@@ -9,6 +9,8 @@ def embedded(name):
     return json.loads(re.search(r'<script\b[^>]*id=["\x27]' + re.escape(name) + r'["\x27][^>]*>(.*?)</script>', html, re.S)[1])
 bank = embedded('bank-data')['q'] + embedded('jidiao-merged-data')['extra']
 guide = json.loads((ROOT / 'guide-data.json').read_text(encoding='utf-8'))
+previous_path = ROOT / 'topic-data.json'
+previous = {t['id']: t['ids'] for t in json.loads(previous_path.read_text(encoding='utf-8'))['topics']} if previous_path.exists() else {}
 qmap = {q['i']: q for q in bank}
 
 # Match the actual question and options, not an entire explanatory article in x.
@@ -53,6 +55,8 @@ rules = {
  'signal-distance': r'显示距离|高柱出站|矮型出站|信号.*(?:1000m|800m|400m|200m|1000米|800米|400米|200米)',
  'parking': r'警冲标|超过.*6.*(?:‰|千分)',
 }
+accident_memberships = json.loads((ROOT / 'audit/accident-guide-20261209/memberships.json').read_text(encoding='utf-8'))
+rules.update({id: r'(?!)' for id in accident_memberships})
 assert set(rules) == {t['id'] for t in guide['topics']}
 def norm(text):
     return re.sub(r'\s+', '', unicodedata.normalize('NFKC', str(text)))
@@ -69,7 +73,10 @@ topics, coverage = [], []
 for t in guide['topics']:
     regex = re.compile(rules[t['id']], re.I | re.S)
     seeds = [x['id'] for x in t['related']]
-    matched = list(dict.fromkeys(seeds + [q['i'] for q in originals if regex.search(texts[q['i']])]))
+    matched = list(dict.fromkeys(seeds + accident_memberships.get(t['id'], []) + [q['i'] for q in originals if regex.search(texts[q['i']])]))
+    # Keep existing question positions stable so saved topic progress remains valid.
+    matched_set = set(matched)
+    matched = list(dict.fromkeys([id for id in previous.get(t['id'], []) if id in matched_set] + matched))
     ids, seen, aliases = [], {}, {}
     for id in matched:
         q = qmap[id]
@@ -84,7 +91,7 @@ for t in guide['topics']:
     topics.append({'id': t['id'], 'title': t['title'], 'category': t['category'], 'ids': ids})
     coverage.append({'id': t['id'], 'rule': rules[t['id']], 'matched': matched, 'ids': ids, 'duplicates': aliases,
                      'banks': sorted({qmap[id]['b'] for id in matched})})
-payload = {'v': 1, 'updated': '2026-12-08', 'topics': topics}
+payload = {'v': 1, 'updated': guide['updated'], 'topics': topics}
 (ROOT / 'topic-data.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 (AUDIT / 'coverage.json').write_text(json.dumps({'originalQuestions': len(originals), 'topics': coverage}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 baseline = {'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),

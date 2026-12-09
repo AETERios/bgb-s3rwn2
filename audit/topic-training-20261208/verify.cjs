@@ -23,7 +23,7 @@ async function run(){
   const qmap=new Map(questions.map(q=>[q.i,q]));
   const normalized=s=>String(s).normalize('NFKC').replace(/\s+/g,'');
   const fingerprint=q=>JSON.stringify([q.k,normalized(q.q),(q.o||[]).map(normalized),q.a]);
-  check('38知识点均有专题且全部非空',manifest.topics.length===38&&guide.topics.every(t=>manifest.topics.some(x=>x.id===t.id&&x.ids.length)));
+  check('48知识点均有专题且全部非空',manifest.topics.length===48&&guide.topics.every(t=>manifest.topics.some(x=>x.id===t.id&&x.ids.length)));
   check('全部题号有效并保留原题型',manifest.topics.every(t=>t.ids.every(id=>qmap.has(id)&&!qmap.get(id).auto&&!qmap.get(id).answerPending)));
   check('专题内部题号与完全重复原题只出现一次',manifest.topics.every(t=>new Set(t.ids).size===t.ids.length&&new Set(t.ids.map(id=>fingerprint(qmap.get(id)))).size===t.ids.length));
   check('所有匹配题均入选或有完全相同原题代表',coverage.topics.every(t=>t.matched.every(id=>t.ids.some(other=>fingerprint(qmap.get(id))===fingerprint(qmap.get(other))))));
@@ -44,7 +44,7 @@ async function run(){
   await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(15000);
   await page.goto(base+'/guide.html');await page.waitForSelector('[data-topic-start]',{state:'attached'});
-  check('速查38专题均有专项训练入口',await page.locator('[data-topic-start]').count()===38);
+  check('速查全部专题均有专项训练入口',await page.locator('[data-topic-start]').count()===manifest.topics.length);
   check('新增机报专题显示8道专项训练',(await page.locator('#jibao [data-topic-start]').textContent()).trim()==='专项训练 · 8 题');
   await page.locator('#jitong > summary').click();
   check('机统专题显示完整22题数量',await page.locator('#jitong [data-topic-start]').innerText()==='专项训练 · 22 题');
@@ -67,7 +67,7 @@ async function run(){
     for(const t of topics){await TopicTraining.open(t.id,true);const ids=curSess().queue.map(qId);if(ids.length!==t.ids.length||t.ids.some(id=>!ids.includes(id)))failures.push(t.id);}
     return failures;
   },manifest.topics);
-  check('38专题实际训练队列完整且没有范围漏题',allQueues.length===0);
+  check('全部专题实际训练队列完整且没有范围漏题',allQueues.length===0);
   const select=async kind=>page.evaluate(async ({kind,topics})=>{
     const t=topics.find(t=>t.ids.some(id=>QMAP.get(id).k===kind));
     await TopicTraining.open(t.id,true);
@@ -143,9 +143,9 @@ async function run(){
   await page.goto(base+'/index.html?topic=unknown');await page.waitForSelector('[data-topic-retry]');
   check('无效专题清楚提示且不生成随机题',await page.locator('#app').innerText().then(t=>t.includes('没有找到这个专题')));
   await page.goto(base+'/guide.html#%E0%A4%A');await page.waitForSelector('[data-topic-start]',{state:'attached'});
-  check('无效URL片段不影响速查使用',await page.locator('[data-topic-start]').count()===38);
+  check('无效URL片段不影响速查使用',await page.locator('[data-topic-start]').count()===manifest.topics.length);
   await page.locator('#guide-search').fill('U-N-S0286');
-  await page.waitForFunction(()=>document.querySelectorAll('details.topic').length<38);
+  await page.waitForFunction(total=>document.querySelectorAll('details.topic').length<total,manifest.topics.length);
   check('可按完整专题题号查找知识点',await page.locator('#jitong [data-topic-start]').count()===1);
   await page.goto(base+'/index.html');await page.waitForFunction(()=>window.__BGB_TEST__);
   const dayBefore=await page.evaluate(()=>{S.cfg.scope='all';S.cfg.bank='all';startDay();return {id:qId(curSess().queue[curSess().pos]),rec:JSON.stringify(S.recs[qId(curSess().queue[curSess().pos])]||null)};});
@@ -163,13 +163,13 @@ async function run(){
   check('无法保存时提醒且训练仍可继续',quota.pos===1&&quota.text.includes('训练进度未能保存'));
   await failure.route('**/topic-data.json',route=>route.fulfill({status:200,body:'invalid-json'}));
   await failure.goto(base+'/guide.html');await failure.waitForSelector('details.topic');
-  check('训练清单异常不阻断已有速查',await failure.locator('details.topic').count()===38);
+  check('训练清单异常不阻断已有速查',await failure.locator('details.topic').count()===manifest.topics.length);
   await failureContext.close();
   const offlineContext=await browser.newContext({serviceWorkers:'allow'}),offline=await offlineContext.newPage();
   offline.on('pageerror',e=>errors.push(e.message));
   await offline.goto(base+'/guide.html');await offline.waitForSelector('[data-topic-start]',{state:'attached'});
   await offline.evaluate(async()=>{await navigator.serviceWorker.ready;await Promise.all(['guide.html','guide.css','guide.js','guide-data.json','topic-data.json','topic-practice.js','index.html'].map(x=>fetch('./'+x)));});
-  await offline.waitForFunction(async()=>{const c=await caches.open('jdbg-app-shiguang-unified-20261209-v10-r71');return !!await c.match('./topic-data.json')&&!!await c.match('./topic-practice.js')&&!!await c.match('./index.html');});
+  await offline.waitForFunction(async()=>{const c=await caches.open('jdbg-app-shiguang-unified-20261209-v10-r72');return !!await c.match('./topic-data.json')&&!!await c.match('./topic-practice.js')&&!!await c.match('./index.html');});
   await offlineContext.setOffline(true);await offline.reload();await offline.waitForSelector('[data-topic-start]',{state:'attached'});
   await offline.locator('#jitong > summary').click();await offline.locator('#jitong [data-topic-start]').click();await offline.waitForFunction(()=>window.__BGB_TEST__&&ui.studying&&curSess()?.topicId==='jitong');
   check('缓存后离线可从知识点进入完整专题',await offline.evaluate(()=>curSess().queue.length===22));
