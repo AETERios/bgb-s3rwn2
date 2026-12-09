@@ -137,11 +137,12 @@
     "coverage": {
       "bank_supported": 11286,
       "source_matched": 1634,
-      "pending": 420,
+      "pending": 419,
       "curated": 114,
       "disputed": 1,
       "conflict": 9,
-      "verified_correction": 4
+      "verified_correction": 4,
+      "source_compared": 1
     },
     "objectiveDetail": {
       "answer_fact": 2480,
@@ -170,9 +171,9 @@
         "j1-1730"
       ]
     ],
-    "unresolved": 420,
+    "unresolved": 419,
     "objectiveFollowup": 2593,
     "sourceDocuments": 20,
-    "sources": 6711
+    "sources": 6713
   }
 }

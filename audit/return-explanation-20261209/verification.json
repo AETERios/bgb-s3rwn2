@@ -1,0 +1,86 @@
+{
+  "baseCommit": "aae5d09",
+  "checks": [
+    {
+      "name": "10个内嵌题库数据块逐字节不变",
+      "pass": true
+    },
+    {
+      "name": "学习与排程代码完全不变",
+      "pass": true
+    },
+    {
+      "name": "只修改截图这一题的解析",
+      "pass": true
+    },
+    {
+      "name": "既有来源引用保持不变",
+      "pass": true
+    },
+    {
+      "name": "原文对照没有伪称同版行规已核实",
+      "pass": true
+    },
+    {
+      "name": "指出跨交路条件及正确的末句",
+      "pass": true
+    },
+    {
+      "name": "tech-normal-2014逐字引用存在于所引PDF页",
+      "pass": true
+    },
+    {
+      "name": "tech-normal-2014独立来源已接入解析",
+      "pass": true
+    },
+    {
+      "name": "operation-2015逐字引用存在于所引PDF页",
+      "pass": true
+    },
+    {
+      "name": "operation-2015独立来源已接入解析",
+      "pass": true
+    },
+    {
+      "name": "核对结果写入可重建的人工决策",
+      "pass": true
+    },
+    {
+      "name": "待核对清单及覆盖统计一致",
+      "pass": true
+    },
+    {
+      "name": "页面与离线缓存版本一致",
+      "pass": true
+    },
+    {
+      "name": "day显示一次实质解析",
+      "pass": true
+    },
+    {
+      "name": "wrong-groups显示一次实质解析",
+      "pass": true
+    },
+    {
+      "name": "topic显示一次实质解析",
+      "pass": true
+    },
+    {
+      "name": "知识卡只有一份同样的解析",
+      "pass": true
+    },
+    {
+      "name": "上一题回看保留具体错因",
+      "pass": true
+    },
+    {
+      "name": "解析函数不改变学习记录配置及自定义挖空",
+      "pass": true
+    },
+    {
+      "name": "浏览器无运行错误",
+      "pass": true
+    }
+  ],
+  "errors": []
+}
