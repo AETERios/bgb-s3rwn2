@@ -32,10 +32,10 @@ body.exam-in-paper { padding-bottom: calc(100px + var(--kb, 0px)); }
 .exam-progress > span { display: block; height: 100%; width: var(--exam-progress, 0%); background: var(--accent); }
 .exam-question { padding: 12px 4px 24px; outline: none; }
 .exam-question-label { color: var(--ink-2); font-size: 13px; margin: 10px 0 20px; font-variant-numeric: tabular-nums; }
-.exam-stem { font-size: calc(23px * var(--fs, 1)); line-height: 1.68; font-weight: 400; letter-spacing: .005em; overflow-wrap: anywhere; margin-bottom: 24px; }
+.exam-stem { font-size: calc(20px * var(--fs, .95)); line-height: 1.68; font-weight: 400; letter-spacing: .005em; overflow-wrap: anywhere; margin-bottom: 24px; }
 .exam-stem + .exam-stem { margin-top: -12px; }
 .exam-question .opts { display: grid; gap: 10px; }
-.exam-question .opt { font-size: calc(20px * var(--fs, 1)); line-height: 1.6; min-height: 58px; text-align: left; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 16px; box-shadow: none; font-weight: 400; gap: 12px; }
+.exam-question .opt { font-size: calc(18px * var(--fs, .95)); line-height: 1.6; min-height: 58px; text-align: left; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 16px; box-shadow: none; font-weight: 400; gap: 12px; }
 .exam-question .opt b { font-family: inherit; font-size: 16px; font-weight: 500; flex: 0 0 18px; color: var(--ink-2); }
 .exam-question .opt.sel { border-color: var(--accent); box-shadow: none; }
 .exam-question .option-indicator { flex-shrink: 0; }
@@ -62,9 +62,9 @@ body.exam-in-paper { padding-bottom: calc(100px + var(--kb, 0px)); }
 .exam-submit p { font-size: 19px; }
 .exam-submit .row { display: flex; gap: 12px; }
 .exam-submit .btn { flex: 1; }
-.exam-answer { margin: 26px 0 16px; border-top: 1px solid var(--rule); padding-top: 20px; font-size: calc(19px * var(--fs, 1)); line-height: 1.8; }
+.exam-answer { margin: 26px 0 16px; border-top: 1px solid var(--rule); padding-top: 20px; font-size: calc(18px * var(--fs, .95)); line-height: 1.8; }
 .exam-answer p { margin: 6px 0; }
-.exam-question .answer { font-size: calc(19px * var(--fs, 1)); line-height: 1.85; }
+.exam-question .answer { font-size: calc(18px * var(--fs, .95)); line-height: 1.85; }
 .exam-score { font-size: 64px; font-weight: 500; letter-spacing: -.05em; line-height: 1.3; margin: 32px 0 8px; font-variant-numeric: tabular-nums; }
 .exam-score > span { font-size: 20px; font-weight: 400; color: var(--ink-2); }
 .exam-summary .row { display: flex; gap: 12px; margin-top: 28px; }

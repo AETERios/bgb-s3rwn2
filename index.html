@@ -348,9 +348,9 @@ body.kb-open .card > .note,body.kb-open .card .feedback-form{display:none}
 body.kb-open .card{gap:12px}
 body.kb-open .study-head .study-head-count{display:none}
 </style>
-<link rel="stylesheet" href="design-v3.css">
-<link rel="stylesheet" href="interaction.css?v=20261210-r77">
-<link rel="stylesheet" href="mock-exam.css?v=20261210-r81">
+<link rel="stylesheet" href="design-v3.css?v=20261211-r82">
+<link rel="stylesheet" href="interaction.css?v=20261211-r82">
+<link rel="stylesheet" href="mock-exam.css?v=20261211-r82">
 
 <div class="wrap" id="app">
   <div class="loading" id="boot">
@@ -386,7 +386,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261210-v10-r81";
+const APP_VERSION = "shiguang-unified-20261211-v10-r82";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -592,7 +592,7 @@ function clozeCardHTML(d, c){
     } else if(c.res[i]){
       out += `<span class="blank shown ok">${esc(sp.a)}</span>`;
     } else {
-      out += `<span class="mine">${esc(c.vals[k] || "（没填）")}</span><span class="blank shown">${esc(sp.a)}</span>`;
+      out += `${c.vals[k] ? `<span class="mine">${esc(c.vals[k])}</span>` : ""}<span class="blank shown">${esc(sp.a)}</span>`;
     }
     pos = sp.e;
   });
@@ -2386,6 +2386,7 @@ function viewSettings(){
     <div class="field"><label for="s-start">开始日期</label><input type="date" id="s-start" value="${S.cfg.start}"></div>
     <div class="field"><label for="s-rev">考前几天侧重复习</label><select id="s-rev">${[0,1,2,3,4,5,6].map(n => `<option value="${n}" ${+S.cfg.rev === n ? "selected" : ""}>${n} 天</option>`).join("")}</select></div>
     <div class="field"><label>字号</label><div class="fs-row" role="group" aria-label="字号">${[[0.85,"小"],[0.95,"标准"],[1.1,"大"],[1.25,"特大"]].map(([v,t]) => `<button class="btn" data-fs="${v}" aria-pressed="${Math.abs((Number(S.cfg.fs)||0.95)-v)<0.01}">${t}</button>`).join("")}</div></div>
+    <div class="font-preview" aria-label="字号预览">认真读题，按自己的节奏学习。</div>
   </div>
   ${feedbackSettingsHTML()}
   <div class="sheet"><div class="field"><label>挖空标注</label><span class="note">已标注 ${Object.keys(S.cfg.clozes || {}).length} 道</span>
