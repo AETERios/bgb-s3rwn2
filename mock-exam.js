@@ -87,7 +87,7 @@ const MockExam = (() => {
   function home(){
     const current=data().current;
     return `<section class="exam-setup"><div class="exam-heading"><h1>模拟试卷</h1><button class="btn" data-exam-home>返回</button></div>
-      <p class="exam-format">100 道 · 100 分 · 60 分钟</p><p>专业 60 道 · 素质 40 道</p>
+      <div class="exam-format" aria-label="100 道，100 分，60 分钟"><span><strong>100</strong> 道</span><span><strong>100</strong> 分</span><span><strong>60</strong> 分钟</span></div><p class="exam-distribution">专业 60 道 <span aria-hidden="true">/</span> 素质 40 道</p>
       <p class="note">专业：各项规章　素质：公共、党口</p>
       ${current?`<div class="exam-resume"><p>已答 ${answeredCount(current)} / 100 · 剩余 <span data-exam-countdown>${time(remaining(current))}</span></p><button class="btn primary" data-exam-resume>继续考试</button><p class="note">离开页面仍计时</p></div>`:`<fieldset class="exam-types"><legend>题型</legend>${Object.entries(KINDS).map(([k,label])=>`<label><input type="checkbox" data-exam-type="${k}" ${data().types.includes(k)?"checked":""}>${label}</label>`).join("")}</fieldset><button class="btn primary" data-exam-start>开始考试</button><p class="note">每题 1 分；多选题全部选对得分。离开页面仍计时。</p>`}
       ${data().history.length?`<section class="exam-history"><h2>考试记录</h2>${data().history.map(p=>`<button class="exam-history-item" data-exam-record="${esc(p.id)}"><span>${date(p.startedAt)}</span><strong>${p.score} 分</strong><span>查看</span></button>`).join("")}</section>`:""}</section>`;
@@ -131,6 +131,7 @@ const MockExam = (() => {
     const status=review?`<section class="exam-answer"><strong>${paper.results[pos]?"回答正确 · 1 分":"回答错误 · 0 分"}</strong><p>你的答案：${esc(answerText(q,value))}</p><p>正确答案：${esc(correctText(q))}</p></section>${explanation(q,paper,pos)}`:"";
     const filled=answeredCount(paper);
     return `<div class="exam-running"><header class="exam-top"><button class="btn" ${review?"data-exam-summary":"data-exam-leave"}>${review?"成绩":"暂离"}</button>${review?`<span>试卷复盘</span>`:`<time data-exam-countdown aria-label="考试剩余时间">${time(remaining(paper))}</time>`}<button class="btn" ${review?"data-exam-index":"data-exam-submit"}>${review?"答题卡":"交卷"}</button></header>
+      <div class="exam-progress" role="progressbar" aria-label="已答题数" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${filled}" style="--exam-progress:${filled}%"><span></span></div>
       ${submitting?`<section class="exam-submit"><p>${filled<100?`还有 ${100-filled} 道未答完，`:""}确认交卷？</p><div class="row"><button class="btn" data-exam-cancel-submit>继续作答</button><button class="btn primary" data-exam-finish>确认交卷</button></div></section>`:""}
       <article class="exam-question" tabindex="-1"><p class="exam-question-label">${q.group==="professional"?"专业":"素质"} · ${KINDS[q.k]} <span>${pos+1} / 100</span></p>${content}${status}</article>
       <details class="exam-card"><summary>答题卡 · ${review?`答对 ${paper.score}`:`已答 ${filled}`} / 100</summary><div class="exam-grid">${paper.questions.map((item,i)=>`<button class="${i===pos?"current ":""}${review?(paper.results[i]?"correct":"incorrect"):hasAnswer(item,paper.answers[i])?"answered":""}" data-exam-goto="${i}" aria-label="第 ${i+1} 题，${review?(paper.results[i]?"正确":"错误"):hasAnswer(item,paper.answers[i])?"已答":"未答"}" ${i===pos?'aria-current="step"':""}>${i+1}</button>`).join("")}</div></details>${navigation(paper,pos,review)}</div>`;
@@ -222,7 +223,7 @@ const MockExam = (() => {
   document.addEventListener('input',e=>{
     if(!e.target.matches('.exam-fill')||ui.tab!=="exam"||reviewing)return;
     if(expire()){redraw();return;}const paper=data().current;if(!paper)return;
-    const values=paper.answers[paper.pos]||[];values[Number(e.target.dataset.examFill)]=e.target.value;paper.answers[paper.pos]=values;save();const count=app.querySelector('.exam-card summary');if(count)count.textContent=`答题卡 · 已答 ${answeredCount(paper)} / 100`;const tile=app.querySelector(`.exam-grid [data-exam-goto="${paper.pos}"]`);if(tile){const done=hasAnswer(paper.questions[paper.pos],values);tile.classList.toggle('answered',done);tile.setAttribute('aria-label',`第 ${paper.pos+1} 题，${done?'已答':'未答'}`);}
+    const values=paper.answers[paper.pos]||[];values[Number(e.target.dataset.examFill)]=e.target.value;paper.answers[paper.pos]=values;save();const progress=app.querySelector('.exam-progress');if(progress){progress.style.setProperty('--exam-progress',answeredCount(paper)+'%');progress.setAttribute('aria-valuenow',answeredCount(paper));}const count=app.querySelector('.exam-card summary');if(count)count.textContent=`答题卡 · 已答 ${answeredCount(paper)} / 100`;const tile=app.querySelector(`.exam-grid [data-exam-goto="${paper.pos}"]`);if(tile){const done=hasAnswer(paper.questions[paper.pos],values);tile.classList.toggle('answered',done);tile.setAttribute('aria-label',`第 ${paper.pos+1} 题，${done?'已答':'未答'}`);}
   });
   document.addEventListener('compositionstart',e=>{if(e.target.matches('.exam-fill'))e.target.dataset.composing="1";});
   document.addEventListener('compositionend',e=>{if(e.target.matches('.exam-fill')){delete e.target.dataset.composing;lastFocus=performance.now();}});
