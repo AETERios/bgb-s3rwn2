@@ -350,7 +350,7 @@ body.kb-open .study-head .study-head-count{display:none}
 </style>
 <link rel="stylesheet" href="design-v3.css">
 <link rel="stylesheet" href="interaction.css?v=20261210-r77">
-<link rel="stylesheet" href="mock-exam.css?v=20261210-r80">
+<link rel="stylesheet" href="mock-exam.css?v=20261210-r81">
 
 <div class="wrap" id="app">
   <div class="loading" id="boot">
@@ -377,8 +377,8 @@ body.kb-open .study-head .study-head-count{display:none}
 <script id="seed-data" type="application/json">{"cfg":{"bank":"all","scope":"core","cap":0,"exam":"2026-11-27","heard":{},"rev":4,"start":"2026-11-08","u":0},"recs":{},"log":{},"sess":null}</script>
 <script src="./progress-sync.js?v=20261203-r57"></script>
 <script src="study-ui.js?v=20261210-r77"></script>
-<script src="xingce-bank.js?v=20261210-r80"></script>
-<script src="mock-exam.js?v=20261210-r80"></script>
+<script src="xingce-bank.js?v=20261210-r81"></script>
+<script src="mock-exam.js?v=20261210-r81"></script>
 <script src="./topic-practice.js?v=20261210-r74"></script>
 <script src="./bank-explanations.js?v=20261210-r74"></script>
 <script src="./source-explanations.js?v=20261210-r74"></script>
@@ -386,7 +386,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261210-v10-r80";
+const APP_VERSION = "shiguang-unified-20261210-v10-r81";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -2284,7 +2284,7 @@ function viewBank(){
     const se = questionScope(q.i);
     if(ui.sScope !== "all" && se.status !== ui.sScope) continue;
     if(ui.sSubject && !se.subjects.includes(ui.sSubject)) continue;
-    if(term && !(q.i.includes(term) || q.t.includes(term) || q.q.includes(term) || (q.x || "").includes(term) || (q.o || []).some(o => o.includes(term)) || (q.alt || []).some(a => a.includes(term)) || (q.y && q.y[1] || "").includes(term))) continue;
+    if(term && !(q.i.includes(term) || q.t.includes(term) || q.q.includes(term) || (q.x || q.analysis || "").includes(term) || (q.o || []).some(o => o.includes(term)) || (q.alt || []).some(a => a.includes(term)) || (q.y && q.y[1] || "").includes(term))) continue;
     total++; if(hits.length < 40) hits.push(q);
   }
   const items = hits.map(q => {

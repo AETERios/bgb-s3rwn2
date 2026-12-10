@@ -56,7 +56,7 @@ const MockExam = (() => {
     const item={i:q.i,k:q.k,q:q.q,a:clone(q.a),group};
     if(q.o)item.o=q.o.slice();if(q._ask)item.ask=q._ask;if(q.x)item.x=q.x;
     if(q.y)item.y=clone(q.y);
-    if(q.xc){item.xc=q.xc;item.origin=q.origin;}
+    if(q.xc){item.xc=q.xc;item.origin=q.origin;item.analysis=q.analysis||q.x;}
     if(q.k==="f")item.cloze=clone(clozeData(q));
     return item;
   }
