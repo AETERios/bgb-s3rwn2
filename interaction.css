@@ -93,3 +93,25 @@ body.studying .full-answer>summary{min-height:44px;align-content:center;cursor:p
   body.studying.has-study-actions{padding-bottom:calc(var(--study-actions-h) + 8px + var(--kb,0px))}
   body.studying .keyboard-hint{display:none}
 }
+
+/* r77: readable questions and continuous touch input. */
+body{font-variant-numeric:tabular-nums}
+body.studying .stem,body.studying .cloze-canvas{font-size:calc(23px * var(--fs,.95));line-height:1.65;letter-spacing:.01em}
+body.studying input.fill,body.studying .fill,body.studying .blank-slot{font-size:inherit;line-height:1.5;min-height:44px}
+body.studying input.fill{background:transparent;border-bottom-color:var(--rule);border-radius:4px 4px 0 0;transition:background-color 140ms ease,border-color 140ms ease}
+body.studying input.fill:focus{outline:2px solid var(--accent);outline-offset:2px;background:var(--tint-blue);border-bottom-color:var(--accent)}
+body.studying .opt{font-size:calc(20px * var(--fs,.95));line-height:1.6}
+body.studying .corr,body.studying .answer{font-size:calc(20px * var(--fs,.95));line-height:1.75}
+body.studying .question-label{font-size:14px}
+.fill-nav{display:none;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);margin-bottom:8px;padding-bottom:4px}
+body.fill-editing .fill-nav,body.kb-open .fill-nav{display:flex}
+.fill-nav button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:16px;padding:4px 8px;min-height:44px;border-radius:8px}
+.fill-nav button:disabled{color:var(--ink-2);opacity:.45}
+.fill-position{color:var(--ink-2);font-size:14px;font-variant-numeric:tabular-nums}
+.study-actions .tools{display:flex;gap:10px;margin:0}
+.study-actions .tools>.btn{flex:1;min-width:0;padding-left:8px;padding-right:8px}
+@media(max-width:600px){
+  body.studying .study-actions{border-top-color:var(--rule)}
+  body.studying .study-actions .btn,body.studying .study-actions .grade{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){body.studying input.fill{transition:none}}

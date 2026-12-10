@@ -44,20 +44,57 @@ const StudyUI = (() => {
   function mount() {
     compactAnswer();
     observer?.disconnect();
-    document.body.classList.remove("has-study-actions");
+    document.body.classList.remove("has-study-actions","fill-editing");
     if (!ui.studying || historyReview(curSess()) || !matchMedia("(max-width:600px)").matches) return;
-    const first=app.querySelector('[data-confirm],[data-next],[data-source-next]');
+    const fills=[...app.querySelectorAll('input.fill')];
+    const first=app.querySelector('[data-confirm],[data-next],[data-source-next],[data-check]');
     if (!first) return;
     const parent=first.parentElement;
-    const target=parent.matches('.row,.grades') ? parent : first;
+    const target=parent.matches('.row,.grades,.tools') ? parent : first;
     const bar=document.createElement('div');
     bar.className='study-actions';bar.setAttribute('role','group');bar.setAttribute('aria-label','答题操作');
     const inner=document.createElement('div');inner.className='study-actions-inner';
+    if(fills.length){
+      const nav=document.createElement('div');nav.className='fill-nav';
+      nav.innerHTML='<button type="button" data-fill-step="-1">上一空</button><span class="fill-position" aria-live="polite"></span><button type="button" data-fill-step="1">下一空</button>';
+      inner.append(nav);
+      updateFillNavigation(fills,0,nav);
+    }
     inner.append(target);bar.append(inner);app.append(bar);
     document.body.classList.add('has-study-actions');
     const size=()=>document.documentElement.style.setProperty('--study-actions-h',Math.ceil(bar.getBoundingClientRect().height)+'px');
     size();observer=new ResizeObserver(size);observer.observe(bar);
   }
+  function updateFillNavigation(fills,index,nav=app.querySelector('.fill-nav')) {
+    if(!nav)return;
+    nav.dataset.index=String(index);
+    nav.querySelector('.fill-position').textContent=`${index+1} / ${fills.length}`;
+    nav.querySelector('[data-fill-step="-1"]').disabled=index===0;
+    nav.querySelector('[data-fill-step="1"]').disabled=index===fills.length-1;
+  }
+  document.addEventListener('focusin',e=>{
+    if(!e.target.matches('input.fill'))return;
+    const fills=[...app.querySelectorAll('input.fill')];
+    document.body.classList.add('fill-editing');
+    updateFillNavigation(fills,fills.indexOf(e.target));
+  });
+  document.addEventListener('focusout',()=>{
+    if(!document.body.classList.contains('fill-editing'))return;
+    requestAnimationFrame(()=>{
+      if(!app.contains(document.activeElement) || !document.activeElement.matches('input.fill,.fill-nav button')) document.body.classList.remove('fill-editing');
+    });
+  });
+  document.addEventListener('pointerdown',e=>{
+    if(e.target.closest('[data-fill-step]'))e.preventDefault();
+  });
+  document.addEventListener('click',e=>{
+    const step=e.target.closest('[data-fill-step]');
+    if(!step || step.disabled)return;
+    const fills=[...app.querySelectorAll('input.fill')],nav=step.closest('.fill-nav');
+    const index=Number(nav.dataset.index)+Number(step.dataset.fillStep);
+    fills[index]?.focus({preventScroll:true});
+    revealActive();
+  });
   document.addEventListener('click',e=>{
     if (!e.isTrusted || !e.detail) return;
     try { if (!ui.studying || historyReview(curSess())) return; } catch { return; }
