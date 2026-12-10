@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "name": "旧版r74已正常安装",
+      "pass": true
+    },
+    {
+      "name": "r74可原位升级r75",
+      "pass": true
+    },
+    {
+      "name": "升级保留学习记录、设置及自定义挖空",
+      "pass": true
+    },
+    {
+      "name": "升级保留今日学习计划",
+      "pass": true
+    },
+    {
+      "name": "升级后断网刷新可用",
+      "pass": true
+    },
+    {
+      "name": "升级无浏览器运行错误",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "name": "附加文档失败不再阻止核心离线安装",
+      "pass": true,
+      "detail": {
+        "cache": "jdbg-app-shiguang-unified-20261210-v10-r75",
+        "ready": true,
+        "guideReady": false,
+        "desktopReady": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "专题数据未下载完成时不会虚报完整专题可用",
+      "pass": true,
+      "detail": {
+        "cache": "jdbg-app-shiguang-unified-20261210-v10-r75",
+        "ready": true,
+        "guideReady": false,
+        "desktopReady": true,
+        "error": ""
+      }
+    },
+    {
+      "name": "重试补齐核心、专题和桌面缓存",
+      "pass": true,
+      "detail": {
+        "cache": "jdbg-app-shiguang-unified-20261210-v10-r75",
+        "ready": true,
+        "guideReady": true,
+        "desktopReady": true,
+        "error": ""
+      }
+    },
+    {
+      "name": "真正断网刷新主页面成功",
+      "pass": true
+    },
+    {
+      "name": "断网题库正常展示",
+      "pass": true
+    },
+    {
+      "name": "断网进入今日学习",
+      "pass": true
+    },
+    {
+      "name": "断网答题和解析正常",
+      "pass": true
+    },
+    {
+      "name": "断网刷新保留学习记录",
+      "pass": true
+    },
+    {
+      "name": "断网打开专题目录",
+      "pass": true
+    },
+    {
+      "name": "断网进入专题训练",
+      "pass": true
+    },
+    {
+      "name": "断网关闭后重新打开可运行",
+      "pass": true
+    },
+    {
+      "name": "核心资源失败时不会宣称离线安装成功",
+      "pass": true
+    },
+    {
+      "name": "核心下载失败后可重新完成安装",
+      "pass": true,
+      "detail": {
+        "cache": "jdbg-app-shiguang-unified-20261210-v10-r75",
+        "ready": true,
+        "guideReady": true,
+        "desktopReady": true,
+        "error": ""
+      }
+    },
+    {
+      "name": "离线流程无浏览器运行错误",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

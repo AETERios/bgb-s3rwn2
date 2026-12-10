@@ -1,0 +1,10 @@
+{
+  "head": "bd3fba659aff86e70e109c798ec2d38f4c90959f",
+  "sha256": {
+    "index.html": "f13d483b71294627de961c9089fec2e3f07e0d5b29409fea999f746dec4952c0",
+    "sw.js": "45bc42096b913285f834e4aa022404fd355c88a206a8efeb2d869cd22357d784",
+    "guide.html": "e942cbcbd3983ffb6a7610b2c2d0f37b4913afdbe85d983c1637bde6a72dfeab",
+    "design-v3.css": "edbc04e72b5f6ab408b2777bcaa94208e3206b8b6a0c9a3d76114fcd3de33cdf",
+    "desktop.html": "118fc93e1d8a663c18f3e44b0a439966dc7cc56e0f203314186f7abb632a080e"
+  }
+}
