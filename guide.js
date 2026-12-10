@@ -10,6 +10,7 @@
     try { progress = JSON.parse(localStorage.getItem("jidiao-bgb-topic-practice-v1") || "null")?.sessions || {}; }
     catch { progress = {}; }
   }
+  const firstPass = id => progress[id]?.topicFirstPass || progress[id];
   search.value = (params.get("s") || "").slice(0, 180);
   const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const normalize = value => String(value).normalize("NFKC").toLowerCase();
@@ -37,7 +38,7 @@
     const status = topic.status === "原文对照" ? "" : `<span class="badge">${escape(topic.status)}</span>`;
     return `<details class="topic" id="${escape(topic.id)}" ${open ? "open" : ""}>
       <summary><span class="topic-title">${highlight(topic.title)}</span>${status}</summary>
-      <div class="topic-body"><div class="topic-training"><a class="training-link" data-topic-start="${escape(topic.id)}" href="./index.html?topic=${encodeURIComponent(topic.id)}">${progress[topic.id]?.pos > 0 && progress[topic.id].pos < (practice.get(topic.id)?.ids.length || 0) ? "继续训练" : "专项训练"}${practice.has(topic.id) ? ` · ${practice.get(topic.id).ids.length} 题` : ""}</a>${progress[topic.id]?.pos > 0 ? `<span class="training-progress">已完成 ${Math.min(Number(progress[topic.id].pos)||0,practice.get(topic.id)?.ids.length || 0)} / ${practice.get(topic.id)?.ids.length || 0}</span>` : ""}</div><dl>${topic.rows.map(r => `<div class="comparison-row"><dt>${highlight(r.term)}</dt><dd>${highlight(r.detail)}</dd></div>`).join("")}</dl>
+      <div class="topic-body"><div class="topic-training"><a class="training-link" data-topic-start="${escape(topic.id)}" href="./index.html?topic=${encodeURIComponent(topic.id)}">${progress[topic.id]?.topicFirstPass && progress[topic.id].pos < progress[topic.id].queue.length ? "继续再练" : firstPass(topic.id)?.pos > 0 && firstPass(topic.id).pos < (practice.get(topic.id)?.ids.length || 0) ? "继续训练" : "专项训练"}${practice.has(topic.id) ? ` · ${practice.get(topic.id).ids.length} 题` : ""}</a>${firstPass(topic.id)?.pos > 0 ? `<span class="training-progress">已完成 ${Math.min(Number(firstPass(topic.id).pos)||0,practice.get(topic.id)?.ids.length || 0)} / ${practice.get(topic.id)?.ids.length || 0}</span>` : ""}</div><dl>${topic.rows.map(r => `<div class="comparison-row"><dt>${highlight(r.term)}</dt><dd>${highlight(r.detail)}</dd></div>`).join("")}</dl>
       <p class="cue"><strong>易混点</strong>　${highlight(topic.cue)}</p>
       <details class="evidence" ${onlyRelated ? "open" : ""}><summary>依据与相关题</summary>
       ${references ? `<ul>${references}</ul>` : ""}${related ? `<ul class="related-list">${related}</ul>` : ""}</details></div></details>`;
