@@ -1,0 +1,174 @@
+{
+  "checks": [
+    {
+      "name": "10个题库数据块逐字节不变",
+      "pass": true
+    },
+    {
+      "name": "脚本语法有效",
+      "pass": true
+    },
+    {
+      "name": "today页面无横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": false,
+        "small": []
+      }
+    },
+    {
+      "name": "today可见按钮至少44px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "bank页面无横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": false,
+        "small": []
+      }
+    },
+    {
+      "name": "bank可见按钮至少44px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "audio页面无横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": false,
+        "small": []
+      }
+    },
+    {
+      "name": "audio可见按钮至少44px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "settings页面无横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": false,
+        "small": []
+      }
+    },
+    {
+      "name": "settings可见按钮至少44px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "专题目录无溢出且按钮至少44px",
+      "pass": true,
+      "detail": {
+        "overflow": false,
+        "small": []
+      }
+    },
+    {
+      "name": "多选立即选中且选项不发生布局位移",
+      "pass": true
+    },
+    {
+      "name": "选择多选不自动提交或跳题",
+      "pass": true
+    },
+    {
+      "name": "刷新恢复未提交多选草稿",
+      "pass": true
+    },
+    {
+      "name": "暂停返回首页",
+      "pass": true
+    },
+    {
+      "name": "暂停后继续保留草稿",
+      "pass": true
+    },
+    {
+      "name": "多选确认栏位于手机底部可触达区域",
+      "pass": true,
+      "detail": {
+        "x": 0,
+        "y": 774.609375,
+        "width": 390,
+        "height": 69.390625
+      }
+    },
+    {
+      "name": "多选提交后保持当前题并显示明确答案文字",
+      "pass": true
+    },
+    {
+      "name": "已提交结果刷新恢复且没有重复计分",
+      "pass": true
+    },
+    {
+      "name": "下一题仅推进一次",
+      "pass": true
+    },
+    {
+      "name": "提交到下一题不重复累计记录",
+      "pass": true
+    },
+    {
+      "name": "上一题进入只读回看",
+      "pass": true
+    },
+    {
+      "name": "回看返回当前题保留进度",
+      "pass": true
+    },
+    {
+      "name": "单选提交后不自动跳题",
+      "pass": true
+    },
+    {
+      "name": "快速双击下一题不会误答下一题",
+      "pass": true
+    },
+    {
+      "name": "判断题保留原评分并显示结果",
+      "pass": true
+    },
+    {
+      "name": "手机进入填空题不自动弹键盘",
+      "pass": true
+    },
+    {
+      "name": "填空草稿刷新后保留",
+      "pass": true
+    },
+    {
+      "name": "填空核对后保留结果和下一题操作",
+      "pass": true
+    },
+    {
+      "name": "320px大字号答题不横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": false,
+        "small": [
+          "调整挖空"
+        ]
+      }
+    },
+    {
+      "name": "遵循系统减少动态效果",
+      "pass": true
+    },
+    {
+      "name": "桌面端保持原位操作栏",
+      "pass": true
+    },
+    {
+      "name": "无浏览器运行错误",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

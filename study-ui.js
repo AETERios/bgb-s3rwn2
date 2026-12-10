@@ -21,7 +21,28 @@ const StudyUI = (() => {
         card:c.answered||c.checked ? null : packStudyCard(c),scroll:scrollY}));
     } catch { /* Storage restrictions must not interrupt answering. */ }
   }
+  // Fold literal question restatements only. Substantive explanations stay visible.
+  function compactAnswer() {
+    if(!ui.studying || historyReview(curSess()))return;
+    const q=studyQuestion(QMAP.get(qId(curSess()?.queue[curSess().pos]||"")));
+    if(!q || !["c","m"].includes(q.k))return;
+    const normalize=t=>String(t||"").replace(/[\s，,。；;：:、（）()“”‘’"·？?]/g,"");
+    const stem=normalize(q.q);
+    if(stem.length<80)return;
+    for(const section of app.querySelectorAll('article>.source-explanation')){
+      if(section.classList.contains('pending') || section.querySelector('.source-option-reasons'))continue;
+      const facts=section.querySelectorAll('.source-facts>p');
+      if(facts.length!==1 || section.querySelector(':scope>p,:scope>blockquote'))continue;
+      const text=normalize(facts[0].textContent);
+      let common=0;while(common<stem.length && stem[common]===text[common])common++;
+      if(common<80 || common/stem.length<.7)continue;
+      const fold=document.createElement('details');fold.className='full-answer';
+      const title=document.createElement('summary');title.textContent='完整答案';
+      section.before(fold);fold.append(title,section);
+    }
+  }
   function mount() {
+    compactAnswer();
     observer?.disconnect();
     document.body.classList.remove("has-study-actions");
     if (!ui.studying || historyReview(curSess()) || !matchMedia("(max-width:600px)").matches) return;

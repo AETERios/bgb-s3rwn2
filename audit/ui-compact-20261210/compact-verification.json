@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "name": "grade业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "answer业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "newSess业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "repairSession业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "refreshRetryQueue业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "recordRetryAttempt业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "retryStillNeeded业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "persistSubmittedAnswer业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "mixWrongGroups业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "advanceWrongGroup业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "recordWrongGroupReview业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "upgradeDailyTail业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "checkCloze业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "relocateMarks业务函数逐字不变",
+      "pass": true
+    },
+    {
+      "name": "重复位置说明不占屏幕空间",
+      "pass": true
+    },
+    {
+      "name": "首页学习计划默认折叠且开始入口保留",
+      "pass": true
+    },
+    {
+      "name": "学习计划日期和题数仍可查阅",
+      "pass": true
+    },
+    {
+      "name": "默认题干约17px且行高小于30px",
+      "pass": true,
+      "detail": {
+        "font": 17.1,
+        "line": 28.215,
+        "top": 90,
+        "header": 44,
+        "last": 522.8125,
+        "bar": 844,
+        "overflow": false
+      }
+    },
+    {
+      "name": "顶部44px且题干在120px内开始",
+      "pass": true,
+      "detail": {
+        "font": 17.1,
+        "line": 28.215,
+        "top": 90,
+        "header": 44,
+        "last": 522.8125,
+        "bar": 844,
+        "overflow": false
+      }
+    },
+    {
+      "name": "长题四个选项均在底栏上方",
+      "pass": true,
+      "detail": {
+        "font": 17.1,
+        "line": 28.215,
+        "top": 90,
+        "header": 44,
+        "last": 522.8125,
+        "bar": 844,
+        "overflow": false
+      }
+    },
+    {
+      "name": "题目上方无来源统计标签堆叠",
+      "pass": true
+    },
+    {
+      "name": "资料和笔记默认收起",
+      "pass": true
+    },
+    {
+      "name": "长题重复全文折叠保留",
+      "pass": true
+    },
+    {
+      "name": "完整答案仍可展开查看",
+      "pass": true
+    },
+    {
+      "name": "空记忆卡替换为添加入口",
+      "pass": true
+    },
+    {
+      "name": "记忆笔记编辑保持展开",
+      "pass": true
+    },
+    {
+      "name": "笔记仍按原格式保存",
+      "pass": true
+    },
+    {
+      "name": "题号及答题统计可展开查看",
+      "pass": true
+    },
+    {
+      "name": "题目反馈入口保留",
+      "pass": true
+    },
+    {
+      "name": "存在可验证的实质解析题",
+      "pass": true,
+      "detail": "U-W-M0008"
+    },
+    {
+      "name": "具体选项错因仍直接展示",
+      "pass": true
+    },
+    {
+      "name": "待核实说明仍直接展示",
+      "pass": true
+    },
+    {
+      "name": "题干跟随字号设置且320px无横向溢出",
+      "pass": true,
+      "detail": {
+        "font": 23.4,
+        "overflow": false,
+        "options": true
+      }
+    },
+    {
+      "name": "已有笔记仍保留",
+      "pass": true
+    },
+    {
+      "name": "无浏览器运行错误",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

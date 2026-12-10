@@ -1,0 +1,93 @@
+{
+  "before": {
+    "stem": "19px",
+    "lineHeight": "37.05px",
+    "fs": 0.95,
+    "stemTop": 237.96875,
+    "head": 60,
+    "mainPadding": "0px",
+    "cardGap": "14px",
+    "scroll": 979,
+    "options": [
+      570,
+      637,
+      724,
+      790
+    ],
+    "details": [
+      "题目反馈"
+    ]
+  },
+  "after": {
+    "stem": "19px",
+    "lineHeight": "37.05px",
+    "fs": 0.95,
+    "stemTop": 275.0625,
+    "head": 60,
+    "mainPadding": "0px",
+    "cardGap": "14px",
+    "scroll": 1649,
+    "options": [
+      607,
+      691,
+      778,
+      844
+    ],
+    "details": [
+      "题目反馈",
+      "题号 U-X-S0781 · 归属与核对说明"
+    ]
+  },
+  "html": [
+    {
+      "tag": "DIV",
+      "cls": "chips",
+      "text": "新题 · 竞赛客观·单选\n归属待核"
+    },
+    {
+      "tag": "DIV",
+      "cls": "note competition-attribution",
+      "text": "原题出处：铁路规章\n具体条文：《动车组型号、车种及席位号、车组号及车辆号编制规则》4 动车组型号编制规则"
+    },
+    {
+      "tag": "DIV",
+      "cls": "note retry-status",
+      "text": "答对 1 · 蒙对 0 · 答错 0"
+    },
+    {
+      "tag": "DIV",
+      "cls": "stem",
+      "text": "《动车组型号、车种及席位号、车组号及车辆号编制规则》复兴号动车组型号及技术配置代码中技术配置代码以不超过三位大写英文字母表示，用以区分同型号下的不同编组、运用环"
+    },
+    {
+      "tag": "DIV",
+      "cls": "opts",
+      "text": "A\n动力分散动车组的17编组\nB\n动力分散动车组的16编组\n✓ 正确 · 已选\n✓\nC\n高寒配置（动力分散）/高原配置（动力集中）\nD\n综合检测动车组"
+    },
+    {
+      "tag": "DIV",
+      "cls": "verdict ok",
+      "text": "回答正确"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "corr source-explanation",
+      "text": "答案要点\n\n《动车组型号、车种及席位号、车组号及车辆号编制规则》复兴号动车组型号及技术配置代码中技术配置代码以不超过三位大写英文字母表示，用以区分同型号下的不同"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "memory-aid",
+      "text": "记忆句\n\n暂无记忆句\n\n自己编一句"
+    },
+    {
+      "tag": "DETAILS",
+      "cls": "feedback-form",
+      "text": "题目反馈"
+    },
+    {
+      "tag": "DETAILS",
+      "cls": "question-evidence",
+      "text": "题号 U-X-S0781 · 归属与核对说明"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "before": {
+    "stem": "17.1px",
+    "lineHeight": "28.215px",
+    "fs": 0.95,
+    "stemTop": 90,
+    "head": 44,
+    "mainPadding": "0px",
+    "cardGap": "12px",
+    "scroll": 844,
+    "options": [
+      323,
+      383,
+      463,
+      523
+    ],
+    "details": [
+      "笔记与资料",
+      "题目信息",
+      "题目反馈"
+    ]
+  },
+  "after": {
+    "stem": "17.1px",
+    "lineHeight": "28.215px",
+    "fs": 0.95,
+    "stemTop": 90,
+    "head": 44,
+    "mainPadding": "0px",
+    "cardGap": "12px",
+    "scroll": 844,
+    "options": [
+      323,
+      401,
+      481,
+      541
+    ],
+    "details": [
+      "完整答案",
+      "笔记与资料",
+      "题目信息",
+      "题目反馈"
+    ]
+  },
+  "html": [
+    {
+      "tag": "DIV",
+      "cls": "question-label",
+      "text": "新题 · 单选"
+    },
+    {
+      "tag": "DIV",
+      "cls": "stem",
+      "text": "《动车组型号、车种及席位号、车组号及车辆号编制规则》复兴号动车组型号及技术配置代码中技术配置代码以不超过三位大写英文字母表示，用以区分同型号下的不同编组、运用环"
+    },
+    {
+      "tag": "DIV",
+      "cls": "opts",
+      "text": "A\n动力分散动车组的17编组\nB\n动力分散动车组的16编组\n✓ 正确 · 已选\n✓\nC\n高寒配置（动力分散）/高原配置（动力集中）\nD\n综合检测动车组"
+    },
+    {
+      "tag": "DIV",
+      "cls": "verdict ok",
+      "text": "回答正确"
+    },
+    {
+      "tag": "DETAILS",
+      "cls": "full-answer",
+      "text": "完整答案"
+    },
+    {
+      "tag": "DETAILS",
+      "cls": "study-more",
+      "text": "笔记与资料"
+    }
+  ]
+}
