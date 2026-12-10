@@ -350,6 +350,7 @@ body.kb-open .study-head .study-head-count{display:none}
 </style>
 <link rel="stylesheet" href="design-v3.css">
 <link rel="stylesheet" href="interaction.css?v=20261210-r77">
+<link rel="stylesheet" href="mock-exam.css?v=20261210-r78">
 
 <div class="wrap" id="app">
   <div class="loading" id="boot">
@@ -376,6 +377,7 @@ body.kb-open .study-head .study-head-count{display:none}
 <script id="seed-data" type="application/json">{"cfg":{"bank":"all","scope":"core","cap":0,"exam":"2026-11-27","heard":{},"rev":4,"start":"2026-11-08","u":0},"recs":{},"log":{},"sess":null}</script>
 <script src="./progress-sync.js?v=20261203-r57"></script>
 <script src="study-ui.js?v=20261210-r77"></script>
+<script src="mock-exam.js?v=20261210-r78"></script>
 <script src="./topic-practice.js?v=20261210-r74"></script>
 <script src="./bank-explanations.js?v=20261210-r74"></script>
 <script src="./source-explanations.js?v=20261210-r74"></script>
@@ -383,7 +385,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261210-v10-r77";
+const APP_VERSION = "shiguang-unified-20261210-v10-r78";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -1857,7 +1859,7 @@ function viewToday(){
  <details class="home-details home-plan"><summary>学习计划</summary><div class="home-deadline"><span>新题完成日 <b>${keyOf(p.lastNew)}</b></span><span>截止日 <b>${esc(S.cfg.exam)}</b></span></div><p class="note">预留 ${+S.cfg.rev||0} 天复习${+S.cfg.rev?'，从 '+reviewStart+' 开始':''}；已学 ${p.learned} / ${p.pool.length}，待巩固 ${p.learned-p.mastered}。</p>
  ${p.t>p.lastNew&&p.unseen?`<p class="plan-alert">复习期已开始 · 还有 ${p.unseen} 道未学</p>`:''}
  ${p.t>=p.exam?'<p class="plan-alert">已到截止日，可调整计划</p>':''}<p class="note">${bankName}共 ${total} 题 · 可练 ${p.pool.length} 题${pending?' · 待核 '+pending+' 题':''}</p></details>
- <div class="row home-shortcuts"><a class="btn" href="./guide.html">易混速查</a><button class="btn" data-jm-open>机调背诵</button><a class="btn" href="./desktop.html">电脑默写与专注</a><button class="btn" data-start="wrong">错题专练 · ${wrongGroupIds(p.pool).length} 题</button><button class="btn" data-start="random">随机练习</button></div>
+ <div class="row home-shortcuts"><button class="btn" data-exam-open>模拟试卷</button><a class="btn" href="./guide.html">易混速查</a><button class="btn" data-jm-open>机调背诵</button><a class="btn" href="./desktop.html">电脑默写与专注</a><button class="btn" data-start="wrong">错题专练 · ${wrongGroupIds(p.pool).length} 题</button><button class="btn" data-start="random">随机练习</button></div>
  <details class="home-details"><summary>复习安排</summary><div class="sheet">${dailyForecastHTML(p)}<p>连续学习 ${r.streak} 天 · ${r.points} 光点 · LV.${r.level}</p><p class="note">“已学”表示做过；“巩固达标”表示最近答对且复习间隔已达 4 天，仍需继续按到期安排复习。考前巩固可以提前回忆，答对不会擅自推迟原到期日。待核题保留查阅，确认后再计分。</p></div></details></div>`;
 }
 function fmtMin(sec){ const m = Math.round(sec / 60); return m < 60 ? `${m} 分钟` : `${Math.floor(m / 60)} 小时 ${m % 60} 分钟`; }
@@ -2417,6 +2419,7 @@ function render(){
   let html;
   if(ui.studying && !curSess()){ ui.studying = false; document.body.classList.remove("studying"); }
   if(ui.studying) html = historyReview(curSess()) ? viewHistory() : viewStudy();
+  else if(ui.tab === "exam") html = MockExam.view();
   else if(ui.annotating) html = viewAnnotate();
   else if(ui.tab === "audio") html = viewAudio();
   else if(ui.tab === "bank") html = viewBank();
@@ -2428,6 +2431,7 @@ function render(){
   app.innerHTML = `<div class="current-page" role="status">当前位置：${pageTitle} · ${esc(BANK_LABEL[ui.studying || ui.tab === "today" || ui.tab === "settings" ? S.cfg.bank : ui.sBank] || "整体题库")} ${ui.tab === "bank" ? " · " + esc(SCOPE_LABELS[ui.sScope] || "全部原题") : ""}</div>` + html;
   showUpdateNotice();
   StudyUI.mount();
+  MockExam.mount();
   StudyUI.save();
   if(active){ const el = document.getElementById(active); if(el){ el.focus(); if(caret != null && el.setSelectionRange) el.setSelectionRange(caret, caret); } }
   if(ui.studying && !app.querySelector("input.fill")) app.querySelector("[data-pass]")?.focus({preventScroll:true});
@@ -2441,6 +2445,7 @@ document.getElementById("tabs").addEventListener("click", e => {
   if(ui.tab === "audio"){ const el = document.querySelector(".day.is-today"); if(el) el.scrollIntoView({block:"start"}); }
 });
 app.addEventListener("click", e => {
+  if(MockExam.handleClick(e)) return;
   if(e.target.closest(".corr details, .scope-evidence details, .scope-evidence a, .memory-aid details")) return;
   const online = e.target.closest('[data-feedback-online]');
   if(online){ const id=online.dataset.feedbackOnline, note=document.querySelector('[data-feedback-note]'); saveFeedback(id,note?.value || ''); online.href=feedbackURL(QMAP.get(id)); const status=online.closest('details').querySelector('[data-feedback-state]'); status.textContent='已打开 GitHub，请确认提交。'; return; }
