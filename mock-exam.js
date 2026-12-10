@@ -163,10 +163,14 @@ const MockExam = (() => {
     }else{
       content=`<div class="exam-stem">${esc(q.q)}</div><div class="opts">${options.map((o,i)=>{
         const index=q.k==="j"?1-i:i,chosen=Array.isArray(value)?value.includes(index):value===index,right=review&&(q.k==="m"?q.a.includes(index):q.a===index);
-        return `<button class="opt${chosen?" sel":""}${right?" right":review&&chosen?" wrong":""}" data-exam-option="${index}" aria-pressed="${chosen}" ${review?"disabled":""}>${q.k!=="j"?`<b>${LETTERS[i]}</b>`:""}<span>${esc(o)}</span><span class="option-indicator ${q.k==="m"?"multi":"single"}" aria-hidden="true">${chosen?"✓":""}</span></button>`;
+        const missed=right&&!chosen&&q.k==="m",wrong=review&&chosen&&!right;
+        const state=review?(wrong?"wrong":missed?"missed":right?"correct":""):"";
+        const label=wrong?"× 错选":missed?"! 漏选":right?(chosen?"✓ 答对":"✓ 正确答案"):"";
+        const indicator=review?(state?`<span class="option-indicator exam-option-state">${label}</span>`:""):`<span class="option-indicator ${q.k==="m"?"multi":"single"}" aria-hidden="true">${chosen?"✓":""}</span>`;
+        return `<button class="opt${chosen?" sel":""}${right?" right":wrong?" wrong":""}${state?` exam-choice-${state}`:""}" data-exam-option="${index}" aria-pressed="${chosen}" ${review?"disabled":""}>${q.k!=="j"?`<b>${LETTERS[i]}</b>`:""}<span>${esc(o)}</span>${indicator}</button>`;
       }).join("")}</div>`;
     }
-    const status=review?`<section class="exam-answer"><strong>${paper.results[pos]?"回答正确 · 1 分":"回答错误 · 0 分"}</strong><p>你的答案：${esc(answerText(q,value))}</p><p>正确答案：${esc(correctText(q))}</p></section>${explanation(q,paper,pos)}`:"";
+    const status=review?`<section class="exam-answer ${paper.results[pos]?"exam-result-correct":"exam-result-wrong"}"><strong>${paper.results[pos]?"回答正确 · 1 分":"回答错误 · 0 分"}</strong><p>你的答案：${esc(answerText(q,value))}</p><p>正确答案：${esc(correctText(q))}</p></section>${explanation(q,paper,pos)}`:"";
     const filled=answeredCount(paper);
     return `<div class="exam-running"><header class="exam-top"><button class="btn" ${review?"data-exam-summary":"data-exam-leave"}>${review?"成绩":"暂离"}</button>${review?`<span>试卷复盘</span>`:`<time data-exam-countdown aria-label="考试剩余时间">${time(remaining(paper))}</time>`}<button class="btn" ${review?"data-exam-index":"data-exam-submit"}>${review?"答题卡":"交卷"}</button></header>
       <div class="exam-progress" role="progressbar" aria-label="已答题数" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${filled}" style="--exam-progress:${filled}%"><span></span></div>

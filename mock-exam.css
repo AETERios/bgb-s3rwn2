@@ -77,3 +77,15 @@ body.exam-in-paper { padding-bottom: calc(100px + var(--kb, 0px)); }
 .exam-save-scheme{font-size:14px;margin:12px 0 24px;color:var(--ink-2)}.exam-save-scheme summary{min-height:32px;cursor:pointer}.exam-save-scheme>div{display:flex;gap:8px;margin-top:8px}.exam-save-scheme input{width:100%;min-width:0;font-size:16px}.exam-save-scheme .btn{font-size:14px;white-space:nowrap;padding:8px 12px}.exam-group-scores{display:grid;gap:8px;font-size:15px}.exam-history-item small{display:block;color:var(--ink-2);font-size:12px;font-weight:400;margin-top:4px}
 
 .exam-allocation-row input{border:1px solid var(--rule);border-radius:12px;background:var(--sheet);color:var(--ink);font-family:inherit;appearance:textfield}.exam-allocation-row input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.exam-allocation-row input::-webkit-inner-spin-button{appearance:none}
+
+/* Review states remain distinct from the neutral selection style. */
+.exam-question{--exam-right:#276342;--exam-right-bg:#e9f3ec;--exam-wrong:#ad3028;--exam-wrong-bg:#fff0ed}
+.exam-question .opt.exam-choice-correct{color:var(--exam-right);border:2px solid var(--exam-right);background:var(--exam-right-bg)}
+.exam-question .opt.exam-choice-wrong,.exam-question .opt.exam-choice-missed{color:var(--exam-wrong);border:2px solid var(--exam-wrong);background:var(--exam-wrong-bg)}
+.exam-question .opt.exam-choice-missed{border-style:dashed}
+.exam-question .opt[class*="exam-choice-"] b{color:inherit}
+.exam-question .opt>.exam-option-state{flex:0 0 auto;width:auto;height:auto;line-height:1.5;border:0;border-radius:0;background:transparent;color:inherit;font-size:13px;font-weight:600;white-space:nowrap;margin:0}
+.exam-result-correct>strong{color:var(--exam-right)}
+.exam-result-wrong>strong{color:var(--exam-wrong)}
+:root[data-theme="dark"] .exam-question{--exam-right:#9bd5ad;--exam-right-bg:#20382a;--exam-wrong:#ffb0a5;--exam-wrong-bg:#482b29}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .exam-question{--exam-right:#9bd5ad;--exam-right-bg:#20382a;--exam-wrong:#ffb0a5;--exam-wrong-bg:#482b29}}
