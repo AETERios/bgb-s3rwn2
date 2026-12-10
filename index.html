@@ -348,7 +348,7 @@ body.kb-open .card > .note,body.kb-open .card .feedback-form{display:none}
 body.kb-open .card{gap:12px}
 body.kb-open .study-head .study-head-count{display:none}
 </style>
-<link rel="stylesheet" href="design-v3.css?v=20261211-r82">
+<link rel="stylesheet" href="design-v3.css?v=20261211-r83">
 <link rel="stylesheet" href="interaction.css?v=20261211-r82">
 <link rel="stylesheet" href="mock-exam.css?v=20261211-r82">
 
@@ -386,7 +386,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261211-v10-r82";
+const APP_VERSION = "shiguang-unified-20261211-v10-r83";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -586,13 +586,15 @@ function clozeCardHTML(d, c){
     const k = shown.has(i) ? shown.get(i) : -1;
     if(k < 0){
       out += esc(d.text.slice(sp.s, sp.e));
+    } else if(c.memoryRecall){
+      out += `<span class="blank recall-blank" aria-label="回想第 ${k+1} 空">${"＿".repeat(Math.min(6, Math.max(2, sp.a.length)))}</span>`;
     } else if(!c.checked){
       const w = Math.min(18, Math.max(3, sp.a.length + 1));
       out += `<input class="fill" id="fill-${k}" data-fi="${k}" value="${esc(c.vals[k] || "")}" style="width:${w}em;max-width:100%;box-sizing:border-box" inputmode="text" ${k===0 && !matchMedia("(pointer:coarse)").matches?"autofocus":""} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${k === c.shown.length - 1 ? "done" : "next"}" aria-label="第 ${k + 1} 空">`;
     } else if(c.res[i]){
       out += `<span class="blank shown ok">${esc(sp.a)}</span>`;
     } else {
-      out += `${c.vals[k] ? `<span class="mine">${esc(c.vals[k])}</span>` : ""}<span class="blank shown">${esc(sp.a)}</span>`;
+      out += `${String(c.vals[k] || "").trim() ? `<span class="mine" aria-label="答错：${esc(c.vals[k])}">${esc(c.vals[k])}</span>` : `<span class="blank-state missed">未填</span>`}<span class="blank shown need-review" aria-label="正确答案：${esc(sp.a)}">${esc(sp.a)}</span>`;
     }
     pos = sp.e;
   });
@@ -635,8 +637,8 @@ function suspectScore(q){
   if((S.cfg.clozes || {})[q.i]) s -= 9;
   return s;
 }
-const PRAISE_OK = ["稳稳拿下", "记得很牢", "漂亮", "这一分拿到手", "又熟了一点", "手感正好"];
-const PRAISE_BAD = ["没关系，答案已经记住", "差一点，下次就对", "这题过几题还会再来", "先看清绿色的答案"];
+const PRAISE_OK = ["本次答对了", "这次回想成功", "继续按间隔复习"];
+const PRAISE_BAD = ["先看清正确答案，再遮住回想", "对照解析，找出混淆的地方"];
 function praiseLine(ok){
   const arr = ok ? PRAISE_OK : PRAISE_BAD;
   return arr[Math.floor(Math.random() * arr.length)];
@@ -1679,7 +1681,7 @@ function applyStudyResult(id,flag,g,right){
   }
   (S.cfg.rehearsals||={})[id]=[Math.max(Date.now(),(S.cfg.rehearsals?.[id]?.[0]||0)+1,S.cfg.relearning?.[id]?.at||0),g];markCfg();
 }
-function packStudyCard(c){return JSON.stringify({...c,bank:null,pool:c.orderFor?c.pool:null,edit:null},(_,v)=>v instanceof Set?{$set:[...v]}:v);}
+function packStudyCard(c){const {memoryRecall,...card}=c;return JSON.stringify({...card,bank:null,pool:c.orderFor?c.pool:null,edit:null},(_,v)=>v instanceof Set?{$set:[...v]}:v);}
 function unpackStudyCard(text){try{return JSON.parse(text,(_,v)=>v&&Array.isArray(v.$set)?new Set(v.$set):v);}catch{return null;}}
 function pendingStudyResult(s){const p=s?.pendingAnswer;return p&&p.pos===s.pos&&p.id===qId(s.queue[s.pos]||'')?p:null;}
 function commitStudyResult(s,id,flag,g,right){
@@ -2102,8 +2104,9 @@ function viewStudy(review=null){
         body += `<div class="grades two"><button class="grade g1" data-next="1" data-ok="1">有点不熟<small>按间隔再练</small></button><button class="grade g2" data-next="2" data-ok="1">会了</button></div>`;
       } else {
         const wrong = c.shown.filter(i => !c.res[i]).length;
+        const missed = c.shown.filter((i,k) => !c.res[i] && !String(c.vals[k] || "").trim()).length;
         const touched = c.vals.some(v => String(v || "").trim());
-        body += `<div class="verdict bad"><span class="lamp red"></span>${touched ? `有 ${wrong} 个空不对，绿色是正确答案` : "正确答案已经填上，先记一遍"}</div>`;
+        body += `<div class="verdict bad"><span class="lamp red"></span>${[missed ? `漏填 ${missed} 空` : "", wrong>missed ? `答错 ${wrong-missed} 空` : ""].filter(Boolean).join(" · ")}，红色是需复习的正确答案</div>`;
         if(c.praise) body += `<div class="praise bad">✦ ${esc(c.praise.text)}</div>`;
         body += SourceExplanations.html(q,{shownText:c.data.text});
         body += `<button class="btn primary" data-next="0" data-ok="0">下一题</button>`;
@@ -2141,6 +2144,14 @@ function viewStudy(review=null){
     else body += ``;
   }
   const revealed=c.answered || c.checked || c.reveal;
+  if(revealed && !review && !historyReview(s)){
+    if(c.memoryRecall){
+      const prompt=q.k === "f" && c.data ? clozeCardHTML(c.data,c) : esc(q.ask || q.q);
+      const choices=["c","m"].includes(q.k) ? `<div class="memory-options" aria-label="备选项">${(q.o || []).map((o,i)=>`<div class="memory-option"><span>${LETTERS[i]}.</span><span>${esc(o)}</span></div>`).join("")}</div>` : "";
+      return `${topbar(s)}<article class="sheet card memory-recall"><div class="question-label">回想答案</div><div class="stem">${prompt}</div>${choices}<button class="btn primary" data-memory-return>对照答案</button></article>`;
+    }
+    body += `<button class="cloze-link memory-toggle" data-memory-recall>遮住答案回想</button>`;
+  }
   const more = studyMoreHTML(q,revealed);
   return `${topbar(s)}<article class="sheet card">${chip}${body}${more}</article>`;
 }
@@ -2387,6 +2398,7 @@ function viewSettings(){
     <div class="field"><label for="s-rev">考前几天侧重复习</label><select id="s-rev">${[0,1,2,3,4,5,6].map(n => `<option value="${n}" ${+S.cfg.rev === n ? "selected" : ""}>${n} 天</option>`).join("")}</select></div>
     <div class="field"><label>字号</label><div class="fs-row" role="group" aria-label="字号">${[[0.85,"小"],[0.95,"标准"],[1.1,"大"],[1.25,"特大"]].map(([v,t]) => `<button class="btn" data-fs="${v}" aria-pressed="${Math.abs((Number(S.cfg.fs)||0.95)-v)<0.01}">${t}</button>`).join("")}</div></div>
     <div class="font-preview" aria-label="字号预览">认真读题，按自己的节奏学习。</div>
+    <details class="memory-help"><summary>怎样练更容易记住</summary><p>先独立回忆，再核对答案和原因；错题按间隔重现，答对题延后复习。蒙对仍标记不熟。遮住答案回想只帮助巩固，不改变本次判分。</p><p><a href="https://www.retrievalpractice.org/feedback" target="_blank" rel="noopener">提取练习与反馈</a> · <a href="https://www.retrievalpractice.org/spacing" target="_blank" rel="noopener">间隔复习</a></p></details>
   </div>
   ${feedbackSettingsHTML()}
   <div class="sheet"><div class="field"><label>挖空标注</label><span class="note">已标注 ${Object.keys(S.cfg.clozes || {}).length} 道</span>
@@ -2557,8 +2569,12 @@ app.addEventListener("click", e => {
       c.praise = {text:"正确顺序已经列出，先读一遍", bad:true};
       render(); return;
     }
+    if(t.hasAttribute("data-memory-recall") || t.hasAttribute("data-memory-return")){
+      c.memoryRecall=t.hasAttribute("data-memory-recall");render();
+      requestAnimationFrame(()=>app.querySelector(c.memoryRecall ? "[data-memory-return]" : "[data-memory-recall]")?.focus({preventScroll:true}));return;
+    }
     if(t.hasAttribute("data-check")){ readFills(c); checkCloze(q, c); c.praise = {text:praiseLine(c.allOk), bad:!c.allOk}; render(); buzz(c.allOk ? 14 : [10,50,10]); if(c.allOk) floatXP("+3 光点"); focusFillContinue(c); return; }
-    if(t.hasAttribute("data-giveup")){ readFills(c); c.shown.forEach(i => c.res[i] = false); c.checked = true; c.allOk = false; c.praise = {text:"答案已经填好，先读一遍", bad:true}; render(); focusFillContinue(c); return; }
+    if(t.hasAttribute("data-giveup")){ readFills(c); c.shown.forEach(i => c.res[i] = false); c.checked = true; c.allOk = false; c.praise = {text:"先看清正确答案，再遮住回想", bad:true}; render(); focusFillContinue(c); return; }
     if(t.hasAttribute("data-override")){ c.override = true; render(); focusFillContinue(c); return; }
     if(t.hasAttribute("data-edit-cloze")){ const dd = clozeData(q); c.edit = {text:dd.text, marks:dd.spans.map(sp => [sp.s, sp.e]), pick:null}; render(); return; }
     if(t.hasAttribute("data-cloze-cancel")){ c.edit = null; render(); return; }

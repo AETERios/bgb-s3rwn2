@@ -16,3 +16,13 @@ nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--tint-g
 .font-preview{font-family:var(--f-body);font-size:calc(20px * var(--fs,.95));line-height:1.75;font-weight:400;color:var(--ink);padding-top:14px;border-top:1px solid var(--rule)}
 .blank.shown{font-weight:500;background:transparent}
 .corr{border-color:var(--rule);background:var(--sheet)}
+
+/* r83: explicit error feedback and optional retrieval after feedback. */
+.blank-state.missed{display:inline-block;vertical-align:baseline;color:var(--sig-red);background:var(--tint-red);border:1px solid currentColor;border-radius:4px;padding:0 4px;margin:0 3px 0 0;font-size:.65em;line-height:1.6;font-weight:500;text-decoration:none}
+.blank.shown.need-review{color:var(--sig-red);border-bottom-color:var(--sig-red);background:transparent}
+.recall-blank{color:transparent;min-width:3em;border-bottom-color:var(--rule)}
+.memory-toggle{text-align:left;align-self:flex-start;font-size:14px;min-height:44px}
+.memory-help{font-size:14px;color:var(--ink-2);line-height:1.75}
+.memory-help summary{cursor:pointer;padding:10px 0}.memory-help p{margin:8px 0}
+
+.memory-options{display:grid;gap:12px;font-size:calc(18px * var(--fs,.95));line-height:1.6}.memory-option{display:flex;gap:10px;align-items:baseline}.memory-option>span:first-child{color:var(--ink-2);flex:0 0 20px}

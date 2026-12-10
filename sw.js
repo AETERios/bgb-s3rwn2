@@ -1,5 +1,5 @@
-const CACHE="jdbg-app-shiguang-unified-20261211-v10-r82";
-const CORE=["./xingce-bank.js?v=20261210-r81","./xingce-data.json","./mock-exam.js?v=20261210-r81","./mock-exam.css?v=20261211-r82","./index.html","./design-v3.css?v=20261211-r82","./interaction.css?v=20261211-r82","./study-ui.js?v=20261210-r77","./progress-sync.js?v=20261203-r57","./focus-companion.js?v=20261128-r23","./topic-practice.js?v=20261210-r74","./source-explanations.js?v=20261210-r74","./bank-explanations.js?v=20261210-r74","./topic-data.json","./explanation-evidence.json"];
+const CACHE="jdbg-app-shiguang-unified-20261211-v10-r83";
+const CORE=["./xingce-bank.js?v=20261210-r81","./xingce-data.json","./mock-exam.js?v=20261210-r81","./mock-exam.css?v=20261211-r82","./index.html","./design-v3.css?v=20261211-r83","./interaction.css?v=20261211-r82","./study-ui.js?v=20261210-r77","./progress-sync.js?v=20261203-r57","./focus-companion.js?v=20261128-r23","./topic-practice.js?v=20261210-r74","./source-explanations.js?v=20261210-r74","./bank-explanations.js?v=20261210-r74","./topic-data.json","./explanation-evidence.json"];
 const GUIDE=["./guide.html","./guide.css","./guide.js","./guide-data.json"];
 const DESKTOP=["./desktop.html","./desktop.css?v=20261129-r43","./desktop.js?v=20261129-r43","./audit/jidiao-merged-20261126/collection-data.json?v=20261129-r38"];
 const OPTIONAL=["./易混考点分类速查.md","./manifest.webmanifest","./icon-180-v3.png","./icon-192-v3.png","./icon-512-v3.png"];
