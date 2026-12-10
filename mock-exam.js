@@ -2,6 +2,11 @@
 "use strict";
 const MockExam = (() => {
   const KEY="shiguang-mock-exam-v1", RULES={professional:60,quality:40,total:100,minutes:60};
+  function sources(){return {professional:"专业（各项规章）",quality:"素质（公共＋党口）",jidiao:"机调合并背诵",operations:"运用专业资料",...BANK_NAMES};}
+  const DEFAULT_ROWS=[{source:"professional",weight:60},{source:"quality",weight:40}];
+  function config(){const d=data();d.schemes ||= [];return d.config ||= {name:"",rows:clone(DEFAULT_ROWS),selected:"default"};}
+  const sourceLabel=source=>sources()[source]||source;
+  function validRows(rows){return Array.isArray(rows)&&rows.length>0&&rows.every(r=>sources()[r.source]&&Number.isInteger(r.weight)&&r.weight>=0&&r.weight<=100)&&rows.reduce((n,r)=>n+r.weight,0)===100&&new Set(rows.map(r=>r.source)).size===rows.length;}
   const KINDS={c:"单选",m:"多选",j:"判断",f:"填空"};
   const REGULATIONS=new Set(["technical","operation","transport-dispatch","loco-dispatch","accident","rescue"]);
   let store, reviewing=null, reviewPos=0, wrongOnly=false, submitting=false, timer=null, lastFocus=0;
@@ -17,6 +22,7 @@ const MockExam = (() => {
     catch{toast("试卷未能保存，请保持页面打开");return false;}
   }
   function category(q){
+    if(q.xc)return null;
     const scope=questionScope(q.i),subjects=scope.subjects||[];
     if(q.b==="P"||scope.publicKnowledge||subjects.some(s=>s==="party"||s==="current-affairs"))return "quality";
     if(q.g!=="misc"&&(subjects.some(s=>REGULATIONS.has(s))||/《[^》]*(?:规程|规则|细则|办法|行规|技规|机统规|机调规|运规)[^》]*》/.test(q.q+" "+(q.t||""))))return "professional";
@@ -50,14 +56,40 @@ const MockExam = (() => {
     const item={i:q.i,k:q.k,q:q.q,a:clone(q.a),group};
     if(q.o)item.o=q.o.slice();if(q._ask)item.ask=q._ask;if(q.x)item.x=q.x;
     if(q.y)item.y=clone(q.y);
+    if(q.xc){item.xc=q.xc;item.origin=q.origin;}
     if(q.k==="f")item.cloze=clone(clozeData(q));
     return item;
   }
-  function build(types=data().types,now=Date.now()){
-    const pool=pools(types);
-    for(const group of ["professional","quality"]){if(pool[group].length<RULES[group])throw Error(`${group==="professional"?"专业":"素质"}可用题不足 ${RULES[group]} 道，请增加题型`);}
-    const questions=[...shuffle(pool.professional).slice(0,RULES.professional).map(q=>snapshot(q,"professional")),...shuffle(pool.quality).slice(0,RULES.quality).map(q=>snapshot(q,"quality"))];
-    return {id:"exam-"+now+"-"+Math.random().toString(36).slice(2,8),startedAt:now,deadline:now+RULES.minutes*60000,status:"running",pos:0,questions,answers:{},rules:{...RULES},types:types.slice()};
+  function sourcePool(source,types){
+    const originals=source==="jidiao"?JIDIAO.practiceIds.map(id=>QMAP.get(id)):QS;
+    const seen=new Set(),result=[];
+    for(const original of originals){
+      if(!original||!types.includes(original.k)||!validQuestion(original))continue;
+      const matches=source==="professional"||source==="quality"?category(original)===source:source==="jidiao"?true:source==="operations"?operationsMaterial(original):original.b===source;
+      if(!matches)continue;
+      const q=studyQuestion(original),key=fingerprint(q);if(seen.has(key))continue;seen.add(key);result.push({key,q});
+    }
+    return result;
+  }
+  function build(types=data().types,now=Date.now(),rows=config().rows){
+    if(!validRows(rows))throw Error("请设置题库比例，合计须为 100%");
+    if(!types.length)throw Error("请至少选择一种题型");
+    const active=rows.filter(r=>r.weight>0),candidates=active.map(r=>shuffle(sourcePool(r.source,types)));
+    active.forEach((r,i)=>{if(candidates[i].length<r.weight)throw Error(`${sourceLabel(r.source)}可用题 ${candidates[i].length} 道，不足 ${r.weight} 道，请调整比例或题型`);});
+    // Match 100 slots to unique question fingerprints; reassignment handles overlapping banks.
+    const slots=active.flatMap((r,row)=>Array.from({length:r.weight},()=>row)),owners=new Map(),chosen=[];
+    function assign(slot,seen){
+      for(const candidate of candidates[slots[slot]]){
+        if(seen.has(candidate.key))continue;seen.add(candidate.key);
+        const previous=owners.get(candidate.key);
+        if(previous===undefined||assign(previous,seen)){owners.set(candidate.key,slot);chosen[slot]=candidate.q;return true;}
+      }
+      return false;
+    }
+    const order=slots.map((_,i)=>i).sort((a,b)=>candidates[slots[a]].length/active[slots[a]].weight-candidates[slots[b]].length/active[slots[b]].weight);
+    for(const slot of order)if(!assign(slot,new Set()))throw Error("题库间有重复题，去重后不足 100 道，请调整比例或题型");
+    const questions=chosen.map((q,i)=>snapshot(q,active[slots[i]].source));
+    return {id:"exam-"+now+"-"+Math.random().toString(36).slice(2,8),startedAt:now,deadline:now+RULES.minutes*60000,status:"running",pos:0,questions,answers:{},rules:{...RULES,distribution:clone(active)},schemeName:config().selected==="default"?"专业 60 / 素质 40":config().name||"自定义试卷",types:types.slice()};
   }
   function hasAnswer(q,value){
     if(q.k==="f")return Array.isArray(value)&&q.cloze.spans.every((_,i)=>String(value[i]||"").trim());
@@ -84,13 +116,19 @@ const MockExam = (() => {
   const time=seconds=>Math.floor(seconds/60).toString().padStart(2,"0")+":"+(seconds%60).toString().padStart(2,"0");
   const date=ms=>new Intl.DateTimeFormat("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(ms);
   function open(){if(ui.studying)pauseStudy();ui.annotating=false;ui.tab="exam";reviewing=null;submitting=false;if(data().current)data().current.opened=false;expire();render();window.scrollTo(0,0);}
+  function settingsHTML(){
+    const c=config(),sum=c.rows.reduce((n,r)=>n+r.weight,0);
+    return `<div class="exam-scheme"><label for="exam-scheme">考试方案</label><select id="exam-scheme" data-exam-scheme><option value="" ${!c.selected?"selected":""}>当前设置</option><option value="default" ${c.selected==="default"?"selected":""}>专业 60 / 素质 40</option>${data().schemes.map(p=>`<option value="${esc(p.id)}" ${c.selected===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div>
+    <fieldset class="exam-allocation"><legend>题库比例</legend>${c.rows.map((r,i)=>`<div class="exam-allocation-row"><select data-exam-source="${i}" aria-label="第 ${i+1} 项题库">${Object.entries(sources()).map(([key,label])=>`<option value="${key}" ${r.source===key?"selected":""}>${esc(label)}</option>`).join("")}</select><label><input type="number" min="0" max="100" step="1" inputmode="numeric" data-exam-weight="${i}" aria-label="${esc(sourceLabel(r.source))}百分比" value="${r.weight}"><span>%</span></label><button class="btn" data-exam-remove="${i}" aria-label="移除第 ${i+1} 项题库" ${c.rows.length===1?"disabled":""}>×</button></div>`).join("")}<div class="exam-allocation-footer"><button class="btn" data-exam-add ${c.rows.length>=Object.keys(sources()).length?"disabled":""}>＋ 添加题库</button><span data-exam-total role="status">合计 ${sum}% · ${sum} 道</span></div></fieldset>
+    <details class="exam-save-scheme"><summary>保存为考试方案</summary><div><input maxlength="32" data-exam-name aria-label="考试方案名称" placeholder="考试名称" value="${esc(c.name)}"><button class="btn" data-exam-save>保存</button>${data().schemes.some(p=>p.id===c.selected)?'<button class="btn" data-exam-delete>删除</button>':""}</div></details>`;
+  }
   function home(){
     const current=data().current;
     return `<section class="exam-setup"><div class="exam-heading"><h1>模拟试卷</h1><button class="btn" data-exam-home>返回</button></div>
-      <div class="exam-format" aria-label="100 道，100 分，60 分钟"><span><strong>100</strong> 道</span><span><strong>100</strong> 分</span><span><strong>60</strong> 分钟</span></div><p class="exam-distribution">专业 60 道 <span aria-hidden="true">/</span> 素质 40 道</p>
-      <p class="note">专业：各项规章　素质：公共、党口</p>
-      ${current?`<div class="exam-resume"><p>已答 ${answeredCount(current)} / 100 · 剩余 <span data-exam-countdown>${time(remaining(current))}</span></p><button class="btn primary" data-exam-resume>继续考试</button><p class="note">离开页面仍计时</p></div>`:`<fieldset class="exam-types"><legend>题型</legend>${Object.entries(KINDS).map(([k,label])=>`<label><input type="checkbox" data-exam-type="${k}" ${data().types.includes(k)?"checked":""}>${label}</label>`).join("")}</fieldset><button class="btn primary" data-exam-start>开始考试</button><p class="note">每题 1 分；多选题全部选对得分。离开页面仍计时。</p>`}
-      ${data().history.length?`<section class="exam-history"><h2>考试记录</h2>${data().history.map(p=>`<button class="exam-history-item" data-exam-record="${esc(p.id)}"><span>${date(p.startedAt)}</span><strong>${p.score} 分</strong><span>查看</span></button>`).join("")}</section>`:""}</section>`;
+      <div class="exam-format" aria-label="100 道，100 分，60 分钟"><span><strong>100</strong> 道</span><span><strong>100</strong> 分</span><span><strong>60</strong> 分钟</span></div>
+      ${current?`<div class="exam-resume"><p>已答 ${answeredCount(current)} / 100 · 剩余 <span data-exam-countdown>${time(remaining(current))}</span></p><button class="btn primary" data-exam-resume>继续考试</button><p class="note">离开页面仍计时</p></div>`:`${settingsHTML()}<fieldset class="exam-types"><legend>题型</legend>${Object.entries(KINDS).map(([k,label])=>`<label><input type="checkbox" data-exam-type="${k}" ${data().types.includes(k)?"checked":""}>${label}</label>`).join("")}</fieldset><button class="btn primary" data-exam-start ${!validRows(config().rows)?"disabled":""}>开始考试</button><p class="note">每题 1 分；多选题全部选对得分。离开页面仍计时。</p>`}
+      ${XingceBank.error?`<p class="note">${esc(XingceBank.error)}</p>`:""}
+      ${data().history.length?`<section class="exam-history"><h2>考试记录</h2>${data().history.map(p=>`<button class="exam-history-item" data-exam-record="${esc(p.id)}"><span>${date(p.startedAt)}${p.schemeName?`<small>${esc(p.schemeName)}</small>`:""}</span><strong>${p.score} 分</strong><span>查看</span></button>`).join("")}</section>`:""}</section>`;
   }
   function answerText(q,value){
     if(!hasAnswer(q,value)){
@@ -133,12 +171,13 @@ const MockExam = (() => {
     return `<div class="exam-running"><header class="exam-top"><button class="btn" ${review?"data-exam-summary":"data-exam-leave"}>${review?"成绩":"暂离"}</button>${review?`<span>试卷复盘</span>`:`<time data-exam-countdown aria-label="考试剩余时间">${time(remaining(paper))}</time>`}<button class="btn" ${review?"data-exam-index":"data-exam-submit"}>${review?"答题卡":"交卷"}</button></header>
       <div class="exam-progress" role="progressbar" aria-label="已答题数" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${filled}" style="--exam-progress:${filled}%"><span></span></div>
       ${submitting?`<section class="exam-submit"><p>${filled<100?`还有 ${100-filled} 道未答完，`:""}确认交卷？</p><div class="row"><button class="btn" data-exam-cancel-submit>继续作答</button><button class="btn primary" data-exam-finish>确认交卷</button></div></section>`:""}
-      <article class="exam-question" tabindex="-1"><p class="exam-question-label">${q.group==="professional"?"专业":"素质"} · ${KINDS[q.k]} <span>${pos+1} / 100</span></p>${content}${status}</article>
+      <article class="exam-question" tabindex="-1"><p class="exam-question-label">${esc(sourceLabel(q.group))} · ${KINDS[q.k]} <span>${pos+1} / 100</span></p>${content}${status}</article>
       <details class="exam-card"><summary>答题卡 · ${review?`答对 ${paper.score}`:`已答 ${filled}`} / 100</summary><div class="exam-grid">${paper.questions.map((item,i)=>`<button class="${i===pos?"current ":""}${review?(paper.results[i]?"correct":"incorrect"):hasAnswer(item,paper.answers[i])?"answered":""}" data-exam-goto="${i}" aria-label="第 ${i+1} 题，${review?(paper.results[i]?"正确":"错误"):hasAnswer(item,paper.answers[i])?"已答":"未答"}" ${i===pos?'aria-current="step"':""}>${i+1}</button>`).join("")}</div></details>${navigation(paper,pos,review)}</div>`;
   }
   function summary(paper){
-    const professional=paper.questions.reduce((n,q,i)=>n+(q.group==="professional"&&paper.results[i]?1:0),0),quality=paper.score-professional;
-    return `<section class="exam-summary"><div class="exam-heading"><h1>考试成绩</h1><button class="btn" data-exam-setup>返回</button></div><p class="exam-score"><strong>${paper.score}</strong><span> / 100 分</span></p><p>专业 ${professional} / 60　素质 ${quality} / 40</p><p class="note">${date(paper.startedAt)} · 用时 ${Math.ceil(paper.elapsed/60000)} 分钟${paper.automatic?" · 时间到，已自动交卷":""}</p><div class="row"><button class="btn primary" data-exam-review="all">查看试卷</button>${paper.score<100?`<button class="btn" data-exam-review="wrong">只看错题 · ${100-paper.score}</button>`:""}</div></section>`;
+    const distribution=paper.rules.distribution||DEFAULT_ROWS.map(r=>({...r}));
+    const scores=distribution.map(r=>{const right=paper.questions.reduce((n,q,i)=>n+(q.group===r.source&&paper.results[i]?1:0),0);return `<span>${esc(sourceLabel(r.source))} ${right} / ${r.weight}</span>`;}).join("");
+    return `<section class="exam-summary"><div class="exam-heading"><h1>考试成绩</h1><button class="btn" data-exam-setup>返回</button></div><p class="exam-score"><strong>${paper.score}</strong><span> / 100 分</span></p><div class="exam-group-scores">${scores}</div><p class="note">${date(paper.startedAt)} · 用时 ${Math.ceil(paper.elapsed/60000)} 分钟${paper.automatic?" · 时间到，已自动交卷":""}</p><div class="row"><button class="btn primary" data-exam-review="all">查看试卷</button>${paper.score<100?`<button class="btn" data-exam-review="wrong">只看错题 · ${100-paper.score}</button>`:""}</div></section>`;
   }
   function view(){
     expire();
@@ -160,6 +199,21 @@ const MockExam = (() => {
     const current=data().current,paper=selectedPaper();
     if(key==="examHome"||key==="examLeave"){submitting=false;if(current){current.opened=false;save();}ui.tab="today";redraw();return true;}
     if(key==="examSetup"){reviewing=null;submitting=false;if(current){current.opened=false;save();}redraw();return true;}
+    if(["examAdd","examRemove","examSave","examDelete"].includes(key)){
+      if(current)return true;
+      const c=config();
+      if(key==="examAdd"){const source=Object.keys(sources()).find(k=>!c.rows.some(r=>r.source===k));if(source)c.rows.push({source,weight:0});c.selected="";}
+      if(key==="examRemove"&&c.rows.length>1){c.rows.splice(Number(button.dataset.examRemove),1);c.selected="";}
+      if(key==="examSave"){
+        if(!validRows(c.rows)){toast("题库比例须合计 100%");return true;}
+        const name=c.name.trim();if(!name){toast("请填写考试名称");app.querySelector('[data-exam-name]')?.focus();return true;}
+        let scheme=data().schemes.find(p=>p.id===c.selected)||data().schemes.find(p=>p.name===name);
+        if(!scheme){scheme={id:"scheme-"+Date.now()+"-"+Math.random().toString(36).slice(2,6)};data().schemes.push(scheme);}
+        Object.assign(scheme,{name,rows:clone(c.rows)});c.name=name;c.selected=scheme.id;toast("方案已保存");
+      }
+      if(key==="examDelete"){data().schemes=data().schemes.filter(p=>p.id!==c.selected);c.selected="";}
+      save();redraw();return true;
+    }
     if(key==="examStart"){
       if(current)return true;
       try{const next=build();data().current=next;next.opened=true;reviewing=null;save();redraw(true);}catch(error){toast(error.message);}return true;
@@ -217,10 +271,23 @@ const MockExam = (() => {
   });
   window.visualViewport?.addEventListener('resize',()=>requestAnimationFrame(revealFill));
   document.addEventListener('change',e=>{
+    if(ui.tab==="exam"&&!data().current){
+      const c=config();
+      if(e.target.matches('[data-exam-scheme]')){const id=e.target.value,p=data().schemes.find(p=>p.id===id);if(id==="default"){c.rows=clone(DEFAULT_ROWS);c.name="";}else if(p){c.rows=clone(p.rows);c.name=p.name;}c.selected=id;save();redraw();return;}
+      if(e.target.matches('[data-exam-source]')){const i=Number(e.target.dataset.examSource),source=e.target.value;if(c.rows.some((r,n)=>n!==i&&r.source===source)){toast("该题库已添加");redraw();return;}c.rows[i].source=source;c.selected="";save();redraw();return;}
+    }
     const type=e.target.dataset.examType;if(!type||ui.tab!=="exam")return;
     const types=new Set(data().types);e.target.checked?types.add(type):types.delete(type);data().types=[...types];save();
   });
   document.addEventListener('input',e=>{
+    if(ui.tab==="exam"&&!data().current){
+      if(e.target.matches('[data-exam-name]')){config().name=e.target.value;save();return;}
+      if(e.target.matches('[data-exam-weight]')){
+        const c=config(),i=Number(e.target.dataset.examWeight);c.rows[i].weight=e.target.value===""?0:Number(e.target.value);c.selected="";
+        const sum=c.rows.reduce((n,r)=>n+r.weight,0),label=app.querySelector('[data-exam-total]');if(label)label.textContent=`合计 ${sum}% · ${sum} 道`;
+        const start=app.querySelector('[data-exam-start]');if(start)start.disabled=!validRows(c.rows);const select=app.querySelector('[data-exam-scheme]');if(select)select.value="";save();return;
+      }
+    }
     if(!e.target.matches('.exam-fill')||ui.tab!=="exam"||reviewing)return;
     if(expire()){redraw();return;}const paper=data().current;if(!paper)return;
     const values=paper.answers[paper.pos]||[];values[Number(e.target.dataset.examFill)]=e.target.value;paper.answers[paper.pos]=values;save();const progress=app.querySelector('.exam-progress');if(progress){progress.style.setProperty('--exam-progress',answeredCount(paper)+'%');progress.setAttribute('aria-valuenow',answeredCount(paper));}const count=app.querySelector('.exam-card summary');if(count)count.textContent=`答题卡 · 已答 ${answeredCount(paper)} / 100`;const tile=app.querySelector(`.exam-grid [data-exam-goto="${paper.pos}"]`);if(tile){const done=hasAnswer(paper.questions[paper.pos],values);tile.classList.toggle('answered',done);tile.setAttribute('aria-label',`第 ${paper.pos+1} 题，${done?'已答':'未答'}`);}
@@ -244,5 +311,5 @@ const MockExam = (() => {
   });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&store?.current)tick();});
   window.addEventListener('storage',e=>{if(e.key===KEY){store=null;reviewing=null;if(typeof ui!=="undefined"&&ui.tab==="exam")redraw();}});
-  return {open,view,mount,handleClick,category,pools,build,hasAnswer,isCorrect};
+  return {open,view,mount,handleClick,category,pools,build,hasAnswer,isCorrect,sourcePool,validRows};
 })();

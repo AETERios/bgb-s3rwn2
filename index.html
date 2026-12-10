@@ -350,7 +350,7 @@ body.kb-open .study-head .study-head-count{display:none}
 </style>
 <link rel="stylesheet" href="design-v3.css">
 <link rel="stylesheet" href="interaction.css?v=20261210-r77">
-<link rel="stylesheet" href="mock-exam.css?v=20261210-r79">
+<link rel="stylesheet" href="mock-exam.css?v=20261210-r80">
 
 <div class="wrap" id="app">
   <div class="loading" id="boot">
@@ -377,7 +377,8 @@ body.kb-open .study-head .study-head-count{display:none}
 <script id="seed-data" type="application/json">{"cfg":{"bank":"all","scope":"core","cap":0,"exam":"2026-11-27","heard":{},"rev":4,"start":"2026-11-08","u":0},"recs":{},"log":{},"sess":null}</script>
 <script src="./progress-sync.js?v=20261203-r57"></script>
 <script src="study-ui.js?v=20261210-r77"></script>
-<script src="mock-exam.js?v=20261210-r79"></script>
+<script src="xingce-bank.js?v=20261210-r80"></script>
+<script src="mock-exam.js?v=20261210-r80"></script>
 <script src="./topic-practice.js?v=20261210-r74"></script>
 <script src="./bank-explanations.js?v=20261210-r74"></script>
 <script src="./source-explanations.js?v=20261210-r74"></script>
@@ -385,7 +386,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261210-v10-r79";
+const APP_VERSION = "shiguang-unified-20261210-v10-r80";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -435,9 +436,11 @@ const AUDIO = [];
 const HOT = {"U-N-K0001":[1,1],"U-N-K0002":[2,10],"U-N-K0004":[2,4],"U-N-K0006":[1,1],"U-N-K0007":[2,12],"U-N-K0008":[1,1],"U-N-K0009":[2,4],"U-N-K0010":[2,4],"U-N-K0011":[2,4],"U-N-K0012":[2,5],"U-N-K0013":[2,5],"U-N-K0014":[1,2],"U-N-K0015":[1,2],"U-N-K0016":[1,2],"U-N-K0017":[1,1],"U-N-K0018":[2,7],"U-N-K0019":[2,5],"U-N-K0020":[2,6],"U-N-K0024":[2,4],"U-N-K0025":[1,2],"U-N-K0026":[1,2],"U-N-K0027":[2,2],"U-N-K0028":[2,6],"U-N-K0029":[2,11],"U-N-K0030":[2,8],"U-N-K0031":[2,4],"U-N-K0033":[0,0],"U-N-K0034":[2,6],"U-N-K0035":[0,0],"U-N-K0036":[2,12],"U-N-K0037":[2,3],"U-N-K0040":[2,15],"U-N-K0041":[2,2],"U-N-K0042":[2,8],"U-N-K0043":[2,13],"U-N-K0044":[2,3],"U-N-K0045":[2,10],"U-N-K0046":[2,15],"U-N-K0047":[2,19],"U-N-K0048":[2,18],"U-N-K0049":[2,5],"U-N-K0050":[2,3],"U-N-K0051":[2,9],"U-N-K0052":[2,8],"U-N-K0053":[2,29],"U-N-K0054":[2,16],"U-N-K0055":[2,12],"U-N-K0056":[0,0],"U-N-K0059":[1,1],"U-N-K0060":[0,0],"U-N-K0061":[2,2],"U-N-K0062":[1,1],"U-N-K0065":[1,1],"U-N-K0068":[0,0],"U-N-K0069":[0,0],"U-N-K0071":[2,10],"U-N-K0072":[1,1],"U-N-K0074":[2,14],"U-N-K0075":[2,5],"U-N-K0076":[2,22],"U-N-K0077":[2,6],"U-N-K0078":[2,23],"U-N-K0079":[2,10],"U-N-K0080":[2,6],"U-N-K0081":[2,10],"U-N-K0082":[2,4],"U-N-K0083":[1,1],"U-N-K0084":[2,26],"U-N-K0085":[2,23],"U-N-K0086":[2,19],"U-N-K0087":[2,4],"U-N-K0089":[2,38],"U-N-K0090":[2,19],"U-N-K0091":[2,8],"U-N-K0092":[2,2],"U-N-K0093":[2,16],"U-N-K0095":[2,10],"U-N-K0096":[2,3],"U-N-K0097":[2,2],"U-N-K0098":[2,2],"U-N-K0099":[1,1],};
 const DEFAULT_CFG = {exam:"2026-11-27", start:"2026-11-08", rev:4, bank:"key", scope:"all", cap:0, heard:{}, u:0, fs:0.95, objectiveOnly:1, learnFirst:0, mnemonics:{}};
 
-const BANK_NAMES = {W:"新Word（机调）", N:"新增：背规100＋补充1＋技能认定", B:"2023背规（铁路技术管理规程）", P:"党建（含公共知识）", C:"2023竞赛（客观题、其他背规、指标计算）", O:"考试宝运用机考", S:"运用专业资料＋公开补充", J:"技规题库（2026-11）", G:"事规题库（2026-11）"};
+const BANK_NAMES = {
+  XP:"行测·政治理论", XC:"行测·常识判断",W:"新Word（机调）", N:"新增：背规100＋补充1＋技能认定", B:"2023背规（铁路技术管理规程）", P:"党建（含公共知识）", C:"2023竞赛（客观题、其他背规、指标计算）", O:"考试宝运用机考", S:"运用专业资料＋公开补充", J:"技规题库（2026-11）", G:"事规题库（2026-11）"};
 const BANK_SETS = {focus:["W","N","B","P"], all:["W","N","B","P","C","O","S","J","G"], W:["W"], N:["N"], B:["B"], P:["P"], C:["C"], O:["O"], S:["S"], J:["J"], G:["G"]};
-const BANK_LABEL = {jidiao:"机调合并背诵（独立题库）",operations:"运用资料（独立题库）",key:"重点题库", misc:"操规（不考）", professional:"重点题库", party:"重点题库", all:"全部题库", focus:"重点题库", W:BANK_NAMES.W, N:BANK_NAMES.N, B:BANK_NAMES.B, P:BANK_NAMES.P, C:BANK_NAMES.C, O:BANK_NAMES.O, S:BANK_NAMES.S, J:BANK_NAMES.J, G:BANK_NAMES.G};
+const BANK_LABEL = {
+  XP:BANK_NAMES.XP, XC:BANK_NAMES.XC,jidiao:"机调合并背诵（独立题库）",operations:"运用资料（独立题库）",key:"重点题库", misc:"操规（不考）", professional:"重点题库", party:"重点题库", all:"全部题库", focus:"重点题库", W:BANK_NAMES.W, N:BANK_NAMES.N, B:BANK_NAMES.B, P:BANK_NAMES.P, C:BANK_NAMES.C, O:BANK_NAMES.O, S:BANK_NAMES.S, J:BANK_NAMES.J, G:BANK_NAMES.G};
 const GROUP = 20, CHUNKS = 8;
 
 /* ===== dates in China time ===== */
@@ -462,7 +465,7 @@ const SCOPE_LABELS = {all:"全部原题 · 不限量学习",core:"备考范围 �
 function studyScope(){ return ["core","pending"].includes(S.cfg.scope) ? S.cfg.scope : "all"; }
 function questionScope(id){ return SCOPE.get(id) || {status:"pending", subjects:[], reason:"缺少范围核对记录"}; }
 function operationsMaterial(q){ return q?.b === "S" && String(q.t || "").startsWith("运用资料·"); }
-function sourceMatches(id, bankKey = S.cfg.bank){ const q = QMAP.get(id); if(!q)return false; if(bankKey === "jidiao")return JM_IDS.has(id); if(q.sourceOnly)return false; if(bankKey === "operations")return operationsMaterial(q); if(bankKey === "key")return q.g !== "misc" && !operationsMaterial(q); if(bankKey === "misc")return q.g === "misc"; return true; }
+function sourceMatches(id, bankKey = S.cfg.bank){ const q = QMAP.get(id); if(!q)return false; if(bankKey === "jidiao")return JM_IDS.has(id); if(q.sourceOnly)return false; if(bankKey === "operations")return operationsMaterial(q); if(bankKey === "XP" || bankKey === "XC")return q.b === bankKey; if(bankKey === "key")return q.g !== "misc" && !q.xc && !operationsMaterial(q); if(bankKey === "misc")return q.g === "misc"; return true; }
 function needsClozeReview(q){ return !!q?.autoCloze?.pending && !(S.cfg.clozes?.[q.i]?.m?.length); }
 function practiceEligible(id, scope = studyScope(), bankKey = S.cfg.bank){ const q = QMAP.get(id); return !!q && !SourceExplanations.isConflict(q) && !q.answerPending && !needsClozeReview(q) && (scope === "all" || questionScope(id).status === scope) && sourceMatches(id, bankKey); }
 function scopeTitle(id){ const e = questionScope(id); const subjects = e.subjects.map(s => SCOPE_SUBJECTS.get(s) || s).join("、"); return SCOPE_LABELS[e.status] + (subjects ? " · " + subjects : ""); }
@@ -659,7 +662,7 @@ function toggleMark(ed, i){
   ed.pick = null;
 }
 function marksText(ed){ return ed.marks.map(([s,e]) => ed.text.slice(s,e)).join(" / "); }
-function scopeBadge(q){ if(needsClozeReview(q)) return `<span class="chip plain">填空知识点待核</span>`; if(q.answerPending) return `<span class="chip plain">原件缺答案 · 待核</span>`; const core = questionScope(q.i).status === "core"; return `<span class="chip ${core ? "scope-core" : "plain"}">${core ? "已纳入" : "归属待核"}</span>`; }
+function scopeBadge(q){ if(q.xc)return ""; if(needsClozeReview(q)) return `<span class="chip plain">填空知识点待核</span>`; if(q.answerPending) return `<span class="chip plain">原件缺答案 · 待核</span>`; const core = questionScope(q.i).status === "core"; return `<span class="chip ${core ? "scope-core" : "plain"}">${core ? "已纳入" : "归属待核"}</span>`; }
 function scopeEvidence(q){
  const e = questionScope(q.i), labels = {"content-classification":"公共知识归类","original-citation":"原件标注出处，原文待核","substantive-text-match":"历史原文实质匹配","reviewed-attribution":"已复审归属","unresolved":"归属待核"};
  const matches = (e.sourceMatches || []).map(m => { const url = /^https:\/\//.test(m.url || "") ? m.url : ""; return '<div>' + esc(m.level === "candidate" ? "候选，未确认" : m.level === "reviewed-attribution" ? "已复审归属" : "实质长句匹配") + ' · ' + esc(m.title) + ' ' + esc(m.article || "") + (m.page ? ' · PDF第' + esc(m.page) + '页' : '') + (url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">查看原件</a>' : '') + '<br>' + esc(m.quote || "") + '<br>' + esc(m.version || "历史版本，未核2026现行修订") + '</div>'; }).join('<hr>');
@@ -681,7 +684,7 @@ function prepareScope(){
  // 统一截止日期规划支持全部、重点、操规；旧 professional/party 归重点。
  if(!S.cfg.deadlinePlanV13){S.cfg.bank="all";S.cfg.scope="all";S.cfg.deadlinePlanV13=1;}
  if(S.cfg.bank === "professional" || S.cfg.bank === "party") S.cfg.bank="key";
- if(!["all","key","misc","operations","jidiao"].includes(S.cfg.bank)) S.cfg.bank = "key";
+ if(!["all","key","misc","operations","jidiao","XP","XC"].includes(S.cfg.bank)) S.cfg.bank = "key";
  if(repairSession(S.sess)) markSess();
 }
 const S = {cfg:{...DEFAULT_CFG}, recs:{}, log:{}, sess:null};
@@ -1069,6 +1072,7 @@ function judgmentExplanationHTML(q,e){
 }
 
 function objectiveExplanationHTML(q,c){
+  if(q.xc)return XingceBank.explanation(q);
   if(SourceExplanations.get(q)) return SourceExplanations.html(q);
   const entry=OBJECTIVE_EXPLANATIONS.get(q.i);
   const boilerplate=/^(按本题给定答案|本题给定答案|该选项为本题|题库答案|本题应选|原题只给|原题附有|当前未找到|错误原因待核对|暂不编造)/;
@@ -1848,7 +1852,7 @@ function viewToday(){
  const pending=total-p.pool.length,bankName=S.cfg.bank==="all"?"全部题库（含运用资料、操规）":BANK_LABEL[S.cfg.bank]||"重点题库";
  const remainingDays=Math.max(0,p.exam-p.t),reviewStart=keyOf(p.lastNew+1);
  return `<div class="simple-home"><header class="home-header"><div><h1>拾光</h1><p>${md(p.t)} · 距截止 ${remainingDays} 天</p></div><button class="btn" data-tab-go="settings">调整计划</button></header>
- <section class="sheet home-main"><div class="home-learned" data-home-learned><div><span>累计已学</span><strong data-learned-total>${cumulativeLearnedCount()}</strong><span>题</span></div><small>全部题库</small></div><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <section class="sheet home-main"><div class="home-learned" data-home-learned><div><span>累计已学</span><strong data-learned-total>${cumulativeLearnedCount()}</strong><span>题</span></div><small>全部题库</small></div><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"],["XP","行测·政治理论"],["XC","行测·常识判断"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label>
  ${goButtonHTML(p)}
 
  <div class="home-counts"><div><b>${p.unseen}</b><span>还未学</span></div><div><b>${p.due.length}</b><span>今天到期复习</span></div><div><b>${p.mastered}</b><span>巩固达标</span></div></div>
@@ -2299,7 +2303,7 @@ function viewBank(){
     }
     const context = questionContext(q);
     const stem = (context ? `<span class="note">原题：${esc(context)}</span><br>` : "") + (q.k === "f" ? clozeBankHTML(q, open) : esc(q.q));
-    return `<article class="item ${open ? "open" : ""}" data-open="${esc(q.i)}"><span class="meta"><span class="lamp ${st.cls}"></span><span>${esc(q.t)}${hotText(q.i)} · ${["excluded","pending"].includes(questionScope(q.i).status) ? (referenceOnly(q)?"原文":"待核 · 可学") : st.text}</span></span>${scopeBadge(q)}${q.k === "f" && (S.cfg.clozes || {})[q.i] ? '<span class="chip custom">自定义空</span>' : ''}<span class="q">${stem}</span>${open && q.o ? `<span class="note">${q.o.map((o, i) => LETTERS[i] + "．" + esc(o)).join("　")}</span>` : ""}${open ? `<span class="answer">${ans}</span>` : ""}${open && q.k === "j" && q.a === 0 ? corrHTML(q) : ""}${open && (memoryAid(q) || S.cfg.mnemonics?.[q.i]?.text) ? memoryHTML(q,false) : ""}${open ? competitionAttributionHTML(q) + altHTML(q) + scopeEvidence(q) + `<button class="btn" data-study-one="${esc(q.i)}">学这道题</button>` : ""}</article>`;
+    return `<article class="item ${open ? "open" : ""}" data-open="${esc(q.i)}"><span class="meta"><span class="lamp ${st.cls}"></span><span>${esc(q.t)}${hotText(q.i)} · ${["excluded","pending"].includes(questionScope(q.i).status) ? (referenceOnly(q)?"原文":"待核 · 可学") : st.text}</span></span>${scopeBadge(q)}${q.k === "f" && (S.cfg.clozes || {})[q.i] ? '<span class="chip custom">自定义空</span>' : ''}<span class="q">${stem}</span>${open && q.o ? `<span class="note">${q.o.map((o, i) => LETTERS[i] + "．" + esc(o)).join("　")}</span>` : ""}${open ? `<span class="answer">${ans}</span>` : ""}${open && q.xc ? XingceBank.explanation(q) : ""}${open && q.k === "j" && q.a === 0 ? corrHTML(q) : ""}${open && (memoryAid(q) || S.cfg.mnemonics?.[q.i]?.text) ? memoryHTML(q,false) : ""}${open ? competitionAttributionHTML(q) + altHTML(q) + scopeEvidence(q) + `<button class="btn" data-study-one="${esc(q.i)}">学这道题</button>` : ""}</article>`;
   }).join("");
   const scopeOpts = [["all",SCOPE_LABELS.all],["core",SCOPE_LABELS.core],["pending",SCOPE_LABELS.pending]].map(([v,t]) => `<option value="${v}" ${v === ui.sScope ? "selected" : ""}>${esc(t)}</option>`).join("");
   const subjectOpts = [["","全部科目"],...SCOPE_SUBJECTS].map(([v,t]) => `<option value="${v}" ${v === ui.sSubject ? "selected" : ""}>${esc(t)}</option>`).join("");
@@ -2308,7 +2312,7 @@ function viewBank(){
   <div class="search">
     <input type="search" id="q-search" placeholder="搜索题目或答案" value="${esc(ui.search)}" autocomplete="off">
     <div class="filters"><select id="q-scope" aria-label="范围">${scopeOpts}</select><select id="q-subject" aria-label="科目">${subjectOpts}</select></div>
-    <div class="filters"><select id="q-category" aria-label="内容分类">${[["key","重点题库（不含运用资料）"],["jidiao","机调合并背诵（独立题库）"],["operations","运用资料（独立题库）"],["all","全部题库（含运用资料、操规）"],["misc","操规（不考）"]].map(([v,t]) => `<option value="${v}" ${ui.sBank === v ? "selected" : ""}>${t}</option>`).join("")}</select></div><details class="source-filters"><summary>按题型筛选</summary><div class="filters"><select id="q-kind" aria-label="题型">${kindOpts}</select></div></details>
+    <div class="filters"><select id="q-category" aria-label="内容分类">${[["key","重点题库（不含运用资料）"],["jidiao","机调合并背诵（独立题库）"],["operations","运用资料（独立题库）"],["all","全部题库（含运用资料、操规）"],["misc","操规（不考）"],["XP","行测·政治理论"],["XC","行测·常识判断"]].map(([v,t]) => `<option value="${v}" ${ui.sBank === v ? "selected" : ""}>${t}</option>`).join("")}</select></div><details class="source-filters"><summary>按题型筛选</summary><div class="filters"><select id="q-kind" aria-label="题型">${kindOpts}</select></div></details>
   </div>
   <div class="note" id="q-count">${total} 题${total > 40 ? " · 显示前 40 题" : ""}</div>
   <div class="list">${items || `<div class="sheet empty">没有找到，换个关键词试试。</div>`}</div>`;
@@ -2469,7 +2473,7 @@ app.addEventListener("click", e => {
   if(d.tabGo){ ui.tab = d.tabGo; render(); window.scrollTo(0, 0); return; }
   if(d.studyOne && needsClozeReview(QMAP.get(d.studyOne))){ toast("这道题缺少明确的填空知识点，请先手动标注"); return; }
   if(d.studyOne && QMAP.get(d.studyOne)?.answerPending){ toast("原件未提供正确答案，暂不进入评分练习"); return; }
-  if(d.studyOne){ S.cfg.scope="all";S.cfg.bank=QMAP.get(d.studyOne)?.sourceOnly?"jidiao":operationsMaterial(QMAP.get(d.studyOne))?"operations":QMAP.get(d.studyOne)?.g==="misc"?"misc":"key";markCfg();ui.xs=newSess([d.studyOne],"single");ui.mode="extra";enterStudy();return; }
+  if(d.studyOne){ S.cfg.scope="all";S.cfg.bank=QMAP.get(d.studyOne)?.xc?QMAP.get(d.studyOne).b:QMAP.get(d.studyOne)?.sourceOnly?"jidiao":operationsMaterial(QMAP.get(d.studyOne))?"operations":QMAP.get(d.studyOne)?.g==="misc"?"misc":"key";markCfg();ui.xs=newSess([d.studyOne],"single");ui.mode="extra";enterStudy();return; }
   if(d.content){ S.cfg.bank = d.content; prepareScope(); markCfg(); render(); return; }
   if(d.fs != null){ S.cfg.fs = Math.min(1.3, Math.max(0.8, Number(d.fs) || 0.95)); markCfg(); applyFontSize(); render(); scheduleFlush(300); return; }
   if(d.start){ if(d.start === "today") startDay(); else startExtra(d.start); return; }
@@ -2730,7 +2734,7 @@ app.addEventListener("change", e => {
   else if(id === "q-bank"){ ui.sBank = v; render(); }
   else if(id === "q-scope"){ ui.sScope = v; ui.openId = null; render(); }
   else if(id === "q-subject"){ ui.sSubject = v; ui.openId = null; render(); }
-  else if(id === "s-bank-plan"){S.cfg.bank=["key","misc","operations","jidiao"].includes(v)?v:"all";prepareScope();markCfg();render();}
+  else if(id === "s-bank-plan"){S.cfg.bank=["key","misc","operations","jidiao","XP","XC"].includes(v)?v:"all";prepareScope();markCfg();render();}
   else if(id === "s-scope"){ S.cfg.scope = ["core","pending"].includes(v) ? v : "all"; prepareScope(); markCfg(); toast("练习范围已切换，原记录保留"); render(); }
   else if(id === "q-kind"){ ui.sKind = v; render(); }
   else if(id === "s-exam" && v){ S.cfg.exam = v; markCfg(); toast("考试日期已更新"); }
@@ -2763,6 +2767,7 @@ async function boot(){
     OBJECTIVE_EXPLANATIONS = new Map(objectiveData.entries.map(e=>[e.id,e]));
     CORRECTIONS = new Map([...(corrections.verifiedEntries || []),...(corrections.entries || [])].map(e => [e.id,e]));
     if(!SCOPE_REVISION || QS.some(q => !SCOPE.has(q.i))) throw Error("范围核对资料不完整");
+    await XingceBank.load();
     applyHot(); transferDup(); prepareScope();
     if(new URLSearchParams(location.search).get("collection")==="jidiao"){S.cfg.bank="jidiao";S.cfg.scope="all";ui.tab="bank";ui.sBank="jidiao";markCfg();}
     saveLocal();
