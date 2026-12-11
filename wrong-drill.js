@@ -15,7 +15,9 @@ const WrongDrill=(()=>{
       if(g.passed&&g.dueAt<=now){g.passed=false;g.available=0;if(!s.queue.includes(g.key))s.queue.push(g.key);}
     }
     const groups=new Map(s.groups.map(g=>[g.key,g]));
-    s.queue=[...new Set(s.queue)].filter(key=>groups.has(key)&&!groups.get(key).passed);
+    const active=s.current&&!s.current.done?s.current.group:null;
+    s.queue=[...new Set([...s.queue,...s.groups.filter(g=>!g.passed).map(g=>g.key)])]
+      .filter(key=>key!==active&&groups.has(key)&&!groups.get(key).passed);
   }
   function add(s,ids){
     const g={key:++s.serial,ids:ids.slice(),attempts:0,passed:false,stage:0,available:0};
@@ -50,10 +52,16 @@ const WrongDrill=(()=>{
     if(s.current&&!s.current.done)return s.current;
     s.round=null;
     if(!s.queue.length){s.current=null;return null;}
-    const groups=s.queue.map(key=>s.groups.find(g=>g.key===key));
+    const byKey=new Map(s.groups.map(g=>[g.key,g]));
+    const groups=s.queue.map(key=>byKey.get(key));
     const ready=groups.filter(g=>(g.available||0)<=s.completed);
-    const retries=ready.filter(g=>g.attempts>0),earliest=Math.min(...retries.map(g=>g.available||0));
-    const pool=retries.length?retries.filter(g=>(g.available||0)===earliest):ready.slice(0,3);
+    const retries=ready.filter(g=>g.attempts>0);
+    // Alternate coverage with retries. Neither a retry nor the queue's front
+    // may monopolize selection while other groups still need practice.
+    const lane=retries.length&&s.lastLane!=='retry'?'retry':'coverage';
+    const candidates=lane==='retry'?retries:ready;
+    const least=Math.min(...candidates.map(g=>lane==='retry'?(g.lastCompleted||0):(g.attempts||0)));
+    const pool=candidates.filter(g=>(lane==='retry'?(g.lastCompleted||0):(g.attempts||0))===least);
     const pending=new Set(pendingIds(s)),last=new Set(s.current?.ids||[]),recent=new Set(s.recent.flat());
     const eligible=ids=>shuffled(ids.filter(id=>!pending.has(id)&&!last.has(id)));
     const prioritize=ids=>[...ids.filter(id=>!recent.has(id)),...ids.filter(id=>recent.has(id))];
@@ -62,13 +70,14 @@ const WrongDrill=(()=>{
     if(gap||review.length&&review.length<5){
       const used=new Set(review);review.push(...prioritize(eligible(fallbackIds)).filter(id=>!used.has(id)).slice(0,Math.max(0,5-review.length)));
     }
-    if((gap||!retries.length&&s.completed>=(s.reviewAfter??3))&&review.length>=5){
+    if((gap||s.completed>=(s.reviewAfter??3))&&review.length>=5){
       s.reviewAfter=s.completed+3+Math.floor(Math.random()*3);
       return s.current={kind:'review',group:null,ids:review.slice(0,5),done:false};
     }
     // A bank with no alternative questions must still remain usable.
     const chosen=pool.length?pool:groups.slice().sort((a,b)=>(a.available||0)-(b.available||0)).slice(0,1);
     const g=chosen[Math.floor(Math.random()*chosen.length)];
+    s.lastLane=lane;
     s.queue.splice(s.queue.indexOf(g.key),1);g.attempts++;s.turns++;
     const ids=shuffled(g.ids);
     if(ids.length>1&&g.lastOrder?.every((id,i)=>ids[i]===id))ids.push(ids.shift());
@@ -83,6 +92,7 @@ const WrongDrill=(()=>{
     if(c.kind==='group')g=s.groups.find(g=>g.key===c.group);
     else if(!c.passed)g=add(s,c.ids);
     if(!g)return;
+    g.lastCompleted=s.completed;
     g.passed=c.passed;
     if(g.passed){g.stage=(g.stage||0)+1;g.dueAt=now+gaps[Math.min(g.stage-1,gaps.length-1)];}
     else{
