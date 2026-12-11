@@ -1,7 +1,7 @@
 /* Additive study range, consolidated mistakes and companion activities. */
 const LearningHub=(()=>{
   const KINDS={c:"单选",m:"多选",j:"判断",f:"填空",r:"问答"};
-  let rangeDetails=[false,false],draft=null,filter="all",round=null,lastTick=Date.now(),lastAction=Date.now(),dirtyHub=false,flushAt=0;
+  let rangeDetails=[false,false],draft=null,filter="all",round=null,lastTick=Date.now(),lastAction=Date.now(),dirtyHub=false,flushAt=0,lastVisible=document.visibilityState==="visible";
   const clone=x=>JSON.parse(JSON.stringify(x));
   const unique=xs=>[...new Set(xs)];
   const shuffle=xs=>{const a=xs.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -71,7 +71,7 @@ const LearningHub=(()=>{
   function funView(){
     if(round)return practiceView();
     const m=metrics(),available=poolIds().map(id=>snapshot(QMAP.get(id))).filter(Boolean);
-    return `<header class="hub-title"><div><p class="muted">把每一次练习，变成一点成长</p><h1>学习伙伴</h1></div><button class="btn ghost" data-hub-range>选范围 ›</button></header>${CompanionLife.view(state(),m)}<div class="hub-stats"><div><strong>${Math.floor(m.totalSeconds/60)}</strong><span>累计分钟</span></div><div><strong data-hub-minutes>${Math.floor(m.seconds/60)}</strong><span>今日分钟</span></div><div><strong>${m.streak}</strong><span>坚持天数</span></div><div><strong>${m.newCount}</strong><span>今日新题</span></div></div><section class="hub-games"><h2>来一小轮</h2><p class="muted hub-scope-name">${esc(BANK_LABEL[S.cfg.bank]||"自选范围")} · ${available.length} 道可练</p>${[["quest","01","知识闯关","五题一关，先想再答"],["words","02","关键词拼答","点选词块，还原知识点"],["rescue","03","错题救援","把薄弱知识再记牢"]].map(([k,n,t,d])=>`<button class="hub-game" data-hub-start="${k}"><span class="hub-game-no">${n}</span><span><strong>${t}</strong><small>${d}</small></span><span aria-hidden="true">›</span></button>`).join("")}</section>${historyView()}<details class="hub-help"><summary>奖励与记录</summary><p>从一颗蛋开始，照顾 6 次后随机孵出狐狸、猫、兔或熊；照顾后休息一分钟。伙伴会随陪伴长大，也会随机想玩、想睡或生病，生病时照顾两次即可恢复。旧喂养计入成长和孵化进度。每完成 5 道练习可得一份食物。同一道娱乐题每天只计一次。日常学习、娱乐练习和模拟考试都可积累；娱乐练习不改动原复习时间。</p><p>用时只记录更新后的前台学习；停止操作一分钟后暂停。新题数沿用日常学习记录，旧日期没有用时记录的显示“—”。</p><button class="btn ghost" data-tab-go="audio">音频资料 ›</button></details>`;
+    return `<header class="hub-title"><div><p class="muted">把每一次练习，变成一点成长</p><h1>学习伙伴</h1></div><button class="btn ghost" data-hub-range>选范围 ›</button></header>${CompanionLife.view(state(),m)}<div class="hub-stats"><div><strong>${Math.floor(m.totalSeconds/60)}</strong><span>累计分钟</span></div><div><strong data-hub-minutes>${Math.floor(m.seconds/60)}</strong><span>今日分钟</span></div><div><strong>${m.streak}</strong><span>坚持天数</span></div><div><strong>${m.newCount}</strong><span>今日新题</span></div></div><section class="hub-games"><h2>来一小轮</h2><p class="muted hub-scope-name">${esc(BANK_LABEL[S.cfg.bank]||"自选范围")} · ${available.length} 道可练</p>${[["quest","01","知识闯关","五题一关，先想再答"],["words","02","关键词拼答","点选词块，还原知识点"],["rescue","03","错题救援","把薄弱知识再记牢"]].map(([k,n,t,d])=>`<button class="hub-game" data-hub-start="${k}"><span class="hub-game-no">${n}</span><span><strong>${t}</strong><small>${d}</small></span><span aria-hidden="true">›</span></button>`).join("")}</section>${historyView()}<details class="hub-help"><summary>奖励与记录</summary><p>每累计 15 分钟有效学习获得 1 次照顾机会，可留到以后使用。蛋需要 12 次照顾，并跨至少 3 个学习日才孵化；每天学满 15 分钟计 1 个学习日。伙伴随机孵成狐狸、猫、兔或熊，随学习和照顾慢慢长大，也会想玩、想睡或偶尔生病。少年需 12 次成长及 7 个学习日，成年需 36 次及 21 个学习日。已有伙伴与喂养记录保留，新机会从更新后累计。每完成 5 道练习可得一份食物。同一道娱乐题每天只计一次。日常学习、娱乐练习和模拟考试都可积累；娱乐练习不改动原复习时间。</p><p>用时只记录更新后的前台学习；停止操作一分钟后暂停。新题数沿用日常学习记录，旧日期没有用时记录的显示“—”。</p><button class="btn ghost" data-tab-go="audio">音频资料 ›</button></details>`;
   }
   function historyView(){
     const st=state(),days=unique([...Object.keys(S.log),...Object.keys(st.days),...papers().filter(p=>p.finishedAt).map(p=>String(dayNum(dayKey(new Date(p.finishedAt)))))]).map(Number).sort((a,b)=>b-a);
@@ -165,7 +165,9 @@ const LearningHub=(()=>{
   function tick(now=Date.now()){
     const delta=Math.max(0,Math.min(5000,now-lastTick));lastTick=now;
     const active=ui.studying&&!historyReview(curSess())||ui.tab==="fun"&&round&&!round.finished||ui.tab==="exam"&&MockExam.active();
-    if(document.visibilityState==="visible"&&active&&now-lastAction<60000){day().seconds+=delta/1000;dirtyHub=true;}
+    const visible=document.visibilityState==="visible";
+    if(visible&&lastVisible&&active&&now-lastAction<60000){day().seconds+=delta/1000;CompanionLife.recordStudy(state(),delta/1000,today(),now);CompanionLife.settle(state(),now);dirtyHub=true;}
+    lastVisible=visible;
     if(ui.tab==="fun"&&!round){const st=state();if(st.pet&&now>=st.pet.eventAt){CompanionLife.model(st,now);render();}CompanionLife.mount(st);}
     if(dirtyHub&&now-flushAt>=30000)persist();
   }

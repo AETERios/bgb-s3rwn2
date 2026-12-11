@@ -13,3 +13,39 @@
 .hub-egg{animation:hub-breathe 4s ease-in-out infinite;transform-origin:50% 90%}.hub-playing{animation:hub-play 1.4s cubic-bezier(.22,.72,.28,1) 2}.hub-hatched{animation:hub-hatch 1s cubic-bezier(.2,.7,.25,1)}
 @keyframes hub-breathe{50%{transform:translateY(-2px) rotate(1deg)}}@keyframes hub-play{20%{transform:translate(-12px,-8px) rotate(-7deg)}45%{transform:translate(10px,-16px) rotate(6deg)}75%{transform:translate(-4px,-3px) rotate(-2deg)}}@keyframes hub-hatch{0%{transform:scale(.75);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.hub-egg,.hub-playing,.hub-hatched{animation:none}}
+/* Picture-book companion: an open nest, earned care and small physical gestures. */
+.learning-hub .hub-nest{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0 2px 12px!important;overflow:visible}
+.hub-nest-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink-2,#68736d);font-size:12px}
+.hub-care-balance{white-space:nowrap}.hub-care-balance strong{font-size:16px;font-weight:650;color:var(--accent,#526b5f);font-variant-numeric:tabular-nums;margin-left:5px}
+.hub-pet-scene{height:264px;position:relative;display:grid;place-items:center;isolation:isolate;margin:6px auto 0;max-width:420px}
+.hub-meadow{position:absolute;width:90%;height:80px;bottom:6px;left:5%;background:#dce3cf;border-radius:50%;opacity:.36;transform:scaleY(.65);z-index:-1}
+.hub-nest .hub-pet{display:block;position:relative;width:256px;max-width:90%;height:256px;margin:0 auto;transform-origin:50% 90%;animation:none;filter:none}
+.hub-pet-art{display:block;width:100%;height:100%;background-image:url('./assets/companions/picturebook-r88.png');background-size:300% 200%;background-position:var(--pet-x) var(--pet-y);background-repeat:no-repeat;transform-origin:50% 90%;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.hub-nest .hub-animal[data-pet-stage="幼年"] .hub-pet-art{transform:scale(.87)}
+.hub-nest .hub-animal[data-pet-stage="成年"] .hub-pet-art{transform:scale(1.06)}
+.hub-scene-prop{position:absolute;right:17%;top:52px;color:#89977e;font-size:18px;letter-spacing:5px;transform:rotate(-12deg);pointer-events:none}
+.hub-nest .hub-pet-unwell{filter:saturate(.7)}
+.hub-nest>h2{font-family:ui-rounded,"SF Pro Rounded",-apple-system,"PingFang SC",sans-serif;font-size:19px;font-weight:600;letter-spacing:.3px;margin:3px 0 9px;color:var(--ink,#303e35)}
+.hub-nest .hub-pet-event{font-size:13px;line-height:1.7;min-height:23px;margin:0 auto 14px;max-width:330px;color:var(--ink-2,#68736d)}
+.hub-nest .hub-care-actions{display:flex;justify-content:center;align-items:stretch;gap:16px;margin:0 auto 8px}
+.hub-nest .hub-care-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:72px;min-height:67px;padding:8px 14px;border:0;border-radius:18px;background:#e5ebe0;color:#486652;font:inherit;font-size:13px;font-weight:550;cursor:pointer;transition:transform .2s ease,background .2s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent}
+.hub-care-button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hub-nest .hub-care-button:disabled{opacity:.5;cursor:default;background:transparent;color:var(--ink-2,#68736d)}
+.hub-nest .hub-care-button:not(:disabled):active{transform:scale(.94);background:#d4dfcf}
+.hub-nest .hub-care-button:focus-visible{outline:2px solid var(--accent,#526b5f);outline-offset:3px}
+.hub-opportunity-hint{font-size:12px;color:var(--ink-2,#68736d);margin:4px 0 22px;line-height:1.6}
+.hub-bond-footer{max-width:340px;margin:0 auto}.hub-bond-progress{display:flex;gap:5px;height:5px}.hub-bond-progress i{flex:1;background:var(--rule,#dcded6);border-radius:3px}.hub-bond-progress i.filled{background:#839b76}
+.hub-bond-caption{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--ink-2,#68736d);margin-top:9px;font-variant-numeric:tabular-nums}.hub-bond-caption b{font-weight:550}
+.hub-nest .hub-fed{animation:hub-nuzzle 1.2s cubic-bezier(.2,.8,.3,1)}
+.hub-nest .hub-turning{animation:hub-turn 1.4s cubic-bezier(.2,.8,.3,1)}
+.hub-nest .hub-playing{animation:hub-hop 1.8s cubic-bezier(.2,.8,.3,1)}
+.hub-nest .hub-resting{animation:hub-curl 1.8s cubic-bezier(.2,.8,.3,1)}
+.hub-nest .hub-hatched{animation:hub-arrive 1.4s cubic-bezier(.2,.8,.3,1)}
+@keyframes hub-nuzzle{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg) translateY(-4px)}65%{transform:rotate(4deg)}}
+@keyframes hub-turn{0%,100%{transform:rotate(0)}35%{transform:rotate(9deg)}70%{transform:rotate(-6deg)}}
+@keyframes hub-hop{0%,100%{transform:translate(0,0)}25%{transform:translate(-16px,-16px) rotate(-5deg)}50%{transform:translate(0,0)}75%{transform:translate(16px,-12px) rotate(5deg)}}
+@keyframes hub-curl{0%,100%{transform:scale(1)}50%{transform:scale(.94) rotate(-5deg)}}
+@keyframes hub-arrive{0%{opacity:0;transform:scale(.7) translateY(15px)}65%{opacity:1;transform:scale(1.04)}100%{transform:scale(1)}}
+:root[data-theme=dark] .hub-nest .hub-care-button:not(:disabled){background:#304337;color:#d2dec9}
+@media(max-width:360px){.hub-pet-scene{height:235px}.hub-nest .hub-pet{height:230px;width:230px}.hub-nest .hub-care-actions{gap:10px}}
+@media(prefers-reduced-motion:reduce){.hub-nest .hub-pet{animation:none!important}.hub-pet-art,.hub-care-button{transition:none!important}}
