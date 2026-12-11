@@ -315,5 +315,5 @@ const MockExam = (() => {
   });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&store?.current)tick();});
   window.addEventListener('storage',e=>{if(e.key===KEY){store=null;reviewing=null;if(typeof ui!=="undefined"&&ui.tab==="exam")redraw();}});
-  return {open,view,mount,handleClick,category,pools,build,hasAnswer,isCorrect,sourcePool,validRows};
+  return {open,view,mount,handleClick,category,pools,build,hasAnswer,isCorrect,sourcePool,validRows,history:()=>data().history.slice(),active:()=>!reviewing&&!!data().current?.opened&&data().current.status==="running"};
 })();

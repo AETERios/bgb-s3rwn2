@@ -360,7 +360,7 @@ body.kb-open .study-head .study-head-count{display:none}
 </div>
 <nav class="tabs" id="tabs" hidden>
   <button data-tab="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="16" rx="5"/><circle cx="12" cy="7" r="1.8" fill="currentColor"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 18.5v3M8.5 21.5h7"/></svg>今日</button>
-  <button data-tab="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>音频</button>
+  <button data-tab="fun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="6" cy="7" rx="2" ry="3"/><ellipse cx="18" cy="7" rx="2" ry="3"/><ellipse cx="11" cy="4" rx="1.8" ry="2.5"/><path d="M5 17c0-3 4-7 7-7s7 4 7 7c0 5-5 2-7 2s-7 3-7-2Z"/></svg>娱乐</button>
   <button data-tab="bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3.5h11l3 3V20.5H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>题库</button>
   <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>设置</button>
 </nav>
@@ -378,7 +378,9 @@ body.kb-open .study-head .study-head-count{display:none}
 <script src="./progress-sync.js?v=20261203-r57"></script>
 <script src="study-ui.js?v=20261210-r77"></script>
 <script src="xingce-bank.js?v=20261210-r81"></script>
-<script src="mock-exam.js?v=20261211-r84"></script>
+<script src="mock-exam.js?v=20261211-r85"></script>
+<link rel="stylesheet" href="learning-hub.css?v=20261211-r85">
+<script src="learning-hub.js?v=20261211-r85"></script>
 <script src="./topic-practice.js?v=20261210-r74"></script>
 <script src="./bank-explanations.js?v=20261210-r74"></script>
 <script src="./source-explanations.js?v=20261210-r74"></script>
@@ -386,7 +388,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261211-v10-r84";
+const APP_VERSION = "shiguang-unified-20261211-v10-r85";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -439,7 +441,7 @@ const DEFAULT_CFG = {exam:"2026-11-27", start:"2026-11-08", rev:4, bank:"key", s
 const BANK_NAMES = {
   XP:"行测·政治理论", XC:"行测·常识判断",W:"新Word（机调）", N:"新增：背规100＋补充1＋技能认定", B:"2023背规（铁路技术管理规程）", P:"党建（含公共知识）", C:"2023竞赛（客观题、其他背规、指标计算）", O:"考试宝运用机考", S:"运用专业资料＋公开补充", J:"技规题库（2026-11）", G:"事规题库（2026-11）"};
 const BANK_SETS = {focus:["W","N","B","P"], all:["W","N","B","P","C","O","S","J","G"], W:["W"], N:["N"], B:["B"], P:["P"], C:["C"], O:["O"], S:["S"], J:["J"], G:["G"]};
-const BANK_LABEL = {
+const BANK_LABEL = {custom:"自选学习范围",
   XP:BANK_NAMES.XP, XC:BANK_NAMES.XC,jidiao:"机调合并背诵（独立题库）",operations:"运用资料（独立题库）",key:"重点题库", misc:"操规（不考）", professional:"重点题库", party:"重点题库", all:"全部题库", focus:"重点题库", W:BANK_NAMES.W, N:BANK_NAMES.N, B:BANK_NAMES.B, P:BANK_NAMES.P, C:BANK_NAMES.C, O:BANK_NAMES.O, S:BANK_NAMES.S, J:BANK_NAMES.J, G:BANK_NAMES.G};
 const GROUP = 20, CHUNKS = 8;
 
@@ -465,7 +467,7 @@ const SCOPE_LABELS = {all:"全部原题 · 不限量学习",core:"备考范围 �
 function studyScope(){ return ["core","pending"].includes(S.cfg.scope) ? S.cfg.scope : "all"; }
 function questionScope(id){ return SCOPE.get(id) || {status:"pending", subjects:[], reason:"缺少范围核对记录"}; }
 function operationsMaterial(q){ return q?.b === "S" && String(q.t || "").startsWith("运用资料·"); }
-function sourceMatches(id, bankKey = S.cfg.bank){ const q = QMAP.get(id); if(!q)return false; if(bankKey === "jidiao")return JM_IDS.has(id); if(q.sourceOnly)return false; if(bankKey === "operations")return operationsMaterial(q); if(bankKey === "XP" || bankKey === "XC")return q.b === bankKey; if(bankKey === "key")return q.g !== "misc" && !q.xc && !operationsMaterial(q); if(bankKey === "misc")return q.g === "misc"; return true; }
+function sourceMatches(id, bankKey = S.cfg.bank){ const q = QMAP.get(id); if(!q)return false; if(bankKey === "custom")return LearningHub.matches(q); if(bankKey === "jidiao")return JM_IDS.has(id); if(q.sourceOnly)return false; if(bankKey === "operations")return operationsMaterial(q); if(bankKey === "XP" || bankKey === "XC")return q.b === bankKey; if(bankKey === "key")return q.g !== "misc" && !q.xc && !operationsMaterial(q); if(bankKey === "misc")return q.g === "misc"; return true; }
 function needsClozeReview(q){ return !!q?.autoCloze?.pending && !(S.cfg.clozes?.[q.i]?.m?.length); }
 function practiceEligible(id, scope = studyScope(), bankKey = S.cfg.bank){ const q = QMAP.get(id); return !!q && !SourceExplanations.isConflict(q) && !q.answerPending && !needsClozeReview(q) && (scope === "all" || questionScope(id).status === scope) && sourceMatches(id, bankKey); }
 function scopeTitle(id){ const e = questionScope(id); const subjects = e.subjects.map(s => SCOPE_SUBJECTS.get(s) || s).join("、"); return SCOPE_LABELS[e.status] + (subjects ? " · " + subjects : ""); }
@@ -686,7 +688,7 @@ function prepareScope(){
  // 统一截止日期规划支持全部、重点、操规；旧 professional/party 归重点。
  if(!S.cfg.deadlinePlanV13){S.cfg.bank="all";S.cfg.scope="all";S.cfg.deadlinePlanV13=1;}
  if(S.cfg.bank === "professional" || S.cfg.bank === "party") S.cfg.bank="key";
- if(!["all","key","misc","operations","jidiao","XP","XC"].includes(S.cfg.bank)) S.cfg.bank = "key";
+ if(!["all","key","misc","operations","jidiao","XP","XC","custom"].includes(S.cfg.bank)) S.cfg.bank = "key";
  if(repairSession(S.sess)) markSess();
 }
 const S = {cfg:{...DEFAULT_CFG}, recs:{}, log:{}, sess:null};
@@ -833,8 +835,8 @@ setTimeout(()=>checkAppUpdate(),1000);
 /* ===== plan & scheduling ===== */
 const POOL_CACHE = {};
 function poolIds(bankKey = S.cfg.bank){
- const key = studyScope() + ":" + bankKey + ":" + (S.cfg.objectiveOnly === 0 ? "qa" : "obj");
- if(!POOL_CACHE[key]) POOL_CACHE[key] = (bankKey === "jidiao" ? JIDIAO.practiceIds : ORDER).filter(id => {
+ const key = studyScope() + ":" + bankKey + ":" + (S.cfg.objectiveOnly === 0 ? "qa" : "obj") + (bankKey === "custom" ? JSON.stringify(S.cfg.customRange||{}) : "");
+ if(!POOL_CACHE[key]) POOL_CACHE[key] = (bankKey === "jidiao" ? JIDIAO.practiceIds : bankKey === "custom" ? LearningHub.universe() : ORDER).filter(id => {
    const q = QMAP.get(id);
    if(!practiceEligible(id, studyScope(), bankKey)) return false;
    return true;
@@ -1850,11 +1852,11 @@ function cumulativeLearnedCount(){
  return learned.size;
 }
 function viewToday(){
- const p=plan(),r=rewardStats(),total=(S.cfg.bank==="jidiao"?JIDIAO.practiceIds.map(id=>QMAP.get(id)):QS).filter(q=>sourceMatches(q.i)&&(studyScope()==="all"||questionScope(q.i).status===studyScope())).length;
+ const p=plan(),r=rewardStats(),total=(S.cfg.bank==="jidiao"?JIDIAO.practiceIds.map(id=>QMAP.get(id)):S.cfg.bank==="custom"?LearningHub.universe().map(id=>QMAP.get(id)).filter(Boolean):QS).filter(q=>sourceMatches(q.i)&&(studyScope()==="all"||questionScope(q.i).status===studyScope())).length;
  const pending=total-p.pool.length,bankName=S.cfg.bank==="all"?"全部题库（含运用资料、操规）":BANK_LABEL[S.cfg.bank]||"重点题库";
  const remainingDays=Math.max(0,p.exam-p.t),reviewStart=keyOf(p.lastNew+1);
  return `<div class="simple-home"><header class="home-header"><div><h1>拾光</h1><p>${md(p.t)} · 距截止 ${remainingDays} 天</p></div><button class="btn" data-tab-go="settings">调整计划</button></header>
- <section class="sheet home-main"><div class="home-learned" data-home-learned><div><span>累计已学</span><strong data-learned-total>${cumulativeLearnedCount()}</strong><span>题</span></div><small>全部题库</small></div><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"],["XP","行测·政治理论"],["XC","行测·常识判断"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <section class="sheet home-main"><div class="home-learned" data-home-learned><div><span>累计已学</span><strong data-learned-total>${cumulativeLearnedCount()}</strong><span>题</span></div><small>全部题库</small></div><label class="home-range" for="s-bank-plan">学习范围<select id="s-bank-plan">${[["custom","自选学习范围"],["all","全部题库（含运用资料、操规）"],["key","重点题库（不含运用资料）"],["operations","运用资料（独立题库）"],["jidiao","机调合并背诵（181个知识组）"],["misc","操规"],["XP","行测·政治理论"],["XC","行测·常识判断"]].map(([k,v])=>`<option value="${k}" ${S.cfg.bank===k?'selected':''}>${v}</option>`).join('')}</select></label><button class="ghost hub-home-range" data-hub-range>自选题库、分类与题型 ›</button>
  ${goButtonHTML(p)}
 
  <div class="home-counts"><div><b>${p.unseen}</b><span>还未学</span></div><div><b>${p.due.length}</b><span>今天到期复习</span></div><div><b>${p.mastered}</b><span>巩固达标</span></div></div>
@@ -1865,7 +1867,7 @@ function viewToday(){
  <details class="home-details home-plan"><summary>学习计划</summary><div class="home-deadline"><span>新题完成日 <b>${keyOf(p.lastNew)}</b></span><span>截止日 <b>${esc(S.cfg.exam)}</b></span></div><p class="note">预留 ${+S.cfg.rev||0} 天复习${+S.cfg.rev?'，从 '+reviewStart+' 开始':''}；已学 ${p.learned} / ${p.pool.length}，待巩固 ${p.learned-p.mastered}。</p>
  ${p.t>p.lastNew&&p.unseen?`<p class="plan-alert">复习期已开始 · 还有 ${p.unseen} 道未学</p>`:''}
  ${p.t>=p.exam?'<p class="plan-alert">已到截止日，可调整计划</p>':''}<p class="note">${bankName}共 ${total} 题 · 可练 ${p.pool.length} 题${pending?' · 待核 '+pending+' 题':''}</p></details>
- <div class="row home-shortcuts"><button class="btn" data-exam-open>模拟试卷</button><a class="btn" href="./guide.html">易混速查</a><button class="btn" data-jm-open>机调背诵</button><a class="btn" href="./desktop.html">电脑默写与专注</a><button class="btn" data-start="wrong">错题专练 · ${wrongGroupIds(p.pool).length} 题</button><button class="btn" data-start="random">随机练习</button></div>
+ <div class="row home-shortcuts"><button class="btn" data-exam-open>模拟试卷</button><a class="btn" href="./guide.html">易混速查</a><button class="btn" data-jm-open>机调背诵</button><a class="btn" href="./desktop.html">电脑默写与专注</a><button class="btn" data-hub-wrong>全部错题 · ${LearningHub.wrongItems().length} 题</button><button class="btn" data-start="random">随机练习</button></div>
  <details class="home-details"><summary>复习安排</summary><div class="sheet">${dailyForecastHTML(p)}<p>连续学习 ${r.streak} 天 · ${r.points} 光点 · LV.${r.level}</p><p class="note">“已学”表示做过；“巩固达标”表示最近答对且复习间隔已达 4 天，仍需继续按到期安排复习。考前巩固可以提前回忆，答对不会擅自推迟原到期日。待核题保留查阅，确认后再计分。</p></div></details></div>`;
 }
 function fmtMin(sec){ const m = Math.round(sec / 60); return m < 60 ? `${m} 分钟` : `${Math.floor(m / 60)} 小时 ${m % 60} 分钟`; }
@@ -2436,6 +2438,7 @@ function render(){
   let html;
   if(ui.studying && !curSess()){ ui.studying = false; document.body.classList.remove("studying"); }
   if(ui.studying) html = historyReview(curSess()) ? viewHistory() : viewStudy();
+  else if(["fun","range","wrong"].includes(ui.tab)) html = LearningHub.view();
   else if(ui.tab === "exam") html = MockExam.view();
   else if(ui.annotating) html = viewAnnotate();
   else if(ui.tab === "audio") html = viewAudio();
@@ -2444,11 +2447,12 @@ function render(){
   else html = viewToday();
   const active = document.activeElement && document.activeElement.id;
   const caret = active === "q-search" ? document.activeElement.selectionStart : null;
-  const pageTitle = ui.studying ? "正在练习" : ui.annotating ? "挖空标注" : ({today:"今日学习",bank:"题库查阅",settings:"学习设置",audio:"音频"}[ui.tab] || "今日学习");
+  const pageTitle = ui.studying ? "正在练习" : ui.annotating ? "挖空标注" : ({today:"今日学习",bank:"题库查阅",settings:"学习设置",audio:"音频",fun:"娱乐",range:"自选学习范围",wrong:"全部错题"}[ui.tab] || "今日学习");
   app.innerHTML = `<div class="current-page" role="status">当前位置：${pageTitle} · ${esc(BANK_LABEL[ui.studying || ui.tab === "today" || ui.tab === "settings" ? S.cfg.bank : ui.sBank] || "整体题库")} ${ui.tab === "bank" ? " · " + esc(SCOPE_LABELS[ui.sScope] || "全部原题") : ""}</div>` + html;
   showUpdateNotice();
   StudyUI.mount();
   MockExam.mount();
+  LearningHub.mount();
   StudyUI.save();
   if(active){ const el = document.getElementById(active); if(el){ el.focus(); if(caret != null && el.setSelectionRange) el.setSelectionRange(caret, caret); } }
   if(ui.studying && !app.querySelector("input.fill")) app.querySelector("[data-pass]")?.focus({preventScroll:true});
@@ -2462,6 +2466,7 @@ document.getElementById("tabs").addEventListener("click", e => {
   if(ui.tab === "audio"){ const el = document.querySelector(".day.is-today"); if(el) el.scrollIntoView({block:"start"}); }
 });
 app.addEventListener("click", e => {
+  if(LearningHub.handleClick(e)) return;
   if(MockExam.handleClick(e)) return;
   if(e.target.closest(".corr details, .scope-evidence details, .scope-evidence a, .memory-aid details")) return;
   const online = e.target.closest('[data-feedback-online]');
@@ -2745,13 +2750,14 @@ app.addEventListener("input", e => {
 app.addEventListener("compositionstart", e => { if(e.target.id === "q-search") app._ime = true; });
 app.addEventListener("compositionend", e => { if(e.target.id === "q-search"){ app._ime = false; ui.search = e.target.value; clearTimeout(app._st); app._st = setTimeout(render, 120); } });
 app.addEventListener("change", e => {
+  if(LearningHub.handleChange(e))return;
   const id = e.target.id, v = e.target.value;
   if(id === "q-category"){ ui.sBank = v; ui.openId = null; ui.jmLimit=20; render(); }
   else if(id === "jm-book"){ui.jmBook=v;ui.jmLimit=20;render();}
   else if(id === "q-bank"){ ui.sBank = v; render(); }
   else if(id === "q-scope"){ ui.sScope = v; ui.openId = null; render(); }
   else if(id === "q-subject"){ ui.sSubject = v; ui.openId = null; render(); }
-  else if(id === "s-bank-plan"){S.cfg.bank=["key","misc","operations","jidiao","XP","XC"].includes(v)?v:"all";prepareScope();markCfg();render();}
+  else if(id === "s-bank-plan"){if(v==="custom"&&!S.cfg.customRange){ui.tab="range";render();return;}S.cfg.bank=["key","misc","operations","jidiao","XP","XC","custom"].includes(v)?v:"all";prepareScope();markCfg();render();}
   else if(id === "s-scope"){ S.cfg.scope = ["core","pending"].includes(v) ? v : "all"; prepareScope(); markCfg(); toast("练习范围已切换，原记录保留"); render(); }
   else if(id === "q-kind"){ ui.sKind = v; render(); }
   else if(id === "s-exam" && v){ S.cfg.exam = v; markCfg(); toast("考试日期已更新"); }
