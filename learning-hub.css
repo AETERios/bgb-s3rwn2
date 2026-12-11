@@ -4,3 +4,12 @@
 .hub-filters button[aria-pressed=true]{color:var(--accent-ink,#fff)}.hub-practice .hub-explanation{color:var(--ink)}.hub-explanation .corr{margin-bottom:0}
 
 .learning-hub,.learning-hub button,.learning-hub input,.learning-hub h1,.learning-hub h2,.learning-hub strong{font-family:var(--f-body)}.learning-hub{color:var(--ink)}.learning-hub>.sheet{padding:20px}.learning-hub .hub-head{padding:0}.learning-hub .hub-title{padding:0}.learning-hub .hub-head>.btn,.learning-hub .hub-title>.btn{padding:6px 10px;min-height:36px;font-size:13px}.learning-hub .hub-stats strong{font-size:26px}.hub-explanation>summary{cursor:pointer}.hub-explanation[open]>.corr{margin-top:12px}
+
+/* Keep the writing surface quiet, with focus carried by the underline. */
+.learning-hub input.hub-fill:focus,.learning-hub input.hub-fill:focus-visible{outline:none!important;box-shadow:none!important;border-bottom-color:var(--accent,#526b5f);background:var(--tint-green,#e8ede5);caret-color:var(--accent,#526b5f);-webkit-appearance:none;appearance:none}
+.hub-pet-event{min-height:2.8em;margin:0 0 14px;line-height:1.6;color:var(--ink-2,#64716a);font-size:14px}
+.hub-care-actions{display:flex;gap:8px;flex-wrap:wrap}.hub-care-actions .btn{flex:1;min-height:44px;padding:10px 12px;white-space:nowrap;font-size:14px}.hub-care-actions .btn:disabled{opacity:.5}
+.hub-pet-resources{margin:16px 0 12px;align-items:center;gap:12px;flex-wrap:wrap}.hub-pet-resources small{font-size:12px}.hub-pet-name span{font-size:13px}.hub-pet-unwell{filter:saturate(.7)}
+.hub-egg{animation:hub-breathe 4s ease-in-out infinite;transform-origin:50% 90%}.hub-playing{animation:hub-play 1.4s cubic-bezier(.22,.72,.28,1) 2}.hub-hatched{animation:hub-hatch 1s cubic-bezier(.2,.7,.25,1)}
+@keyframes hub-breathe{50%{transform:translateY(-2px) rotate(1deg)}}@keyframes hub-play{20%{transform:translate(-12px,-8px) rotate(-7deg)}45%{transform:translate(10px,-16px) rotate(6deg)}75%{transform:translate(-4px,-3px) rotate(-2deg)}}@keyframes hub-hatch{0%{transform:scale(.75);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hub-egg,.hub-playing,.hub-hatched{animation:none}}
