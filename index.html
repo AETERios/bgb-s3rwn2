@@ -349,7 +349,7 @@ body.kb-open .card{gap:12px}
 body.kb-open .study-head .study-head-count{display:none}
 </style>
 <link rel="stylesheet" href="design-v3.css?v=20261211-r87">
-<link rel="stylesheet" href="interaction.css?v=20261211-r82">
+<link rel="stylesheet" href="interaction.css?v=20261211-r91">
 <link rel="stylesheet" href="mock-exam.css?v=20261211-r84">
 
 <div class="wrap" id="app">
@@ -381,8 +381,8 @@ body.kb-open .study-head .study-head-count{display:none}
 <script src="mock-exam.js?v=20261211-r85"></script>
 <link rel="stylesheet" href="learning-hub.css?v=20261211-r89">
 <script src="companion-life.js?v=20261211-r88"></script>
-<script src="wrong-drill.js?v=20261211-r90"></script>
-<script src="learning-hub.js?v=20261211-r90"></script>
+<script src="wrong-drill.js?v=20261211-r91"></script>
+<script src="learning-hub.js?v=20261211-r91"></script>
 <script src="./topic-practice.js?v=20261210-r74"></script>
 <script src="./bank-explanations.js?v=20261210-r74"></script>
 <script src="./source-explanations.js?v=20261210-r74"></script>
@@ -390,7 +390,7 @@ body.kb-open .study-head .study-head-count{display:none}
 "use strict";
 /* ===== data & audio (filled in by Claude when publishing) ===== */
 const DATA_ID = ""; const OFFLINE = true; let OFFLINE_READY = false;
-const APP_VERSION = "shiguang-unified-20261211-v10-r90";
+const APP_VERSION = "shiguang-unified-20261211-v10-r91";
 const APP_CACHE = "jdbg-app-" + APP_VERSION;
 let UPDATE_READY = false;
 let UPDATE_CACHE = "", UPDATE_CHECKING = false, UPDATE_CHECKED_AT = 0;
@@ -2631,53 +2631,62 @@ app.addEventListener("click", e => {
   }
 });
 const vv = window.visualViewport || null;
-function applyKeyboardHeight(h){
-  const kb = h > 120 ? Math.round(h) : 0;
+function applyKeyboardHeight(h,open=h>120,space=h){
+  const kb = open ? Math.max(0,Math.round(h)) : 0;
   document.documentElement.style.setProperty("--kb", kb + "px");
-  document.body.classList.toggle("kb-open", kb > 0);
-  return kb;
+  document.documentElement.style.setProperty("--keyboard-space",(open?Math.max(0,Math.round(space)):0)+"px");
+  document.body.classList.toggle("kb-open",open);
+  return open?Math.max(1,kb):0;
 }
 function kbHeight(){
   if(!vv) return 0;
-  return applyKeyboardHeight(window.innerHeight - vv.height - (vv.offsetTop || 0));
+  const space=window.innerHeight-vv.height;
+  return applyKeyboardHeight(space-(vv.offsetTop||0),space>120&&vv.scale<1.1,space);
 }
+function keyboardInput(el){return el?.matches?.('input.fill,input.hub-fill,textarea');}
 function revealActive(){
   const el = document.activeElement;
-  if(!el || !el.classList || !(el.classList.contains("fill") || el.tagName === "TEXTAREA")) return;
+  if(!keyboardInput(el)||!document.body.classList.contains("kb-open")) return;
   const head = document.querySelector(".study-head");
-  const headBottom = head ? head.getBoundingClientRect().bottom : 0;
   const visTop = vv ? vv.offsetTop : 0;
-  const kb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--kb")) || 0;
+  const visBottom = visTop + (vv ? vv.height : window.innerHeight);
+  const headRect=head?.getBoundingClientRect();
+  const safeTop=parseFloat(getComputedStyle(document.body,"::before").height)||0;
+  const top = Math.max(visTop+safeTop+12,headRect&&headRect.top>=visTop&&headRect.bottom<visBottom-100?headRect.bottom+8:0);
   const actions = app.querySelector(".study-actions");
-  const visBottom = Math.min(window.innerHeight - kb, visTop + (vv ? vv.height : window.innerHeight), actions ? actions.getBoundingClientRect().top : Infinity);
-  const avail = visBottom - Math.max(headBottom, visTop) - 16;
+  const actionTop=actions?.getBoundingClientRect().top;
+  const bottom=Math.min(visBottom-12,actionTop>top+64?actionTop-12:visBottom-12);
   const r = el.getBoundingClientRect();
-  if(r.top >= headBottom + 6 && r.bottom <= visBottom - 12) return;
-  const card = el.closest(".card");
-  const cr = card ? card.getBoundingClientRect() : null;
-  const dy = cr && cr.height <= avail ? cr.top - headBottom - 8 : r.top - (headBottom + Math.max(48, avail * 0.3));
-  if(Math.abs(dy) < 6) return;
-  window.scrollBy({top: dy, behavior: "smooth"});
+  const dy=r.bottom>bottom?r.bottom-bottom:r.top<top?r.top-top:0;
+  if(Math.abs(dy)>3)window.scrollBy({top:dy,behavior:"instant"});
+}
+let keyboardTimer=0;
+function focusFillInput(el){
+  if(!el)return;
+  el.focus({preventScroll:true});
+  if(document.body.classList.contains("kb-open"))revealActive();
+  else el.scrollIntoView({block:"nearest",behavior:"instant"});
 }
 function syncKeyboard(){
   const h = kbHeight();
-  if(h) requestAnimationFrame(revealActive);
+  clearTimeout(keyboardTimer);
+  if(h) keyboardTimer=setTimeout(revealActive,120);
 }
 if(vv){
   vv.addEventListener("resize", syncKeyboard);
-  vv.addEventListener("scroll", () => { if(document.body.classList.contains("kb-open")) requestAnimationFrame(revealActive); });
+  // Safari pans its visual viewport while opening the keyboard. Updating the
+  // action bar is enough here; scrolling again creates a feedback loop.
+  vv.addEventListener("scroll", kbHeight);
 }
 window.addEventListener("orientationchange", () => setTimeout(syncKeyboard, 350));
 function readFills(c){ document.querySelectorAll("input.fill").forEach(el => { c.vals[+el.dataset.fi] = el.value; }); }
 app.addEventListener("focusin", e => {
   const t = e.target;
-  if(!(t.classList && (t.classList.contains("fill") || t.tagName === "TEXTAREA"))) return;
-  setTimeout(syncKeyboard, 80);
-  setTimeout(revealActive, 380);
-  setTimeout(revealActive, 720);
+  if(!keyboardInput(t)) return;
+  syncKeyboard();
 });
 app.addEventListener("focusout", e => {
-  if(e.target.classList && e.target.classList.contains("fill")) setTimeout(syncKeyboard, 150);
+  if(keyboardInput(e.target))setTimeout(syncKeyboard,150);
 });
 const fillImeState = new WeakMap();
 app.addEventListener("compositionstart", e => {
@@ -2694,7 +2703,7 @@ app.addEventListener("keydown", e => {
   if(e.isComposing || e.keyCode === 229 || e.repeat || ime?.composing || (ime && performance.now() - ime.endedAt < 100)) return;
   e.preventDefault();
   const all = [...document.querySelectorAll("input.fill")], i = all.indexOf(e.target);
-  if(i >= 0 && i < all.length - 1) all[i + 1].focus(); else { const b = document.querySelector("[data-check]"); if(b) b.click(); }
+  if(i >= 0 && i < all.length - 1) focusFillInput(all[i+1]); else { const b = document.querySelector("[data-check]"); if(b) b.click(); }
 });
 // Objective questions use an explicit keyboard cursor, separate from selected answers.
 document.addEventListener("keydown", e=>{

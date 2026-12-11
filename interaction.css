@@ -90,7 +90,7 @@ body.studying .full-answer>summary{min-height:44px;align-content:center;cursor:p
   body.studying article.sheet.card{padding:8px 0 0;gap:12px;border:0;border-radius:0;background:transparent;box-shadow:none}
   body.studying .study-actions{padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
   body.studying .study-actions .btn,body.studying .study-actions .grade{min-height:48px;border-radius:12px;font-size:16px}
-  body.studying.has-study-actions{padding-bottom:calc(var(--study-actions-h) + 8px + var(--kb,0px))}
+  body.studying.has-study-actions{padding-bottom:calc(var(--study-actions-h) + 8px + var(--keyboard-space,var(--kb,0px)))}
   body.studying .keyboard-hint{display:none}
 }
 

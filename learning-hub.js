@@ -33,7 +33,7 @@ const LearningHub=(()=>{
     }
     return [...map.values()];
   }
-  function needsRescue(item){const r=state().reviews[item.id];return !r?.right||r.groupPending||r.revision!==item.revision;}
+  function needsRescue(item){const r=state().reviews[item.id];return !r?.right||r.groupPending||r.revision!==item.revision||r.nextAt>0&&r.nextAt<=Date.now();}
   function selectedWrong(){return wrongItems().filter(x=>filter==="exam"?x.exam:filter==="range"?matchesCurrent(x.q):filter==="pending"?needsRescue(x):true);}
   function matchesCurrent(q){return QMAP.has(q.i)&&practiceEligible(q.i);}
   function snapshot(original){
@@ -61,7 +61,7 @@ const LearningHub=(()=>{
   function wrongView(){
     if(round?.drillKey)return practiceView();
     const all=wrongItems(),items=selectedWrong(),ready=items.filter(x=>snapshot(x.q));
-    return head("全部错题")+`<div class="hub-filters" role="group" aria-label="错题范围">${[["all","全部错题"],["range","当前学习范围"],["exam","模拟卷错题"],["pending","待巩固"]].map(([k,v])=>`<button data-hub-filter="${k}" aria-pressed="${filter===k}">${v}</button>`).join("")}</div><section class="sheet"><div class="hub-row"><strong>${items.length} 道</strong><button class="btn primary" data-hub-start="wrong" ${ready.length?"":"disabled"}>${drills()[drillKey()]?.round?"继续分组练习":"五题分组练习"}</button></div><p class="muted">错一题整组重练，隔组再回来。</p>${!items.length?`<p class="muted">${all.length?"这个范围暂无错题":"还没有错题，继续保持"}</p>`:""}<div class="hub-wrong-list">${items.slice(0,40).map(x=>`<button data-hub-one="${esc(x.id)}"><span>${esc((x.q.k==="f"?originalStem(x.q):x.q.q).slice(0,110))}</span><small>${x.normal?"日常练习":x.practice?"专项练习":""}${(x.normal||x.practice)&&x.exam?" · ":""}${x.exam?"模拟试卷":""}${!needsRescue(x)?" · 已练对":""}${!snapshot(x.q)?" · 待核对":""}</small></button>`).join("")}</div>${items.length>40?`<p class="muted">先列出 40 道，分组练习覆盖全部 ${ready.length} 道。</p>`:""}</section><details><summary>练习说明</summary><p>五题一组，整组全对才通过。已答对题会随机穿插复习。独立保存练习进度，不改变今日计划和原复习时间。</p></details>`;
+    return head("全部错题")+`<div class="hub-filters" role="group" aria-label="错题范围">${[["all","全部错题"],["range","当前学习范围"],["exam","模拟卷错题"],["pending","待巩固"]].map(([k,v])=>`<button data-hub-filter="${k}" aria-pressed="${filter===k}">${v}</button>`).join("")}</div><section class="sheet"><div class="hub-row"><strong>${items.length} 道</strong><button class="btn primary" data-hub-start="wrong" ${ready.length?"":"disabled"}>${drills()[drillKey()]?.round?"继续分组练习":"五题分组练习"}</button></div><p class="muted">错组隔几组重练，通过后仍会间隔复习。</p>${!items.length?`<p class="muted">${all.length?"这个范围暂无错题":"还没有错题，继续保持"}</p>`:""}<div class="hub-wrong-list">${items.slice(0,40).map(x=>`<button data-hub-one="${esc(x.id)}"><span>${esc((x.q.k==="f"?originalStem(x.q):x.q.q).slice(0,110))}</span><small>${x.normal?"日常练习":x.practice?"专项练习":""}${(x.normal||x.practice)&&x.exam?" · ":""}${x.exam?"模拟试卷":""}${!needsRescue(x)?" · 已练对":""}${!snapshot(x.q)?" · 待核对":""}</small></button>`).join("")}</div>${items.length>40?`<p class="muted">先列出 40 道，分组练习覆盖全部 ${ready.length} 道。</p>`:""}</section><details><summary>练习说明</summary><p>五题一组，错一题整组重练。重练前穿插 2–4 组其他题，并打乱题序。整组全对后，约 10 分钟、1 天、3 天、7 天后再复习；再错就缩短间隔。已答对题也会随机穿插。独立保存练习进度，不改变今日计划和原复习时间。</p></details>`;
   }
   function metrics(){
     const st=state(),logs=new Set(Object.keys(S.log).filter(d=>ordinary(d)>0).map(Number));
@@ -100,16 +100,23 @@ const LearningHub=(()=>{
   function reviewPool(){
     const ids=universe().filter(id=>S.recs[id]?.[4]>=2||state().reviews[id]?.right);
     for(const p of papers())(p.questions||[]).forEach((q,i)=>{if(p.results?.[i]===true)ids.push(q.i);});
-    return unique(ids).filter(id=>snapshot(QMAP.get(id)));
+    return unique(ids);
+  }
+  function sampleReady(ids,limit){
+    const ready=[];
+    for(const id of shuffle(ids))if(snapshot(QMAP.get(id))){ready.push(id);if(ready.length>=limit)break;}
+    return ready;
   }
   function drillPools(){
-    const correct=reviewPool(),fallback=shuffle(universe()).filter(id=>snapshot(QMAP.get(id)));
+    const correct=sampleReady(reviewPool(),80),fallback=sampleReady(universe(),120);
     return {correct,fallback};
   }
   function loadDrillRound(s,key,pools=drillPools()){
     const active=WrongDrill.next(s,pools.correct,pools.fallback);
     if(!active)return false;
     round={mode:"wrong",drillKey:key,items:active.ids.map(id=>snapshot(QMAP.get(id))),pos:0,answers:{},results:{},checked:false,right:0,finished:false,returnTab:"wrong"};
+    // Keep original option indices/letters so rule explanations remain accurate.
+    round.optionOrders=round.items.map(q=>Array.isArray(q.o)?(q.o.some(o=>/以上|上述|下述|[A-FＡ-Ｆ]\s*[、和与及+＋]/.test(o))?q.o.map((_,i)=>i):WrongDrill.shuffled(q.o.map((_,i)=>i))):null);
     if(active.kind==="group")for(const id of active.ids){const old=state().reviews[id]||{};state().reviews[id]={...old,groupPending:true};}
     saveDrill();return true;
   }
@@ -121,19 +128,20 @@ const LearningHub=(()=>{
     const candidates=[...shuffle(items.filter(needsRescue)),...shuffle(items.filter(x=>!needsRescue(x)))];
     if(id){const at=candidates.findIndex(x=>x.id===id);if(at>0)candidates.unshift(...candidates.splice(at,1));}
     WrongDrill.sync(s,candidates,[...pools.correct,...pools.fallback]);
-    if(s.round){round=s.round;}
+    if(s.round&&(!s.round.finished||!s.queue.length)){round=s.round;}
     else if(!loadDrillRound(s,key,pools)){toast("这一轮已全部通过");return;}
     open("wrong");document.querySelector("[data-hub-fill]")?.focus({preventScroll:true});lastAction=Date.now();saveDrill();
   }
   function finishDrillGroup(){
     const s=drill();WrongDrill.finish(s,round.results);
     const pending=new Set(WrongDrill.pendingIds(s));
-    for(const q of round.items){const r=state().reviews[q.i];if(r)r.groupPending=pending.has(q.i);}
+    for(const q of round.items){const r=state().reviews[q.i];if(r){r.groupPending=pending.has(q.i);const due=Math.min(...s.groups.filter(g=>g.passed&&g.ids.includes(q.i)).map(g=>g.dueAt));r.nextAt=Number.isFinite(due)?due:0;}}
     saveDrill();
   }
   function drillFinishView(){
     const s=drill(),stats=WrongDrill.stats(s),passed=s.current.passed,done=!stats.pending;
-    return head("错题分组练习","round")+`<section class="sheet hub-finish"><h2>${done?"本轮全部通过":passed?"本组全对":"本组还要再练"}</h2><p>${round.right} / ${round.items.length} 答对 · 已通过 ${stats.passed} / ${stats.total} 组</p>${!passed?'<p class="muted">先练另一组，再回来重答这一整组。</p>':""}<button class="btn primary" ${done?'data-hub-remix':'data-hub-drill-next'}>${done?"随机复习已通过题":passed?"继续练习":"先练下一组"}</button><button class="btn ghost" data-hub-end>回到错题页</button></section>`;
+    const due=Number.isFinite(stats.nextDue)?new Date(stats.nextDue).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):"";
+    return head("错题分组练习","round")+`<section class="sheet hub-finish"><h2>${done?"本轮全部通过":passed?"本组全对":"本组还要再练"}</h2><p>${round.right} / ${round.items.length} 答对 · 已通过 ${stats.passed} / ${stats.total} 组</p>${!passed?'<p class="muted">先练几组其他题，再回来重答整组。</p>':""}${done?`<p class="muted">下次复习：${esc(due)}</p>`:'<button class="btn primary" data-hub-drill-next>继续练习</button>'}<button class="btn ${done?"primary":"ghost"}" data-hub-end>回到错题页</button></section>`;
   }
   function current(){return round?.items[round.pos];}
   function isRight(q,v){return q.k==="f"?q.cloze.spans.every((sp,i)=>normAns(v?.[i]||"")===normAns(sp.a)):MockExam.isCorrect(q,v);}
@@ -160,7 +168,8 @@ const LearningHub=(()=>{
         content+=`<div class="hub-tokens">${round.tokens.map(t=>`<button data-hub-token="${t.id}" ${used.includes(t.id)?"disabled":""}>${esc(t.text)}</button>`).join("")}</div><button class="btn ghost" data-hub-clear>清空重拼</button>`;
       }
     }else{
-      const opts=q.k==="j"?[[1,"正确"],[0,"错误"]]:q.o.map((o,i)=>[i,o]);
+      const order=round.optionOrders?.[round.pos]||q.o?.map((_,i)=>i);
+      const opts=q.k==="j"?[[1,"正确"],[0,"错误"]]:order.map(i=>[i,q.o[i]]);
       content=`<div class="hub-stem">${esc(q.q)}</div><div class="hub-options">${opts.map(([i,o])=>{
         const chosen=Array.isArray(v)?v.includes(i):v===i,right=expected(q,i),miss=checked&&right&&!chosen;
         const cls=checked?(chosen&&!right?"hub-wrong":right?"hub-right":""):chosen?"hub-selected":"";
@@ -232,7 +241,7 @@ const LearningHub=(()=>{
   document.addEventListener("visibilitychange",()=>{tick();persist();lastAction=Date.now();lastTick=Date.now();});
   window.addEventListener("pagehide",()=>{tick();persist();});
   document.addEventListener("input",e=>{if(e.target.matches("[data-hub-fill]"))readFills();});
-  document.addEventListener("keydown",e=>{if(!round||!["fun","wrong"].includes(ui.tab)||e.target.closest("details"))return;if(e.key==="Enter"&&e.target.matches("[data-hub-fill]")){e.preventDefault();const fields=[...document.querySelectorAll("[data-hub-fill]")],i=fields.indexOf(e.target);if(i<fields.length-1)fields[i+1].focus();else document.querySelector("[data-hub-check]")?.click();}});
+  document.addEventListener("keydown",e=>{if(!round||!["fun","wrong"].includes(ui.tab)||e.target.closest("details")||e.isComposing||e.keyCode===229||e.repeat)return;if(e.key==="Enter"&&e.target.matches("[data-hub-fill]")){e.preventDefault();const fields=[...document.querySelectorAll("[data-hub-fill]")],i=fields.indexOf(e.target);if(i<fields.length-1)focusFillInput(fields[i+1]);else document.querySelector("[data-hub-check]")?.click();}});
   setInterval(()=>{if(typeof S!=="undefined"&&QS.length)tick();},1000);
   return {matches,universe,view:()=>`<div class="learning-hub">${ui.tab==="range"?rangeView():ui.tab==="wrong"?wrongView():funView()}</div>`,mount,handleClick,handleChange,wrongItems,metrics,tick};
 })();

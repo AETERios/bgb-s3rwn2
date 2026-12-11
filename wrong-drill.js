@@ -1,72 +1,95 @@
-/* Dedicated five-question practice; ordinary schedules and progress stay separate. */
+/* Dedicated practice: fixed membership, varied recall, independent review dates. */
 const WrongDrill=(()=>{
+  const gaps=[10*60e3,864e5,3*864e5,7*864e5,14*864e5,30*864e5];
   function shuffled(ids){
     const a=[...new Set(ids)];
     for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
     return a;
   }
-  function create(){return {v:1,groups:[],queue:[],seen:{},serial:0,turns:0,reviewedTurn:-1,current:null,round:null};}
+  function create(){return {v:2,groups:[],queue:[],seen:{},serial:0,turns:0,completed:0,current:null,round:null,recent:[]};}
+  function prepare(s,now=Date.now()){
+    s.completed??=s.turns||0;s.recent??=[];s.v=2;
+    for(const g of s.groups){
+      // Migrate passed sets without erasing the earlier pass.
+      if(g.passed&&!g.dueAt){g.stage=1;g.dueAt=now+gaps[0];}
+      if(g.passed&&g.dueAt<=now){g.passed=false;g.available=0;if(!s.queue.includes(g.key))s.queue.push(g.key);}
+    }
+    const groups=new Map(s.groups.map(g=>[g.key,g]));
+    s.queue=[...new Set(s.queue)].filter(key=>groups.has(key)&&!groups.get(key).passed);
+  }
   function add(s,ids){
-    const g={key:++s.serial,ids:ids.slice(),attempts:0,passed:false};
+    const g={key:++s.serial,ids:ids.slice(),attempts:0,passed:false,stage:0,available:0};
     s.groups.push(g);s.queue.push(g.key);return g;
   }
-  function sync(s,items,fillers=[]){
+  function sync(s,items,fillers=[],now=Date.now()){
+    prepare(s,now);
     const fresh=[];
     for(const x of items){
       if(!(x.id in s.seen))fresh.push(x.id);
       else if(s.seen[x.id]!==x.revision){
         for(const g of s.groups.filter(g=>g.ids.includes(x.id))){
-          g.passed=false;
+          g.passed=false;g.stage=0;g.dueAt=0;g.available=0;
           if((s.current?.group!==g.key||s.current.done)&&!s.queue.includes(g.key))s.queue.unshift(g.key);
         }
       }
       s.seen[x.id]=x.revision;
     }
     // Fresh mistakes enter before older waiting groups; existing group membership stays fixed.
-    const previous=s.queue.splice(0);
+    const previous=s.queue.splice(0),freshSet=new Set(fresh);
     for(let i=0;i<fresh.length;i+=5){
       const ids=fresh.slice(i,i+5);
-      ids.push(...shuffled(fillers.filter(id=>!fresh.includes(id)&&!ids.includes(id))).slice(0,5-ids.length));
+      if(ids.length<5)ids.push(...shuffled(fillers.filter(id=>!freshSet.has(id))).slice(0,5-ids.length));
       add(s,ids);
     }
     s.queue.push(...previous);
     return s;
   }
   function pendingIds(s){return [...new Set(s.groups.filter(g=>!g.passed).flatMap(g=>g.ids))];}
-  function next(s,reviewIds=[],fallbackIds=[]){
+  function next(s,reviewIds=[],fallbackIds=[],now=Date.now()){
+    prepare(s,now);
     if(s.current&&!s.current.done)return s.current;
     s.round=null;
-    s.queue=s.queue.filter((key,i,a)=>a.indexOf(key)===i&&!s.groups.find(g=>g.key===key)?.passed);
     if(!s.queue.length){s.current=null;return null;}
-    const pending=new Set(pendingIds(s)),last=new Set(s.current?.ids||[]);
+    const groups=s.queue.map(key=>s.groups.find(g=>g.key===key));
+    const ready=groups.filter(g=>(g.available||0)<=s.completed);
+    const retries=ready.filter(g=>g.attempts>0),earliest=Math.min(...retries.map(g=>g.available||0));
+    const pool=retries.length?retries.filter(g=>(g.available||0)===earliest):ready.slice(0,3);
+    const pending=new Set(pendingIds(s)),last=new Set(s.current?.ids||[]),recent=new Set(s.recent.flat());
     const eligible=ids=>shuffled(ids.filter(id=>!pending.has(id)&&!last.has(id)));
-    let review=eligible(reviewIds);
-    if(s.needsGap||review.length&&review.length<5){
-      review.push(...eligible(fallbackIds).filter(id=>!review.includes(id)).slice(0,5-review.length));
+    const prioritize=ids=>[...ids.filter(id=>!recent.has(id)),...ids.filter(id=>recent.has(id))];
+    let review=prioritize(eligible(reviewIds));
+    const gap=!ready.length;
+    if(gap||review.length&&review.length<5){
+      const used=new Set(review);review.push(...prioritize(eligible(fallbackIds)).filter(id=>!used.has(id)).slice(0,Math.max(0,5-review.length)));
     }
-    const upcoming=s.groups.find(g=>g.key===s.queue[0]);
-    if((s.needsGap||!upcoming.attempts&&s.turns>0&&s.turns%3===0&&s.reviewedTurn!==s.turns)&&review.length){
-      s.needsGap=false;s.reviewedTurn=s.turns;
+    if((gap||!retries.length&&s.completed>=(s.reviewAfter??3))&&review.length>=5){
+      s.reviewAfter=s.completed+3+Math.floor(Math.random()*3);
       return s.current={kind:'review',group:null,ids:review.slice(0,5),done:false};
     }
-    s.needsGap=false;
-    const key=s.queue.shift(),g=s.groups.find(g=>g.key===key);g.attempts++;s.turns++;
-    return s.current={kind:'group',group:g.key,ids:g.ids.slice(),done:false};
+    // A bank with no alternative questions must still remain usable.
+    const chosen=pool.length?pool:groups.slice().sort((a,b)=>(a.available||0)-(b.available||0)).slice(0,1);
+    const g=chosen[Math.floor(Math.random()*chosen.length)];
+    s.queue.splice(s.queue.indexOf(g.key),1);g.attempts++;s.turns++;
+    const ids=shuffled(g.ids);
+    if(ids.length>1&&g.lastOrder?.every((id,i)=>ids[i]===id))ids.push(ids.shift());
+    g.lastOrder=ids.slice();
+    return s.current={kind:'group',group:g.key,ids,done:false};
   }
-  function finish(s,results){
+  function finish(s,results,now=Date.now()){
     const c=s.current;if(!c||c.done)return;
-    c.done=true;c.passed=c.ids.every(id=>results[id]===true);
-    if(c.kind==='group'){
-      const g=s.groups.find(g=>g.key===c.group);g.passed=c.passed;
-      if(!g.passed){
-        s.queue.splice(Math.min(1,s.queue.length),0,g.key);
-        if(s.queue.length===1)s.needsGap=true;
-      }
-    }else if(!c.passed){
-      // A failed interleaved set becomes a full group too, including its correct answers.
-      const g=add(s,c.ids);s.queue.pop();s.queue.splice(Math.min(1,s.queue.length),0,g.key);
+    c.done=true;c.passed=c.ids.every(id=>results[id]===true);s.completed=(s.completed||0)+1;
+    s.recent=[...(s.recent||[]),c.ids.slice()].slice(-3);
+    let g;
+    if(c.kind==='group')g=s.groups.find(g=>g.key===c.group);
+    else if(!c.passed)g=add(s,c.ids);
+    if(!g)return;
+    g.passed=c.passed;
+    if(g.passed){g.stage=(g.stage||0)+1;g.dueAt=now+gaps[Math.min(g.stage-1,gaps.length-1)];}
+    else{
+      g.stage=0;g.dueAt=0;g.available=s.completed+2+Math.floor(Math.random()*3);
+      if(!s.queue.includes(g.key))s.queue.push(g.key);
     }
   }
-  function stats(s){return {passed:s.groups.filter(g=>g.passed).length,total:s.groups.length,pending:s.groups.filter(g=>!g.passed).length};}
+  function stats(s){return {passed:s.groups.filter(g=>g.passed).length,total:s.groups.length,pending:s.groups.filter(g=>!g.passed).length,nextDue:Math.min(...s.groups.filter(g=>g.passed&&g.dueAt).map(g=>g.dueAt))};}
   return {create,sync,next,finish,stats,pendingIds,shuffled};
 })();
