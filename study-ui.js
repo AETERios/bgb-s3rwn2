@@ -57,12 +57,14 @@ const StudyUI = (() => {
     if(fills.length){
       const nav=document.createElement('div');nav.className='fill-nav';
       nav.innerHTML='<button type="button" data-fill-step="-1">上一空</button><span class="fill-position" aria-live="polite"></span><button type="button" data-fill-step="1">下一空</button>';
+      const edit=app.querySelector('[data-edit-cloze]');
+      if(edit){const wrapper=edit.parentElement;nav.insertBefore(edit,nav.lastElementChild);if(!wrapper.children.length)wrapper.remove();}
       inner.append(nav);
       updateFillNavigation(fills,0,nav);
     }
     inner.append(target);bar.append(inner);app.append(bar);
     document.body.classList.add('has-study-actions');
-    const size=()=>document.documentElement.style.setProperty('--study-actions-h',Math.ceil(bar.getBoundingClientRect().height)+'px');
+    const size=()=>{document.documentElement.style.setProperty('--study-actions-h',Math.ceil(bar.getBoundingClientRect().height)+'px');positionStudyActions();};
     size();observer=new ResizeObserver(size);observer.observe(bar);
   }
   function updateFillNavigation(fills,index,nav=app.querySelector('.fill-nav')) {

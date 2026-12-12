@@ -36,9 +36,9 @@ const LearningHub=(()=>{
   function needsRescue(item){const r=state().reviews[item.id];return !r?.right||r.groupPending||r.revision!==item.revision||r.nextAt>0&&r.nextAt<=Date.now();}
   function selectedWrong(){return wrongItems().filter(x=>filter==="exam"?x.exam:filter==="range"?matchesCurrent(x.q):filter==="pending"?needsRescue(x):true);}
   function matchesCurrent(q){return QMAP.has(q.i)&&practiceEligible(q.i);}
-  function snapshot(original){
+  function snapshot(original,allowConflict=false){
     if(!original)return null;
-    if(SourceExplanations.isConflict(original)||original.answerPending||needsClozeReview(original))return null;
+    if((!allowConflict&&SourceExplanations.isConflict(original))||original.answerPending||needsClozeReview(original))return null;
     const q=QMAP.has(original.i)?studyQuestion(original):original;
     if(!["c","m","j","f"].includes(q.k))return null;
     const copy={...q};
@@ -114,7 +114,7 @@ const LearningHub=(()=>{
   function loadDrillRound(s,key,pools=drillPools()){
     const active=WrongDrill.next(s,pools.correct,pools.fallback);
     if(!active)return false;
-    round={mode:"wrong",drillKey:key,items:active.ids.map(id=>snapshot(QMAP.get(id))),pos:0,answers:{},results:{},checked:false,right:0,finished:false,returnTab:"wrong"};
+    round={mode:"wrong",drillKey:key,items:active.ids.map(id=>snapshot(QMAP.get(id),true)),pos:0,answers:{},results:{},checked:false,right:0,finished:false,returnTab:"wrong"};
     // Keep original option indices/letters so rule explanations remain accurate.
     round.optionOrders=round.items.map(q=>Array.isArray(q.o)?(q.o.some(o=>/以上|上述|下述|[A-FＡ-Ｆ]\s*[、和与及+＋]/.test(o))?q.o.map((_,i)=>i):WrongDrill.shuffled(q.o.map((_,i)=>i))):null);
     if(active.kind==="group")for(const id of active.ids){const old=state().reviews[id]||{};state().reviews[id]={...old,groupPending:true};}
@@ -135,13 +135,13 @@ const LearningHub=(()=>{
   function finishDrillGroup(){
     const s=drill();WrongDrill.finish(s,round.results);
     const pending=new Set(WrongDrill.pendingIds(s));
-    for(const q of round.items){const r=state().reviews[q.i];if(r){r.groupPending=pending.has(q.i);const due=Math.min(...s.groups.filter(g=>g.passed&&g.ids.includes(q.i)).map(g=>g.dueAt));r.nextAt=Number.isFinite(due)?due:0;}}
+    for(const q of round.items){if(SourceExplanations.isConflict(q))continue;const r=state().reviews[q.i];if(r){r.groupPending=pending.has(q.i);const due=Math.min(...s.groups.filter(g=>g.passed&&g.ids.includes(q.i)).map(g=>g.dueAt));r.nextAt=Number.isFinite(due)?due:0;}}
     saveDrill();
   }
   function drillFinishView(){
-    const s=drill(),stats=WrongDrill.stats(s),passed=s.current.passed,done=!stats.pending;
+    const s=drill(),stats=WrongDrill.stats(s),passed=s.current.passed,done=!stats.pending,skipped=Object.values(round.results||{}).filter(v=>v===null).length;
     const due=Number.isFinite(stats.nextDue)?new Date(stats.nextDue).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):"";
-    return head("错题分组练习","round")+`<section class="sheet hub-finish"><h2>${done?"本轮全部通过":passed?"本组全对":"本组还要再练"}</h2><p>${round.right} / ${round.items.length} 答对 · 已通过 ${stats.passed} / ${stats.total} 组</p>${!passed?'<p class="muted">先练几组其他题，再回来重答整组。</p>':""}${done?`<p class="muted">下次复习：${esc(due)}</p>`:'<button class="btn primary" data-hub-drill-next>继续练习</button>'}<button class="btn ${done?"primary":"ghost"}" data-hub-end>回到错题页</button></section>`;
+    return head("错题分组练习","round")+`<section class="sheet hub-finish"><h2>${skipped?"本组练习结束":done?"本轮全部通过":passed?"本组全对":"本组还要再练"}</h2><p>${round.right} / ${round.items.length-skipped} 答对${skipped?` · ${skipped} 题待核，未计对错`:""} · 已通过 ${stats.passed} / ${stats.total} 组</p>${!passed&&round.items.length>skipped?'<p class="muted">先练几组其他题，再回来重答整组。</p>':""}${done?`<p class="muted">下次复习：${esc(due)}</p>`:'<button class="btn primary" data-hub-drill-next>继续练习</button>'}<button class="btn ${done?"primary":"ghost"}" data-hub-end>回到错题页</button></section>`;
   }
   function current(){return round?.items[round.pos];}
   function isRight(q,v){return q.k==="f"?q.cloze.spans.every((sp,i)=>normAns(v?.[i]||"")===normAns(sp.a)):MockExam.isCorrect(q,v);}
@@ -151,6 +151,7 @@ const LearningHub=(()=>{
     if(round.drillKey&&round.finished)return drillFinishView();
     if(round.finished)return head("这一轮完成",round.returnTab)+`<section class="sheet hub-finish">${CompanionLife.portrait(state())}<h2>${round.right} / ${round.items.length} 答对</h2><p>先回想，再核对。每一次提取都在加深记忆。</p><button class="btn primary" data-hub-end>回到${round.returnTab==="wrong"?"错题":"伙伴"}页</button></section>`;
     const q=current(),v=value(),checked=round.checked,correct=checked&&isRight(q,v),isWords=round.mode==="words";
+    if(SourceExplanations.isConflict(q))return head("题目待核",round.returnTab)+`<section class="sheet"><div class="stem">${esc(q.q)}</div>${q.o?`<div class="muted">${q.o.map((o,i)=>`<p>${String.fromCharCode(65+i)}　${esc(o)}</p>`).join("")}</div>`:""}${SourceExplanations.html(q)}<button class="btn primary" data-hub-next>跳过此题</button></section>`;
     let content="";
     if(q.k==="f"){
       let at=0;content=q.cloze.spans.map((sp,i)=>{
@@ -180,7 +181,7 @@ const LearningHub=(()=>{
     const explanation=checked?objectiveExplanationHTML(q,{answered:true,sel:new Set(Array.isArray(v)?v:Number.isInteger(v)?[v]:[]),correct}):"";
     return head((round.drillKey?(drill().current.kind==="review"?"穿插复习":`第 ${drill().current.group} 组·第 ${drill().groups.find(g=>g.key===drill().current.group).attempts} 次`):({quest:"知识闯关",words:"关键词拼答",rescue:"错题救援",wrong:"错题再练"})[round.mode]),"round")+`<div class="hub-round-progress"><progress max="${round.items.length}" value="${round.pos+(checked?1:0)}"></progress><span>${round.pos+1} / ${round.items.length}</span></div><section class="hub-practice"><small class="muted">${esc(KINDS[q.k])} · ${esc(q.i)}</small>${content}${checked?`<div class="hub-feedback ${correct?"hub-right":"hub-wrong"}"><strong>${correct?"✓ 回答正确":"× 再记一遍"}</strong>${!correct&&q.k!=="f"?`<p>正确答案：${q.k==="j"?(q.a?"正确":"错误"):(Array.isArray(q.a)?q.a:[q.a]).map(i=>String.fromCharCode(65+i)).join("、")}</p>`:""}${explanation?(q.k==="f"?`<details class="hub-explanation"><summary>解析与依据</summary>${explanation}</details>`:`<div class="hub-explanation">${explanation}</div>`):""}</div><button class="btn primary hub-main-action" data-hub-next>${round.pos===round.items.length-1?(round.drillKey?"完成本组":"完成这一轮"):"下一题"}</button>`:`<div class="hub-answer-actions"><button class="btn" data-hub-check>不会，看答案</button>${q.k==="m"?'<button class="btn primary" data-hub-check>确定</button>':q.k==="f"?'<button class="btn primary" data-hub-check>核对</button>':""}</div>`}</section>`;
   }
-  function checkAnswer(){if(!round||round.checked)return;readFills();const right=isRight(current(),value());round.checked=true;(round.results||(round.results={}))[current().i]=right;if(right)round.right++;record(current(),right);saveDrill();}
+  function checkAnswer(){if(!round||round.checked||SourceExplanations.isConflict(current()))return;readFills();const right=isRight(current(),value());round.checked=true;(round.results||(round.results={}))[current().i]=right;if(right)round.right++;record(current(),right);saveDrill();}
   function record(q,right){
     const a=day();if(!a.ids.includes(q.i)){a.ids.push(q.i);if(right)a.correct++;}
     const old=state().reviews[q.i]||{},at=Date.now();
@@ -209,7 +210,7 @@ const LearningHub=(()=>{
     else if(d.hubBlank!==undefined&&round&&!round.checked){const i=+d.hubBlank;if(round.tokenSlots?.[i]!==undefined){round.used=round.used.filter(x=>x!==round.tokenSlots[i]);delete round.tokenSlots[i];round.answers[round.pos][i]="";render();}}
     else if(d.hubClear!==undefined&&round&&!round.checked){round.answers[round.pos]=[];round.used=[];round.tokenSlots={};render();}
     else if(d.hubCheck!==undefined&&round&&!round.checked){checkAnswer();render();}
-    else if(d.hubNext!==undefined&&round?.checked){round.pos++;round.checked=false;round.tokens=null;round.used=[];round.tokenSlots={};if(round.pos>=round.items.length){round.finished=true;if(round.drillKey)finishDrillGroup();}saveDrill();render();if(round.drillKey)window.scrollTo(0,0);document.querySelector("[data-hub-fill]")?.focus({preventScroll:true});}
+    else if(d.hubNext!==undefined&&round&&(round.checked||SourceExplanations.isConflict(current()))){if(SourceExplanations.isConflict(current())){(round.results||(round.results={}))[current().i]=null;round.right=Object.values(round.results).filter(v=>v===true).length;}round.pos++;round.checked=false;round.tokens=null;round.used=[];round.tokenSlots={};if(round.pos>=round.items.length){round.finished=true;if(round.drillKey)finishDrillGroup();}saveDrill();render();if(round.drillKey)window.scrollTo(0,0);document.querySelector("[data-hub-fill]")?.focus({preventScroll:true});}
     else if(d.hubDrillNext!==undefined&&round?.drillKey){const key=round.drillKey;if(loadDrillRound(drill(),key)){open("wrong");document.querySelector("[data-hub-fill]")?.focus({preventScroll:true});}}
     else if(d.hubRemix!==undefined&&round?.drillKey){const key=round.drillKey,old=drill(),ids=WrongDrill.shuffled(old.groups.flatMap(g=>g.ids)),revisions=old.seen,s=drills()[key]=WrongDrill.create();WrongDrill.sync(s,ids.map(id=>({id,revision:revisions[id]||""})));loadDrillRound(s,key);open("wrong");}
     else if(d.hubEnd!==undefined&&round){saveDrill();const tab=round.returnTab;round=null;open(tab);}
